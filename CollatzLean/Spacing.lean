@@ -11,9 +11,8 @@ import CollatzLean.Cycles
 * `cycle_spacing`（循环版）：整数循环中两个不同元素满足 2ᴸ·3ᴾ < max(x, y)。
 * `periodic_of_shift_parity`：奇偶串若有更短的周期 d，则 Tᵈ(n) = n（重复的串只是更短循环绕了几圈）。
 
-说明：框架文档的推论 9.3（「偏差小、重复多的串不是循环」）还需要命题 9.1（M/m 与偏差 W 的关系，
-实分析）以及循环最小元素的上界（用到 Rhin 的对数线性型下界，文献结果）。这两部分**尚未形式化**；
-这里完成的是其中全部的整数性部分。
+命题 9.1 及其与间距定理合成的循环最小元素下界见 CycleHeight.lean。
+CycleMin.lean 在 Rhin 型假设下给出循环最小元素的上界。
 -/
 
 namespace Collatz

@@ -47,6 +47,10 @@ open Collatz
 #print axioms spacing_three
 #print axioms spacing_bound
 #print axioms cycle_spacing
+#print axioms height_discrepancy_of_steps
+#print axioms cycle_height_discrepancy
+#print axioms cycle_height_bound
+#print axioms cycle_spacing_min_bound
 #print axioms periodic_of_shift_parity
 #print axioms G_rotN
 #print axioms gcd_D_wRem_adjacent_swap
@@ -71,5 +75,12 @@ open Collatz
 #print axioms cycle_min_bound
 #print axioms cycle_len_le
 #print axioms cycle_log_bound
+#print axioms cycle_local_repeat_lt_threshold
+#print axioms cycle_local_score_lt_threshold
+#print axioms cycle_rotation_numerator
+#print axioms cycle_rotation_gap_val
+#print axioms cycle_arithmetic_repeat_lt_threshold
+#print axioms cycle_local_repeat_le_arithmetic
+#print axioms g61_single_swap65
 #print axioms cycle_min_rhin
 #print axioms bounded_j_of_rhin_G6F

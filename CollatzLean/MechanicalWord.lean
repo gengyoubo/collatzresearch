@@ -46,7 +46,8 @@ private theorem mechanicalWord_periodic (s r a : ℕ) : Function.Periodic (mecha
   unfold mechanicalWord
   rw [show (i + s) * r + a = (i * r + a) + r * s by ring, Nat.add_mul_mod_self_right]
 
-private theorem rotN_of_periodic {w : ℕ → Bool} {k : ℕ} (hp : Function.Periodic w k)
+/-- 对周期函数做有限串旋转等价于移动输入。 -/
+theorem rotN_of_periodic {w : ℕ → Bool} {k : ℕ} (hp : Function.Periodic w k)
     (n : ℕ) : ∀ i < k, rotN w k n i = w (i + n) := by
   induction n with
   | zero => simp [rotN]

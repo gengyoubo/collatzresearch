@@ -10,8 +10,11 @@ import CollatzLean.WordCycles
 import CollatzLean.AffineGcd
 import CollatzLean.Steiner
 import CollatzLean.Spacing
+import CollatzLean.CycleHeight
 import CollatzLean.GcdBound
 import CollatzLean.DoubleSwap
 import CollatzLean.WordRepeat
 import CollatzLean.MechanicalWord
 import CollatzLean.CycleMin
+import CollatzLean.LocalRepeat
+import CollatzLean.LocalRepeat65

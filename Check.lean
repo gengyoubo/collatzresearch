@@ -56,6 +56,13 @@ open Collatz
 #print axioms mechanical_word_wOdd
 #print axioms mechanical_word_G_one
 #print axioms mechanical_word_no_cycle
+#print axioms mechanical_word_repeat
+#print axioms wRem_repeat
+#print axioms wD_repeat
+#print axioms mechanical_word_G_exact
+#print axioms mechanical_word_only_trivial
+#print axioms wRem_double_swap
+#print axioms rotation_double_swap_bound
 #print axioms G_le_of_pair
 #print axioms not_cycle_of_pair
 #print axioms not_cycle_of_combo

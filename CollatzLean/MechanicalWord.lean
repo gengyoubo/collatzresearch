@@ -1,4 +1,4 @@
-import CollatzLean.GcdBound
+import CollatzLean.WordRepeat
 
 /-! # 机械词的整数循环判据
 
@@ -160,5 +160,133 @@ theorem mechanical_word_no_cycle {s r : ℕ} (hr0 : 0 < r) (hr : r < s) (hc : Na
   apply not_dvd_of_G_lt (z := 1)
   · simp [mechanical_word_G_one hr0 hr hc a]
   · simpa only [abs_one, wD, mechanical_word_wOdd hr] using hD
+
+
+private theorem reduced_slope_lt {s r : ℕ} (hr : r < s) :
+    r / Nat.gcd r s < s / Nat.gcd r s := by
+  have h : (r / Nat.gcd r s) * Nat.gcd r s < (s / Nat.gcd r s) * Nat.gcd r s := by
+    simpa only [Nat.div_mul_cancel (Nat.gcd_dvd_left r s), Nat.div_mul_cancel (Nat.gcd_dvd_right r s)] using hr
+  exact Nat.lt_of_mul_lt_mul_right h
+
+private theorem mechanicalWord_scale {s r d : ℕ} (hr : r < s) (hd : 0 < d) (a : ℕ) :
+    mechanicalWord (s * d) (r * d) a = mechanicalWord s r (a / d) := by
+  have hfloor (i : ℕ) : (i * (r * d) + a) / (s * d) = (i * r + a / d) / s := by
+    rw [Nat.mul_comm s d, ← Nat.div_div_eq_div_mul,
+      show i * (r * d) + a = d * (i * r) + a by ring, Nat.mul_add_div hd]
+  funext i
+  apply bit_inj
+  have hlarge := mechanicalWord_div_step (Nat.mul_lt_mul_of_pos_right hr hd) a i
+  have hsmall := mechanicalWord_div_step hr (a / d) i
+  rw [hfloor, hfloor] at hlarge
+  omega
+
+private theorem mechanicalWord_reduce {s r : ℕ} (hr : r < s) (a : ℕ) :
+    let d := Nat.gcd r s
+    mechanicalWord s r a = mechanicalWord (s / d) (r / d) (a / d) := by
+  intro d
+  have hd : 0 < d := Nat.gcd_pos_of_pos_right r (by omega)
+  have h := mechanicalWord_scale (d := d) (reduced_slope_lt hr) hd a
+  rw [Nat.div_mul_cancel (Nat.gcd_dvd_right r s), Nat.div_mul_cancel (Nat.gcd_dvd_left r s)] at h
+  exact h
+
+/-- 约分斜率后，原机械词由较短的机械词重复得到。截距参数同时向下除以 gcd。 -/
+theorem mechanical_word_repeat {s r : ℕ} (hr : r < s) (a : ℕ) :
+    let d := Nat.gcd r s
+    mechanicalWord s r a = repeatW (mechanicalWord (s / d) (r / d) (a / d)) (s / d) := by
+  intro d
+  rw [mechanicalWord_reduce hr a]
+  funext i
+  exact ((mechanicalWord_periodic (s / d) (r / d) (a / d)).map_mod_nat i).symm
+
+/-- 任意斜率 0 < r/s < 1 的机械词，其 G 恰好是重复所乘的几何和。 -/
+theorem mechanical_word_G_exact {s r : ℕ} (hr0 : 0 < r) (hr : r < s) (a : ℕ) :
+    let d := Nat.gcd r s
+    wG (mechanicalWord s r a) s = wRepeatFactor (mechanicalWord (s / d) (r / d) (a / d)) (s / d) d := by
+  intro d
+  have hd : 0 < d := Nat.gcd_pos_of_pos_left s hr0
+  have hr' : 0 < r / d := Nat.div_pos (Nat.gcd_le_left s hr0) hd
+  have hc : Nat.Coprime (r / d) (s / d) := Nat.coprime_div_gcd_div_gcd hd
+  let w := mechanicalWord (s / d) (r / d) (a / d)
+  have hw : mechanicalWord s r a = w := mechanicalWord_reduce hr a
+  have hs : s / d * d = s := Nat.div_mul_cancel (Nat.gcd_dvd_right r s)
+  have hg := wG_repeat (mechanicalWord_periodic (s / d) (r / d) (a / d)) d
+  rw [hs, mechanical_word_G_one hr' (reduced_slope_lt hr) hc, mul_one] at hg
+  rw [hw]
+  exact hg
+
+private theorem reduced_powers_eq_one {s r : ℕ} (hr0 : 0 < r) (hr : r < s)
+    (h : (2 : ℤ) ^ s - 3 ^ r = 1) : s = 2 ∧ r = 1 := by
+  have hpow : (2 : ℕ) ^ s = 3 ^ r + 1 := by
+    have h' : (2 : ℤ) ^ s = 3 ^ r + 1 := by linarith only [h]
+    exact_mod_cast h'
+  have hthree : ∀ j : ℕ, (3 : ℕ) ^ j % 8 = 1 ∨ (3 : ℕ) ^ j % 8 = 3 := by
+    intro j
+    induction j with
+    | zero => exact Or.inl (by decide)
+    | succ j ih =>
+      rw [pow_succ, Nat.mul_mod]
+      rcases ih with hmod | hmod <;> rw [hmod] <;> decide
+  have hs : s < 3 := by
+    by_contra! hs
+    have htwo : (2 : ℕ) ^ s % 8 = 0 := by
+      rw [show s = 3 + (s - 3) by omega, pow_add, Nat.mul_mod]
+      norm_num
+    have hm := congrArg (fun x : ℕ => x % 8) hpow
+    rw [htwo, Nat.add_mod] at hm
+    rcases hthree r with hmod | hmod <;> rw [hmod] at hm <;> norm_num at hm
+  omega
+
+/-- 若正分母的机械词产生整数循环，则其起点 c/D 是 1 或 2。 -/
+theorem mechanical_word_only_trivial {s r : ℕ} (hr0 : 0 < r) (hr : r < s) (a : ℕ)
+    (hD : 0 < wD (mechanicalWord s r a) s)
+    (hdiv : wD (mechanicalWord s r a) s ∣ (wRem (mechanicalWord s r a) s : ℤ)) :
+    let D := wD (mechanicalWord s r a) s
+    let c := (wRem (mechanicalWord s r a) s : ℤ)
+    c = D ∨ c = 2 * D := by
+  intro D c
+  let d := Nat.gcd r s
+  let w := mechanicalWord (s / d) (r / d) (a / d)
+  let F := wRepeatFactor w (s / d) d
+  have hp := mechanicalWord_periodic (s / d) (r / d) (a / d)
+  have hd : 0 < d := Nat.gcd_pos_of_pos_left s hr0
+  have hF : 0 < F := wRepeatFactor_pos w (s / d) hd
+  have hw : mechanicalWord s r a = w := mechanicalWord_reduce hr a
+  have hs : s / d * d = s := Nat.div_mul_cancel (Nat.gcd_dvd_right r s)
+  have hDfact : D = (F : ℤ) * wD w (s / d) := by
+    change wD (mechanicalWord s r a) s = _
+    rw [hw]
+    have hrep : wD w (s / d * d) = (F : ℤ) * wD w (s / d) := wD_repeat hp d
+    rwa [hs] at hrep
+  have hcfact : c = (F : ℤ) * wRem w (s / d) := by
+    change (wRem (mechanicalWord s r a) s : ℤ) = _
+    rw [hw]
+    have hrep : wRem w (s / d * d) = F * wRem w (s / d) := wRem_repeat hp d
+    rw [hs] at hrep
+    exact_mod_cast hrep
+  have hG : wG (mechanicalWord s r a) s = D.natAbs := Int.gcd_eq_natAbs_right hdiv
+  rw [mechanical_word_G_exact hr0 hr a, hDfact, Int.natAbs_mul, Int.natAbs_natCast] at hG
+  have hAbs : (wD w (s / d)).natAbs = 1 := by
+    apply Nat.eq_of_mul_eq_mul_left hF
+    simpa only [mul_one] using hG.symm
+  have hbase_pos : 0 < wD w (s / d) := by
+    change 0 < D at hD
+    rw [hDfact] at hD
+    exact pos_of_mul_pos_right hD (by positivity : 0 ≤ (F : ℤ))
+  have hbase_one : wD w (s / d) = 1 := by
+    have h := Int.natAbs_of_nonneg hbase_pos.le
+    rwa [hAbs, Int.natCast_one, eq_comm] at h
+  have hr' : 0 < r / d := Nat.div_pos (Nat.gcd_le_left s hr0) hd
+  have hlt : r / d < s / d := reduced_slope_lt hr
+  have hcount : wOdd w (s / d) = r / d := mechanical_word_wOdd hlt _
+  have hpowers : (2 : ℤ) ^ (s / d) - 3 ^ (r / d) = 1 := by
+    simpa only [wD, hcount] using hbase_one
+  obtain ⟨hs2, hr1⟩ := reduced_powers_eq_one hr' hlt hpowers
+  have hbase_c : wRem w (s / d) = 1 ∨ wRem w (s / d) = 2 := by
+    dsimp only [w]
+    rw [hs2, hr1]
+    rcases Nat.mod_two_eq_zero_or_one (a / d) with hmod | hmod <;>
+      norm_num [mechanicalWord, wRem, bit, Nat.add_mod, hmod]
+  rw [hcfact, hDfact, hbase_one]
+  rcases hbase_c with h | h <;> simp [h, mul_comm]
 
 end Collatz

@@ -35,6 +35,7 @@ open Collatz
 #print axioms periodic_iff_word
 #print axioms G6_iff_G2
 #print axioms affW_append
+#print axioms wRem_adjacent_swap
 #print axioms affW_injective
 #print axioms rot_identity_int
 #print axioms G_rot
@@ -47,3 +48,15 @@ open Collatz
 #print axioms spacing_bound
 #print axioms cycle_spacing
 #print axioms periodic_of_shift_parity
+#print axioms G_rotN
+#print axioms gcd_D_wRem_adjacent_swap
+#print axioms G_le_of_pair
+#print axioms not_cycle_of_pair
+#print axioms not_cycle_of_combo
+#print axioms den_rotN
+#print axioms den_eq_one_iff
+#print axioms cycle_min_bound
+#print axioms cycle_len_le
+#print axioms cycle_log_bound
+#print axioms cycle_min_rhin
+#print axioms bounded_j_of_rhin_G6F

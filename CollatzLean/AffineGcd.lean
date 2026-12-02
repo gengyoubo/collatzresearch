@@ -9,6 +9,7 @@ import CollatzLean.WordCycles
 ## 仿射半群
 * `affW w k`：串 w 前 k 位对应的仿射映射 x ↦ (3ʲx + c)/2ᵏ（在 ℚ 上）。
 * `affW_append`：拼接串 ↦ 映射复合（半群同态）。
+* `wRem_adjacent_swap`: 把相邻两位 10 换成 01，常数项增加 2^{前缀长度}·3^{后缀奇数步数}。
 * `affW_injective`：不同的串给出不同的映射（自由半群）。
 
 ## 最大公约数不变量
@@ -74,6 +75,16 @@ theorem wRem_append (m n : ℕ) (w v : ℕ → Bool) :
     rw [show m + (n + 1) = m + n + 1 by omega, wRem, wRem, appendW_add, ih, wOdd,
       pow_add, pow_add]
     ring
+
+/-- 把前缀之后的相邻两位 10 换成 01，常数项增加 2ᵐ·3ʲ，其中 j 是后缀中的奇数步数。 -/
+theorem wRem_adjacent_swap (pre suf : ℕ → Bool) (m n : ℕ) :
+    (wRem (appendW (m + 2) (appendW m pre (fun i => decide (i = 1))) suf) (m + 2 + n) : ℤ) -
+      wRem (appendW (m + 2) (appendW m pre (fun i => decide (i = 0))) suf) (m + 2 + n) =
+      2 ^ m * 3 ^ wOdd suf n := by
+  simp only [wRem_append]
+  norm_num [wOdd, wRem, bit]
+  push_cast
+  ring
 
 /-- 串 w 前 k 位对应的仿射映射 x ↦ (3ʲx + c)/2ᵏ。 -/
 noncomputable def affW (w : ℕ → Bool) (k : ℕ) : ℚ → ℚ :=

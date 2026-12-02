@@ -50,6 +50,12 @@ open Collatz
 #print axioms periodic_of_shift_parity
 #print axioms G_rotN
 #print axioms gcd_D_wRem_adjacent_swap
+#print axioms G_coprime_adjacent_swap
+#print axioms swap_of_integer_G_one
+#print axioms G_eq_one_of_adjacent_swap_rot
+#print axioms mechanical_word_wOdd
+#print axioms mechanical_word_G_one
+#print axioms mechanical_word_no_cycle
 #print axioms G_le_of_pair
 #print axioms not_cycle_of_pair
 #print axioms not_cycle_of_combo

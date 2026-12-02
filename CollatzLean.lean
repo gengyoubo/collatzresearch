@@ -11,4 +11,5 @@ import CollatzLean.AffineGcd
 import CollatzLean.Steiner
 import CollatzLean.Spacing
 import CollatzLean.GcdBound
+import CollatzLean.MechanicalWord
 import CollatzLean.CycleMin

@@ -112,6 +112,27 @@ theorem G_coprime_adjacent_swap (pre suf : ℕ → Bool) (m n : ℕ) :
   rw [← hCoprime]
   exact_mod_cast Int.dvd_gcd hd (dvd_sub hc01 hc10)
 
+/-- 若相邻交换前后的任一个串满足 D ∣ c，则另一个串的 G 为 1。 -/
+theorem swap_of_integer_G_one (pre suf : ℕ → Bool) (m n : ℕ) :
+    let k := m + 2 + n
+    let w10 := appendW (m + 2) (appendW m pre (fun i => decide (i = 0))) suf
+    let w01 := appendW (m + 2) (appendW m pre (fun i => decide (i = 1))) suf
+    (wD w10 k ∣ (wRem w10 k : ℤ) → wG w01 k = 1) ∧
+      (wD w01 k ∣ (wRem w01 k : ℤ) → wG w10 k = 1) := by
+  intro k w10 w01
+  have hD : wD w01 k = wD w10 k := (gcd_D_wRem_adjacent_swap pre suf m n).1
+  have hG : Nat.gcd (wG w10 k) (wG w01 k) = 1 := G_coprime_adjacent_swap pre suf m n
+  have hDvd (w : ℕ → Bool) : wG w k ∣ (wD w k).natAbs := Nat.gcd_dvd_right _ _
+  constructor
+  · intro h
+    have hFull : wG w10 k = (wD w10 k).natAbs := Int.gcd_eq_natAbs_right h
+    have hSmall : wG w01 k ∣ wG w10 k := by rw [hFull, ← hD]; exact hDvd w01
+    simpa only [Nat.gcd_eq_right hSmall] using hG
+  · intro h
+    have hFull : wG w01 k = (wD w01 k).natAbs := Int.gcd_eq_natAbs_right h
+    have hSmall : wG w10 k ∣ wG w01 k := by rw [hFull, hD]; exact hDvd w10
+    simpa only [Nat.gcd_eq_left hSmall] using hG
+
 /-- 若一次相邻交换得到的串也是原串的旋转，则 G = 1。 -/
 theorem G_eq_one_of_adjacent_swap_rot (pre suf : ℕ → Bool) (m n i : ℕ) :
     let k := m + 2 + n

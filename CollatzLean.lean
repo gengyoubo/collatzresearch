@@ -7,3 +7,6 @@ import CollatzLean.Cycles
 import CollatzLean.Tree
 import CollatzLean.OpenGoals
 import CollatzLean.WordCycles
+import CollatzLean.AffineGcd
+import CollatzLean.Steiner
+import CollatzLean.Spacing

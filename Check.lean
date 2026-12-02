@@ -34,3 +34,16 @@ open Collatz
 #print axioms boehm_sontacchi
 #print axioms periodic_iff_word
 #print axioms G6_iff_G2
+#print axioms affW_append
+#print axioms affW_injective
+#print axioms rot_identity_int
+#print axioms G_rot
+#print axioms word_determined
+#print axioms steiner_of_G6
+#print axioms steiner_iff
+#print axioms steiner_small
+#print axioms spacing_two
+#print axioms spacing_three
+#print axioms spacing_bound
+#print axioms cycle_spacing
+#print axioms periodic_of_shift_parity

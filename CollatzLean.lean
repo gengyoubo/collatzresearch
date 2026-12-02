@@ -20,4 +20,7 @@ import CollatzLean.LocalRepeat
 import CollatzLean.NearMechanical
 import CollatzLean.NearMechanicalCycle
 import CollatzLean.NearMechanicalFinite
+import CollatzLean.NearMechanicalDistance
+import CollatzLean.WordDiscrepancy
+import CollatzLean.WordDiscrepancyExamples
 import CollatzLean.LocalRepeat65

@@ -201,6 +201,15 @@ private theorem shared_window_of_rotation_cover {S q M : ℕ} {w : ℕ → Bool}
     rw [Nat.mod_eq_of_lt hti, Nat.mod_add_mod, show i + q + t = i + t + q by omega]
     exact hmatch t ht
 
+/-- 与某个非零旋转仅在少量位置失配的串具有公共未来窗口。 -/
+theorem shared_window_of_rotation_mismatches {S q K : ℕ} {w : ℕ → Bool}
+    (hq0 : 0 < q) (hq : q < S)
+    (hm : ((Finset.range S).filter fun t => w t ≠ w ((t + q) % S)).card < K) :
+    ∃ i j : ℕ, i < S ∧ j < S ∧ i ≠ j ∧ SharedCyclicWindow w S i j (S / K - 1) := by
+  apply shared_window_of_rotation_cover hq0 hq hm
+  intro t ht hdiff
+  exact ⟨t, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr ht, hdiff⟩,
+    Or.inl (Nat.mod_eq_of_lt ht).symm⟩
 
 private theorem repeated_slope_cover {S R a d : ℕ} {w : ℕ → Bool} (hRS : R < S)
     (hcop : ¬ Nat.Coprime R S) (h : CyclicSwapChain S (mechanicalWord S R a) d w) :
@@ -288,7 +297,8 @@ private theorem mechanical_drift_le {S R : ℕ} (hRS : R < S) (a : ℕ) {i j : �
       simpa only [one_mul] using
         add_le_add (mul_le_mul_of_nonneg_right htime (abs_nonneg δ)) (mul_le_mul_of_nonneg_right hrem hα)
 
-private theorem odd_swap_error {p q : ℕ} (hpq : p < q) (w : ℕ → Bool) (i : ℕ) :
+/-- 交换两位只改变分隔两位的前缀计数。 -/
+theorem odd_swap_error {p q : ℕ} (hpq : p < q) (w : ℕ → Bool) (i : ℕ) :
     (wOdd (fun t => w (Equiv.swap p q t)) i : ℤ) - wOdd w i =
       if p < i ∧ i ≤ q then (bit (w q) : ℤ) - bit (w p) else 0 := by
   induction i with
@@ -328,7 +338,8 @@ theorem cyclic_swap_chain_wOdd {S d : ℕ} {base w : ℕ → Bool} (h : CyclicSw
     exact (show wOdd (fun t => v (Equiv.swap p q t)) S = wOdd v S by
       exact_mod_cast (sub_eq_zero.mp he)).trans ih
 
-private theorem odd_swap_error_difference (w : ℕ → Bool) (p q i j : ℕ) :
+/-- 交换两位只改变分隔两位的前缀计数。 -/
+theorem odd_swap_error_difference (w : ℕ → Bool) (p q i j : ℕ) :
     let v := fun t => w (Equiv.swap p q t)
     ((wOdd v i : ℤ) - wOdd w i) - ((wOdd v j : ℤ) - wOdd w j) ≤ 1 := by
   have hsorted {a b : ℕ} (h : a < b) :
@@ -365,21 +376,28 @@ private theorem near_mechanical_drift_le {S R a d : ℕ} {w : ℕ → Bool}
     push_cast
     linarith
 
-/-- 对任意编号起点，局部偏差宽度至多为 |S−R·log₂ 3| + (d+1)·log₂ 3。 -/
-theorem near_mechanical_width {S R a d i j : ℕ} {w : ℕ → Bool}
-    (hRS : R < S) (h : CyclicSwapChain S (mechanicalWord S R a) d w) (hi : i ≤ S) (hj : j ≤ S) :
-    localRepeatWidth (wordDrift w) i j ≤
-      |(S : ℝ) - R * Real.logb 2 3| + ((d : ℝ) + 1) * Real.logb 2 3 := by
+/-- 两两差的上界也控制由三个编号定义的局部宽度。 -/
+theorem localRepeatWidth_le_of_pairwise {f : ℕ → ℝ} {i j S : ℕ} {W : ℝ}
+    (hi : i ≤ S) (hj : j ≤ S) (h : ∀ x ≤ S, ∀ y ≤ S, f x - f y ≤ W) :
+    localRepeatWidth f i j ≤ W := by
   let I : Finset ℕ := {0, i, j}
   have hI : I.Nonempty := ⟨0, by simp [I]⟩
   have hle (t : ℕ) (ht : t ∈ I) : t ≤ S := by
     simp only [I, Finset.mem_insert, Finset.mem_singleton] at ht
     rcases ht with rfl | rfl | rfl <;> omega
-  obtain ⟨x, hx, heX⟩ := Finset.exists_mem_eq_sup' hI (wordDrift w)
-  obtain ⟨y, hy, heY⟩ := Finset.exists_mem_eq_inf' hI (wordDrift w)
-  change I.sup' hI (wordDrift w) - I.inf' hI (wordDrift w) ≤ _
+  obtain ⟨x, hx, heX⟩ := Finset.exists_mem_eq_sup' hI f
+  obtain ⟨y, hy, heY⟩ := Finset.exists_mem_eq_inf' hI f
+  change I.sup' hI f - I.inf' hI f ≤ _
   rw [heX, heY]
-  exact near_mechanical_drift_le hRS h (hle x hx) (hle y hy)
+  exact h x (hle x hx) y (hle y hy)
+
+/-- 从机械词出发的相邻交换链控制任意一对位置的局部宽度。 -/
+theorem near_mechanical_width {S R a d i j : ℕ} {w : ℕ → Bool}
+    (hRS : R < S) (h : CyclicSwapChain S (mechanicalWord S R a) d w) (hi : i ≤ S) (hj : j ≤ S) :
+    localRepeatWidth (wordDrift w) i j ≤
+      |(S : ℝ) - R * Real.logb 2 3| + ((d : ℝ) + 1) * Real.logb 2 3 := by
+  exact localRepeatWidth_le_of_pairwise hi hj fun _ hx _ hy =>
+    near_mechanical_drift_le hRS h hx hy
 
 /-- 统一的 f 与 g 界，由同一对不同位置同时实现。 -/
 theorem near_mechanical_local_repeat {S R a d : ℕ} {w : ℕ → Bool}

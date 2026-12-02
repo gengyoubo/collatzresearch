@@ -25,25 +25,21 @@ private theorem cycleDefect_pos {n S : ℕ} (hn : 1 ≤ n) (hS : 1 ≤ S) (hper 
     linarith
   exact pos_of_mul_pos_left hpos ((log_pos (by norm_num : (1 : ℝ) < 2)).le)
 
-/-- 接近机械词的循环满足两个必要条件。第一个使用局部得分阈值，
-第二个保留循环最小值，便于应用 Rhin 型上界。 -/
-theorem near_mechanical_cycle_necessary {n S R a d : ℕ} {w : ℕ → Bool}
-    (hn : 1 ≤ n) (hR0 : 0 < R) (hRS : R < S)
-    (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
-    (hswap : CyclicSwapChain S (mechanicalWord S R a) d w)
-    (hagree : ∀ t < S, w t = trajWord n t) :
-    let F := (↑(S / (2 * d + 2) - 1) : ℝ)
+/-- 任意奇偶串的公共未来窗口和局部偏差宽度满足的循环必要条件。 -/
+theorem cycle_word_window_necessary {n S i j L : ℕ} {w : ℕ → Bool} {W : ℝ}
+    (hn : 1 ≤ n) (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
+    (hagree : ∀ t < S, w t = trajWord n t)
+    (hi : i < S) (hj : j < S) (hne : i ≠ j) (hwindow : SharedCyclicWindow w S i j L)
+    (hW : localRepeatWidth (wordDrift w) i j ≤ W) :
+    let R := wOdd w S
     let δ := cycleDefect S R
-    0 < δ ∧
-      F < 2 * δ + ((d : ℝ) + 1) * logb 2 3 + logb 2 (R / (3 * δ * log 2)) ∧
-      F < 2 * δ + ((d : ℝ) + 1) * logb 2 3 + logb 2 n := by
-  intro F δ
+    0 < δ ∧ (L : ℝ) < W + δ + logb 2 (R / (3 * δ * log 2)) ∧
+      (L : ℝ) < W + δ + logb 2 n := by
+  intro R δ
   have hS : 1 ≤ S := by omega
   have hper : T^[S] n = n := hperiod ▸ (Function.isPeriodicPt_minimalPeriod T n).eq
-  obtain ⟨hcountW, i, j, hi, hj, hne, hwindow, hW⟩ :=
-    near_mechanical_local_repeat hR0 hRS hswap
   have hcount : oddCount S n = R :=
-    (wOdd_trajWord n S).symm.trans ((w_congr hagree).1.symm.trans hcountW)
+    (wOdd_trajWord n S).symm.trans (w_congr hagree).1.symm
   have hdistinct : T^[i] n ≠ T^[j] n := fun he =>
     hne ((Function.iterate_eq_iterate_iff_of_lt_minimalPeriod
       (by rwa [hperiod]) (by rwa [hperiod])).mp he)
@@ -51,7 +47,7 @@ theorem near_mechanical_cycle_necessary {n S R a d : ℕ} {w : ℕ → Bool}
     intro t
     unfold trajWord
     rw [Function.iterate_add_apply, hper]
-  have hfuture (t : ℕ) (ht : t < S / (2 * d + 2) - 1) :
+  have hfuture (t : ℕ) (ht : t < L) :
       T^[t] (T^[i] n) % 2 = T^[t] (T^[j] n) % 2 := by
     have he := hwindow t ht
     rw [hagree _ (Nat.mod_lt _ (by omega)), hagree _ (Nat.mod_lt _ (by omega)),
@@ -61,7 +57,7 @@ theorem near_mechanical_cycle_necessary {n S R a d : ℕ} {w : ℕ → Bool}
       Function.iterate_add_apply, Function.iterate_add_apply] at hb
     exact hb
   have hδ : 0 < δ := by
-    change 0 < cycleDefect S R
+    change 0 < cycleDefect S (wOdd w S)
     simpa only [hcount] using cycleDefect_pos hn hS hper
   have hdef : -prefixDrift n S = δ := by
     dsimp only [δ, cycleDefect, prefixDrift]
@@ -83,12 +79,10 @@ theorem near_mechanical_cycle_necessary {n S R a d : ℕ} {w : ℕ → Bool}
       I.sup' hI (prefixDrift n) - I.inf' hI (prefixDrift n)
     rw [Finset.sup'_congr hI rfl hdrift, Finset.inf'_congr hI rfl hdrift]
   rw [hwidth] at hW
-  change localRepeatWidth (prefixDrift n) i j ≤ |δ| + ((d : ℝ) + 1) * logb 2 3 at hW
-  rw [abs_of_pos hδ] at hW
   have hthreshold := cycle_local_repeat_lt_threshold (s := 0) hn hS hper hmin hi hj hdistinct hfuture
     (fun t ht => by omega)
   simp only [oddCount, Nat.cast_zero, zero_mul, add_zero, hcount, hdef] at hthreshold
-  refine ⟨hδ, by change F - _ < _ at hthreshold; linarith, ?_⟩
+  refine ⟨hδ, by linarith only [hthreshold, hW], ?_⟩
   have hinf : I.inf' ⟨i, hiI⟩ x = n := by
     apply le_antisymm
     · have h0I : 0 ∈ I := by simp [I]
@@ -100,13 +94,52 @@ theorem near_mechanical_cycle_necessary {n S R a d : ℕ} {w : ℕ → Bool}
   have hspace := cycle_spacing_min_bound (s := 0) hS hper hn hiI hjI
     (fun t ht => (hIk t ht).le) hdistinct hfuture (fun t ht => by omega)
   simp only [oddCount, Nat.cast_zero, zero_mul, add_zero] at hspace
-  change (2 : ℝ) ^ (F - localRepeatWidth (prefixDrift n) i j + prefixDrift n S) <
+  change (2 : ℝ) ^ ((L : ℝ) - localRepeatWidth (prefixDrift n) i j + prefixDrift n S) <
     I.inf' ⟨i, hiI⟩ x at hspace
   rw [hinf] at hspace
   have hlog := logb_lt_logb (by norm_num : (1 : ℝ) < 2) (by positivity) hspace
   have hsign : prefixDrift n S = -δ := by linarith only [hdef]
   rw [logb_rpow (by norm_num) (by norm_num), hsign] at hlog
-  linarith
+  linarith only [hlog, hW]
+
+/-- 候选串只要具有低失配旋转和有界的前缀偏差，就能检验其循环必要条件。
+失配数严格小于 K 时，强制出现长度至少为 ⌊S/K⌋−1 的公共未来窗口。 -/
+theorem cycle_word_rotation_mismatches_necessary {n S q K : ℕ} {w : ℕ → Bool} {W : ℝ}
+    (hn : 1 ≤ n) (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
+    (hagree : ∀ t < S, w t = trajWord n t) (hq0 : 0 < q) (hq : q < S)
+    (hm : ((Finset.range S).filter fun t => w t ≠ w ((t + q) % S)).card < K)
+    (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W) :
+    let R := wOdd w S
+    let δ := cycleDefect S R
+    let L := (↑(S / K - 1) : ℝ)
+    0 < δ ∧ L < W + δ + logb 2 (R / (3 * δ * log 2)) ∧
+      L < W + δ + logb 2 n := by
+  obtain ⟨i, j, hi, hj, hne, hwindow⟩ := shared_window_of_rotation_mismatches hq0 hq hm
+  exact cycle_word_window_necessary hn hperiod hmin hagree hi hj hne hwindow
+    (localRepeatWidth_le_of_pairwise hi.le hj.le hwidth)
+
+/-- 接近机械词的循环满足两个必要条件。第一个使用局部得分阈值，
+第二个保留循环最小值，便于应用 Rhin 型上界。 -/
+theorem near_mechanical_cycle_necessary {n S R a d : ℕ} {w : ℕ → Bool}
+    (hn : 1 ≤ n) (hR0 : 0 < R) (hRS : R < S)
+    (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
+    (hswap : CyclicSwapChain S (mechanicalWord S R a) d w)
+    (hagree : ∀ t < S, w t = trajWord n t) :
+    let F := (↑(S / (2 * d + 2) - 1) : ℝ)
+    let δ := cycleDefect S R
+    0 < δ ∧
+      F < 2 * δ + ((d : ℝ) + 1) * logb 2 3 + logb 2 (R / (3 * δ * log 2)) ∧
+      F < 2 * δ + ((d : ℝ) + 1) * logb 2 3 + logb 2 n := by
+  intro F δ
+  obtain ⟨hcount, i, j, hi, hj, hne, hwindow, hW⟩ :=
+    near_mechanical_local_repeat hR0 hRS hswap
+  obtain ⟨hδ, h1, h2⟩ := cycle_word_window_necessary hn hperiod hmin hagree hi hj hne hwindow hW
+  simp only [hcount] at hδ h1 h2
+  change 0 < δ at hδ
+  have hδreal : 0 < (S : ℝ) - R * logb 2 3 := hδ
+  rw [abs_of_pos hδreal] at h1 h2
+  dsimp only [F, δ, cycleDefect] at h1 h2 ⊢
+  exact ⟨hδ, by linarith only [h1], by linarith only [h2]⟩
 
 private theorem window_lower_real (S d : ℕ) :
     (S : ℝ) / (2 * ((d : ℝ) + 1)) - 2 ≤ (↑(S / (2 * d + 2) - 1) : ℝ) := by

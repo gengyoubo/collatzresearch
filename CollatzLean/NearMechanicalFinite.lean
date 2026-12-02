@@ -63,16 +63,15 @@ private theorem logb_two_three_le_two : logb 2 3 ≤ 2 := by
   simpa only [logb_pow, logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one,
     Nat.cast_ofNat] using h
 
-/-- 长度上界的证书只需检查一个自然数不等式。d 是交换次数的上限。
-得到二次幂上界后，将 q 代回对数项可以再收紧一次。 -/
-theorem near_mechanical_cycle_length_lt_dyadic {C μ : ℝ} {d A b q : ℕ}
+/-- 将线性与对数的比较放宽到整数系数，便于给出显式长度或交换次数的界。 -/
+theorem near_mechanical_cycle_linear_log_integer {C μ : ℝ} {d A b : ℕ}
     (hRhin : RhinBound C μ) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
-    (hcert : (4 * (d + 1)) * (A * (q + 1) + (2 * (d + 1) + 2 + b)) ≤ 2 ^ q)
     {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ d) (hn : 4 * (d + 1) ≤ n)
     (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
     (hagree : ∀ t < S, w t = trajWord n t) :
-    S < min (2 ^ q) ((4 * (d + 1)) * (A * q + (2 * (d + 1) + 2 + b))) := by
+    (S : ℝ) / (4 * ((d : ℝ) + 1)) <
+      A * logb 2 S + (2 * ((d : ℝ) + 1) + 2 + b) := by
   have hCpos : 0 < C := lt_of_lt_of_le (by positivity) hC
   have he : (e : ℝ) ≤ d := by exact_mod_cast hed
   have hnR : (4 : ℝ) * ((d : ℝ) + 1) ≤ n := by exact_mod_cast hn
@@ -99,9 +98,23 @@ theorem near_mechanical_cycle_length_lt_dyadic {C μ : ℝ} {d A b q : ℕ}
     calc
       _ ≤ ((e : ℝ) + 1) * 2 := mul_le_mul_of_nonneg_left hα (by positivity)
       _ ≤ _ := by linarith
+  linarith only [hleft.trans_lt hmain, hμlog, hlogC, hright]
+
+/-- 长度上界的证书只需检查一个自然数不等式。d 是交换次数的上限。
+得到二次幂上界后，将 q 代回对数项可以再收紧一次。 -/
+theorem near_mechanical_cycle_length_lt_dyadic {C μ : ℝ} {d A b q : ℕ}
+    (hRhin : RhinBound C μ) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
+    (hcert : (4 * (d + 1)) * (A * (q + 1) + (2 * (d + 1) + 2 + b)) ≤ 2 ^ q)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ d) (hn : 4 * (d + 1) ≤ n)
+    (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
+    (hagree : ∀ t < S, w t = trajWord n t) :
+    S < min (2 ^ q) ((4 * (d + 1)) * (A * q + (2 * (d + 1) + 2 + b))) := by
+  have h := near_mechanical_cycle_linear_log_integer hRhin hC hμ
+    hed hn hR0 hRS hperiod hmin hswap hagree
   apply linear_log_dyadic_lt (by omega : 0 < S) (by omega : 0 < 4 * (d + 1)) hcert
   push_cast
-  linarith only [hleft.trans_lt hmain, hμlog, hlogC, hright]
+  exact h
 
 private def dropsBelowWithin (n : ℕ) : ℕ → ℕ → Bool
   | 0, x => decide (x < n)
@@ -404,5 +417,94 @@ theorem near_mechanical_one_swap_only_trivial (hRhin : RhinBound (1 / 4096) 14)
   change (↑(S / (2 * e + 2) - 1) : ℝ) <
     2 * cycleDefect S R + ((e : ℝ) + 1) * logb 2 3 + logb 2 n at hnecessary
   linarith only [hnecessary, hδbound, hlogn, hα, hF]
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 0 in
+private theorem checkedMinima16384 : checkSmallCycleMinima 16384 105 = true := by
+  decide +kernel
+
+set_option maxRecDepth 16000 in
+set_option exponentiation.threshold 6000 in
+/-- 在同一 Rhin 型假设下排除至多六次循环相邻交换的非平凡循环。 -/
+theorem near_mechanical_six_swaps_only_trivial (hRhin : RhinBound (1 / 4096) 14)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ 6) (hn : 1 ≤ n)
+    (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
+    (hagree : ∀ t < S, w t = trajWord n t) : n = 1 := by
+  by_contra hne
+  have hS : 1 ≤ S := by omega
+  have hper : T^[S] n = n := hperiod ▸ (Function.isPeriodicPt_minimalPeriod T n).eq
+  have hnlarge : 16384 ≤ n := by
+    by_contra! hlt
+    exact hne (cycle_min_eq_one_of_reaches hn hS hper hmin
+      (reaches_one_of_checkSmallCycleMinima checkedMinima16384 hn hlt.le))
+  have hB : S < 6244 :=
+    near_mechanical_cycle_length_lt_dyadic (b := 12) (A := 15) (q := 13) hRhin
+      (by norm_num) (by norm_num) (by decide) hed (by omega) hR0 hRS hperiod hmin hswap hagree
+  have hSlower : 401 ≤ S := cycle_length_ge_of_farey (M := 16384) (a := 200) (b := 317)
+    (c := 53) (d := 84) (by decide) (by decide) (by decide) (by decide) hnlarge hS hper hmin
+  obtain ⟨_, _, hnecessary⟩ :=
+    near_mechanical_cycle_necessary hn hR0 hRS hperiod hmin hswap hagree
+  have hcount : oddCount S n = R :=
+    (wOdd_trajWord n S).symm.trans ((w_congr hagree).1.symm.trans
+      ((cyclic_swap_chain_wOdd hswap).trans (mechanical_word_wOdd hRS a)))
+  have hδ := cycle_log_bound hn hper hmin hn
+  rw [hcount, ← cycleDefect_mul_log] at hδ
+  have hδbound : cycleDefect S R ≤ 1 / 4 := by
+    have hr : (2 : ℝ) * R ≤ n := by exact_mod_cast (show 2 * R ≤ n by omega)
+    have hsixth : (R : ℝ) / (3 * n) ≤ 1 / 6 := (div_le_iff₀ (by positivity)).mpr (by linarith)
+    have hlog : (2 : ℝ) / 3 < log 2 := by linarith only [Real.log_two_gt_d9]
+    by_contra! h
+    have hh := mul_lt_mul_of_pos_right h (show 0 < log 2 by positivity)
+    linarith only [hh, hδ.trans hsixth, hlog]
+  have hlogn (k : ℕ) (hbound : n < 2 ^ k) : logb 2 n ≤ k := by
+    have h := logb_lt_logb (by norm_num : (1 : ℝ) < 2) (by positivity : (0 : ℝ) < n)
+      (show (n : ℝ) < (2 : ℝ) ^ k by exact_mod_cast hbound)
+    rw [logb_pow, logb_self_eq_one (by norm_num), mul_one] at h
+    exact h.le
+  have hα : logb 2 3 ≤ 8 / 5 := by
+    have h := logb_lt_logb (by norm_num : (1 : ℝ) < 2)
+      (by norm_num : (0 : ℝ) < 3 ^ (5 : ℕ))
+      (show (3 : ℝ) ^ (5 : ℕ) < 2 ^ (8 : ℕ) by norm_num)
+    rw [logb_pow, logb_pow, logb_self_eq_one (by norm_num), mul_one] at h
+    norm_num at h
+    linarith
+  have hwidth : ((e : ℝ) + 1) * logb 2 3 ≤ 56 / 5 := by
+    have he : (e : ℝ) ≤ 6 := by exact_mod_cast hed
+    have h := mul_le_mul_of_nonneg_left hα (show (0 : ℝ) ≤ e + 1 by positivity)
+    linarith only [h, he]
+  have hF (k : ℕ) (hbound : 14 * (k + 1) ≤ S) :
+      (k : ℝ) ≤ (↑(S / (2 * e + 2) - 1) : ℝ) := by
+    have hlen : k + 1 ≤ S / (2 * e + 2) := by
+      apply (Nat.le_div_iff_mul_le (by omega)).mpr
+      calc
+        (k + 1) * (2 * e + 2) ≤ (k + 1) * 14 := Nat.mul_le_mul_left _ (by omega)
+        _ ≤ S := by rwa [Nat.mul_comm]
+    exact_mod_cast (show k ≤ S / (2 * e + 2) - 1 by omega)
+  change (↑(S / (2 * e + 2) - 1) : ℝ) <
+    2 * cycleDefect S R + ((e : ℝ) + 1) * logb 2 3 + logb 2 n at hnecessary
+  by_cases hsmall : S < 485
+  · have hnupper : n < 2 ^ 15 := by
+      by_contra! hlt
+      have h := cycle_length_ge_of_farey (M := 2 ^ 15) (a := 253) (b := 401)
+        (c := 53) (d := 84) (by decide) (by decide) (by decide +kernel) (by decide)
+        hlt hS hper hmin
+      omega
+    have hlog : logb 2 n ≤ (15 : ℝ) := by
+      simpa only [Nat.cast_ofNat] using hlogn 15 hnupper
+    have hlen : (27 : ℝ) ≤ (↑(S / (2 * e + 2) - 1) : ℝ) := by
+      simpa only [Nat.cast_ofNat] using hF 27 (by omega)
+    linarith only [hnecessary, hδbound, hlog, hwidth, hlen]
+  · have hnupper : n < 2 ^ 21 := by
+      by_contra! hlt
+      have h := cycle_length_ge_of_farey (M := 2 ^ 21) (a := 3631) (b := 5755)
+        (c := 665) (d := 1054) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+        hlt hS hper hmin
+      omega
+    have hlog : logb 2 n ≤ (21 : ℝ) := by
+      simpa only [Nat.cast_ofNat] using hlogn 21 hnupper
+    have hlen : (33 : ℝ) ≤ (↑(S / (2 * e + 2) - 1) : ℝ) := by
+      simpa only [Nat.cast_ofNat] using hF 33 (by omega)
+    linarith only [hnecessary, hδbound, hlog, hwidth, hlen]
 
 end Collatz

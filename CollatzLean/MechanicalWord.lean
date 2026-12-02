@@ -21,17 +21,19 @@ private theorem mechanicalWord_div_step {s r : ℕ} (hr : r < s) (a i : ℕ) :
   · simp [mechanicalWord, bit, hbit, h.mpr hbit]
   · simp [mechanicalWord, bit, hbit, mt h.mp hbit]
 
+/-- 前 i 位的奇数步数由两端的整除商给出。 -/
+theorem mechanical_word_prefix_count {s r : ℕ} (hr : r < s) (a i : ℕ) :
+    wOdd (mechanicalWord s r a) i + a / s = (i * r + a) / s := by
+  induction i with
+  | zero => simp [wOdd]
+  | succ i ih =>
+    rw [wOdd, mechanicalWord_div_step hr]
+    omega
+
 /-- 前 s 位恰好包含 r 个奇数步。 -/
 theorem mechanical_word_wOdd {s r : ℕ} (hr : r < s) (a : ℕ) :
     wOdd (mechanicalWord s r a) s = r := by
-  have h : ∀ i, wOdd (mechanicalWord s r a) i + a / s = (i * r + a) / s := by
-    intro i
-    induction i with
-    | zero => simp [wOdd]
-    | succ i ih =>
-      rw [wOdd, mechanicalWord_div_step hr]
-      omega
-  have hs := h s
+  have hs := mechanical_word_prefix_count hr a s
   rw [Nat.mul_add_div (by omega : 0 < s)] at hs
   omega
 
@@ -40,6 +42,58 @@ private theorem residue_injective {s r a i j : ℕ} (hc : Nat.Coprime r s)
   have hmod : i * r + a ≡ j * r + a [MOD s] := h
   have hindex := Nat.ModEq.cancel_right_of_coprime hc.symm (Nat.ModEq.add_right_cancel' a hmod)
   simpa [Nat.ModEq, Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hj] using hindex
+
+private theorem exists_residue_index {s r a b : ℕ} (hc : Nat.Coprime r s) (hb : b < s) :
+    ∃ i < s, (i * r + a) % s = b := by
+  let f (i : Fin s) : Fin s := ⟨(i.val * r + a) % s, Nat.mod_lt _ (Nat.zero_lt_of_lt hb)⟩
+  have hinj : Function.Injective f := by
+    intro i j h
+    exact Fin.ext (residue_injective hc i.isLt j.isLt (congrArg Fin.val h))
+  obtain ⟨i, hi⟩ := Finite.surjective_of_injective hinj ⟨b, hb⟩
+  exact ⟨i.val, i.isLt, congrArg Fin.val hi⟩
+
+/-- 互素斜率的机械词有一个非零旋转，与原词只可能在一对循环相邻位不同。 -/
+theorem mechanical_word_close_rotation {s r : ℕ} (hr0 : 0 < r) (hr : r < s)
+    (hc : Nat.Coprime r s) (a : ℕ) :
+    ∃ q p : ℕ, 0 < q ∧ q < s ∧ p < s ∧
+      ∀ t < s, mechanicalWord s r a t ≠ mechanicalWord s r a ((t + q) % s) →
+        t = p ∨ t = (p + 1) % s := by
+  have hs : 0 < s := by omega
+  obtain ⟨q, hq, hqr⟩ := exists_residue_index (a := 0) hc (by omega : 1 < s)
+  rw [Nat.add_zero] at hqr
+  have hq0 : 0 < q := by
+    by_contra! hn
+    have hzero : q = 0 := by omega
+    simp [hzero] at hqr
+  obtain ⟨p, hp, hpr⟩ := exists_residue_index (a := a) hc (by omega : s - r - 1 < s)
+  have hshift (t : ℕ) : (((t + q) % s) * r + a) % s = (((t * r + a) % s) + 1) % s := by
+    have he : ((t + q) % s) * r + a ≡ (t + q) * r + a [MOD s] :=
+      ((Nat.mod_modEq (t + q) s).mul_right r).add_right a
+    rw [show (t + q) * r + a = (t * r + a) + q * r by ring] at he
+    exact (he.trans ((show q * r ≡ 1 [MOD s] by simpa [Nat.ModEq, Nat.mod_eq_of_lt (by omega : 1 < s)] using hqr).add_left _)).trans
+      (Nat.mod_modEq (t * r + a) s |>.add_right 1 |>.symm)
+  have hnext : (((p + 1) % s) * r + a) % s = s - 1 := by
+    have he : ((p + 1) % s) * r + a ≡ (p * r + a) + r [MOD s] := by
+      have := ((Nat.mod_modEq (p + 1) s).mul_right r).add_right a
+      convert this using 1
+      ring
+    calc
+      _ = ((p * r + a) + r) % s := he
+      _ = ((s - r - 1) + r) % s := by rw [← Nat.mod_add_mod, hpr]
+      _ = s - 1 := by rw [show s - r - 1 + r = s - 1 by omega, Nat.mod_eq_of_lt (by omega)]
+  refine ⟨q, p, hq0, hq, hp, ?_⟩
+  intro t ht hne
+  by_contra! haway
+  have h0 : (t * r + a) % s ≠ s - r - 1 :=
+    fun he => haway.1 (residue_injective hc ht hp (he.trans hpr.symm))
+  have h1 : (t * r + a) % s ≠ s - 1 :=
+    fun he => haway.2 (residue_injective hc ht (Nat.mod_lt _ hs) (he.trans hnext.symm))
+  have hlt := Nat.mod_lt (t * r + a) hs
+  apply hne
+  unfold mechanicalWord
+  rw [hshift, Nat.mod_eq_of_lt (show (t * r + a) % s + 1 < s by omega)]
+  have hbit : s - r ≤ (t * r + a) % s ↔ s - r ≤ (t * r + a) % s + 1 := by omega
+  simp only [hbit]
 
 private theorem mechanicalWord_periodic (s r a : ℕ) : Function.Periodic (mechanicalWord s r a) s := by
   intro i
@@ -198,6 +252,22 @@ theorem mechanical_word_repeat {s r : ℕ} (hr : r < s) (a : ℕ) :
   rw [mechanicalWord_reduce hr a]
   funext i
   exact ((mechanicalWord_periodic (s / d) (r / d) (a / d)).map_mod_nat i).symm
+
+/-- 非互素斜率的机械词有保持所有字位的非零循环移位。 -/
+theorem mechanical_word_exact_short_rotation {S R : ℕ} (hRS : R < S)
+    (hcop : ¬ Nat.Coprime R S) (a : ℕ) :
+    ∃ q, 0 < q ∧ q < S ∧
+      ∀ t, mechanicalWord S R a ((t + q) % S) = mechanicalWord S R a t := by
+  let g := Nat.gcd R S
+  have hS : 0 < S := by omega
+  have hg : 0 < g := Nat.gcd_pos_of_pos_right R hS
+  have hg' : 1 < g := by
+    change g ≠ 1 at hcop
+    omega
+  refine ⟨S / g, Nat.div_pos (Nat.gcd_le_right R hS) hg, Nat.div_lt_self hS hg', ?_⟩
+  intro t
+  rw [(mechanicalWord_periodic S R a).map_mod_nat, mechanicalWord_reduce hRS a]
+  exact mechanicalWord_periodic (S / g) (R / g) (a / g) t
 
 /-- 任意斜率 0 < r/s < 1 的机械词，其 G 恰好是重复所乘的几何和。 -/
 theorem mechanical_word_G_exact {s r : ℕ} (hr0 : 0 < r) (hr : r < s) (a : ℕ) :

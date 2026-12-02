@@ -17,4 +17,7 @@ import CollatzLean.WordRepeat
 import CollatzLean.MechanicalWord
 import CollatzLean.CycleMin
 import CollatzLean.LocalRepeat
+import CollatzLean.NearMechanical
+import CollatzLean.NearMechanicalCycle
+import CollatzLean.NearMechanicalFinite
 import CollatzLean.LocalRepeat65

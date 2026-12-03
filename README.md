@@ -26,6 +26,10 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/Completed.lean` | 以 −1（奇数步的不动点）为基点：x = −1 + P/D，x + 1 = 正项几何级数；变形映射族（2、3 换成任意 A、B，A = 2ˢ、B = 3ˢ）的伸缩恒等式 Aᵏ − Bʲ = (A−1)P + (A−B)N；完备化函数 g_w 的函数方程 g_w(−s) = g_{w*}(s)，回文串为偶函数 |
 | `CollatzLean/Eulerian.lean` | 交替幂和生成函数 F(z) = −1 + Σ (−1)ⁿ nᵏ z^{n−1}（常数 k）：Euler 数与 Euler 多项式 A_k，F(z)·(1+z)^{k+1} = −A_k(−z)，A_k 的系数回文（函数方程）与次数 |
 | `CollatzLean/EulerMellin.lean` | 欧拉乘积对数的 Mellin 变换及变指数倒数幂 Dirichlet 级数的收敛；η(s) = (1 − 2^{1−s})ζ(s) 与 Fermi–Dirac 型 Mellin 积分 |
+| `CollatzLean/EvenDensity.lean` | G3.E（偶数步的统一正下密度）：拆成有界、发散两部分；有界部分已证（δ = 1 − log₃2），G3 ⇒ G3.E |
+| `CollatzLean/OddStepSeries.lean` | 合并映射到达 1 当且仅当奇数步级数的部分和趋于正无穷 |
+| `CollatzLean/Equivalents.lean` | 猜想的等价形式 G8（奇数步下密度 ≤ 0.55）、G9（Σ 2ⁱ/4^{Rᵢ} 发散）、G12（奇偶串最终交替）、G13（Lyapunov 函数）、G14（不变函数为常数）、G15（Collatz 无向图连通）；轨道三分法、非平凡循环的奇数步比例 > 0.56 |
+| `CollatzLean/CosProduct.lean` | 余弦的 Euler 乘积：\|u\| < π 时 ∏(1 − 4u²/((2j+1)²π²)) → cos u，由正弦乘积的奇偶拆分 S_{2N}(2x) = S_N(x)·C_N(x) 推出（ln cos 的 ζ(2k) 级数的准备） |
 | `Check.lean` | 打印每个主要定理用到的公理 |
 
 ## 待证目标的状态
@@ -36,7 +40,14 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | G2 无非平凡循环 | `G2 ∧ G3 ↔ 猜想`、`G6 ↔ G2` | 未证 |
 | G3 无发散轨道（较弱：被 G4 推出） | `G2 ∧ G3 ↔ 猜想`、`G4 → G3` | 未证（开放问题） |
 | G4 M(x) ≤ K·x²（较强：推出 G3） | `G4 → G3` | 未证 |
+| G3.E 偶数步有统一正下密度：∃ δ > 0 ∀ n, liminf (k − jₖ)/k ≥ δ | `G3 → G3.E`、`G3E_divergent → G3.E` | 有界部分已证（`g3E_bounded`，δ = 1 − log₃2 ≈ 0.369）；发散部分未证 |
 | G5 反向树覆盖所有正整数 | `G5 ↔ 猜想` | 未证 |
+| G8 每个轨道的奇数步下密度 ≤ 0.55 | `G8_iff : G8 ↔ 猜想` | 未证 |
+| G9 每个轨道的 Σ 2ⁱ/4^{Rᵢ} 发散 | `G9_iff : G9 ↔ 猜想` | 未证 |
+| G12 每个轨道的奇偶串最终交替 | `G12_iff : G12 ↔ 猜想` | 未证 |
+| G13 存在 V : ℕ → ℕ，n > 1 时 V(T n) < V(n) | `G13_iff : G13 ↔ 猜想` | 未证 |
+| G14 满足 f∘T = f 的实值函数都是常数 | `G14_iff : G14 ↔ 猜想` | 未证 |
+| G15 正整数上的无向图 n — T(n) 连通 | `G15_iff : G15 ↔ 猜想` | 未证 |
 | G6 奇偶串形式：D ∣ c ⇒ c/D ≤ 2 | `G6 ↔ G2` | 未证 |
 G7（生成函数路线）是证明策略而不是具体命题，没有写成 Lean 命题。
 
@@ -141,6 +152,12 @@ k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循�
 `E_{L+1} = (E_L - D * (E_L mod 2)) / 2`。`windowError_eq_iterate` 证明从 c 直接迭代 `windowErrorNext` 即可恢复所有误差。
 
 当 D > 0 时，c − D(2^L−1) ≤ 2^L·E_L ≤ c。特别地，2^L > c 后，序列落在有限整数区间 −D < E_L ≤ 0。一旦 E_L = 0，后续误差也都为零。当 c < D·2^L 时，E_L = 0 当且仅当 D ∣ c。于是 `g6_iff_windowError_zero` 将 G6 刻画为：对任意满足 G6 分母条件的奇偶串，若误差序列在第 L 步归零，那么此时解码出的整数 a₀ 至多为 2。
+
+### G6 的局部进位形式
+
+令 $x_i$ 为有理周期轨道，取 $\kappa\le1$，把 $\kappa x_i$ 向上取整到窗口同余类，得到 $n_i$。以 $H=2^L$ 除相邻状态的仿射误差，得到整数进位 $d_i=(2n_{i+1}-3^{b_i}n_i-b_i)/H$。从 $u_0=0$ 出发，在有理数上递推 $u_{i+1}=(3^{b_i}u_i-d_i)/2$。若整数候选的起点误差小于 $H$，则 `scaledCarryFails_iff_not_dvd` 证明，出现负数或非整数，或整圈未归零，等价于 $D\nmid c$。
+
+当 $0\le\kappa\le1$ 时，首个非零进位若不等于 $-2$，候选立即被排除。首个进位为 $-2$ 时，下一进位若为偶数，候选仍被排除。`g6_iff_carryExclusion` 证明全称排除命题 `G6CarryExclusion` 等价于 G6。`carryExclusion_and_G3_iff` 进一步证明，它与 G3（正整数轨道有界）合起来等价于完整的 Collatz 猜想。
 
 ### 关系
 
@@ -300,10 +317,13 @@ Lean 定理 `mellin_log_neg_alternatingPowerSeries` 用 `HasProd` 表达乘积�
 |---|---|---|
 | $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}=(1-2^{1-s})\zeta(s)$ | $\operatorname{Re}s>1$ | `hasSum_alternating_zeta` |
 | $\int_0^\infty \frac{t^{s-1}}{1+e^t}\,dt=(1-2^{1-s})\Gamma(s)\zeta(s)$ | $\operatorname{Re}s>1$ | `mellin_inv_one_add_exp` |
+| 同上 | $\operatorname{Re}s>0$，$s\ne1$ | `mellin_inv_one_add_exp_of_re_pos` |
+| $\int_0^\infty \frac{dt}{1+e^t}=\log 2$（上式在 $s=1$ 的值） | $s=1$ | `mellin_inv_one_add_exp_one` |
 | $\int_0^\infty t^{s-1}\log(1+e^{-t})\,dt=(1-2^{-s})\Gamma(s)\zeta(s+1)$ | $\operatorname{Re}s>0$ | `mellin_log_one_add_exp_neg` |
 
 证明：$1/(1+e^t)=\sum_{n\ge1}(-1)^{n-1}e^{-nt}$、$\log(1+e^{-t})=\sum_{n\ge1}(-1)^{n-1}e^{-nt}/n$，再用 Mathlib 的 `hasSum_mellin` 逐项积分；η 与 ζ 的关系由奇偶拆分得到。
-第二个积分在 $0<\operatorname{Re}s\le1$ 上也成立（数学上由解析延拓），但级数在那里只条件收敛，Lean 中只证了 $\operatorname{Re}s>1$。
+推广到 $\operatorname{Re}s>0$ 用的是解析延拓：左边由 `mellin_differentiableAt_of_isBigO_rpow_exp` 在右半平面可微，右边在 $s\ne1$ 处可微；右半平面去掉 $1$ 是连通的（四个凸集拼接），再用恒等定理 `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` 从 $\operatorname{Re}s>1$ 延拓过去。
+$s=1$ 单独处理：Mathlib 的 `riemannZeta 1` 是约定值，$(1-2^0)\cdot\zeta(1)=0$ 不是极限值，所以直接用原函数 $-\log(1+e^{-t})$ 算出 $\log 2$。
 第三个积分的被积因子就是 $P_S$ 中的 $\log(1+e^{-y})$。
 
 ### 交替倒数幂 Dirichlet 级数
@@ -322,6 +342,10 @@ $X=\sum_{n\ge1}(-1)^n/n^{k_n}$ 收敛且 $H_k(0)=X$。
    整数循环的串和非循环的串在 F 上能不能区分？
 3. 变化 kₙ 时，F(1) 的 Abel 值是否还能写成 ζ / η 在若干点的值的组合（上面 mod 6 加权时得到
    (1 − 2^{k+1})(1 − 3^{k+1})ζ(−k)，正好出现 2 和 3）？
+
+## 奇数步级数的发散形式
+
+令 $R_i(x)$ 为合并映射 $T$ 的前 $i$ 步中的奇数步数。`TReachesOne_iff_oddStepSeries_diverges` 证明，对每个 $x\ge1$，轨道到达 $1$ 当且仅当 $\sum_{i=1}^N 2^i/4^{R_i(x)}\to+\infty$。到达 $1$ 后，通项每两步重复。始终未到达 $1$ 时，奇数轨道值至少为 $3$，因此可用几何级数比较证明收敛。全称版本是 `collatzConjecture_iff_oddStepSeries_diverges`。
 
 ## 使用
 

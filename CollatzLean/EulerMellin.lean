@@ -373,4 +373,132 @@ theorem mellin_log_one_add_exp_neg {s : ℂ} (hs : 0 < s.re) :
     simp only [norm_div, norm_pow, norm_neg, norm_one, one_pow, Complex.norm_natCast]
     field_simp
 
+/-- 右半平面去掉 `1` 是连通的：由四个凸集首尾相接拼成。 -/
+private theorem isPreconnected_rightHalfPlane_diff_one :
+    IsPreconnected ({z : ℂ | 0 < z.re} \ {1}) := by
+  set A : Set ℂ := {z | 1 < z.re}
+  set P : Set ℂ := {z : ℂ | 0 < z.re} ∩ {z | 0 < z.im}
+  set N : Set ℂ := {z : ℂ | 0 < z.re} ∩ {z | z.im < 0}
+  set L : Set ℂ := {z : ℂ | 0 < z.re} ∩ {z | z.re < 1}
+  have hA : IsPreconnected A := (convex_halfSpace_re_gt 1).isPreconnected
+  have hP : IsPreconnected P :=
+    ((convex_halfSpace_re_gt 0).inter (convex_halfSpace_im_gt 0)).isPreconnected
+  have hN : IsPreconnected N :=
+    ((convex_halfSpace_re_gt 0).inter (convex_halfSpace_im_lt 0)).isPreconnected
+  have hL : IsPreconnected L :=
+    ((convex_halfSpace_re_gt 0).inter (convex_halfSpace_re_lt 1)).isPreconnected
+  have hAP : IsPreconnected (A ∪ P) :=
+    IsPreconnected.union (2 + Complex.I) (by norm_num [A]) (by norm_num [P]) hA hP
+  have hAPN : IsPreconnected (A ∪ P ∪ N) :=
+    IsPreconnected.union (2 - Complex.I) (Or.inl (by norm_num [A])) (by norm_num [N]) hAP hN
+  have hAPNL : IsPreconnected (A ∪ P ∪ N ∪ L) :=
+    IsPreconnected.union ((1 / 2 : ℂ) + Complex.I) (Or.inl (Or.inr (by norm_num [P])))
+      (by norm_num [L]) hAPN hL
+  convert hAPNL using 1
+  ext z
+  simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff, Set.mem_union,
+    Set.mem_inter_iff, A, P, N, L]
+  constructor
+  · rintro ⟨h0, h1⟩
+    rcases lt_trichotomy z.im 0 with hi | hi | hi
+    · exact Or.inl (Or.inr ⟨h0, hi⟩)
+    · rcases lt_trichotomy z.re 1 with hr | hr | hr
+      · exact Or.inr ⟨h0, hr⟩
+      · exact absurd (Complex.ext (by simpa using hr) (by simpa using hi)) h1
+      · exact Or.inl (Or.inl (Or.inl hr))
+    · exact Or.inl (Or.inl (Or.inr ⟨h0, hi⟩))
+  · rintro (((h | ⟨h0, h⟩) | ⟨h0, h⟩) | ⟨h0, h⟩)
+    · exact ⟨by linarith, fun e => by rw [e] at h; simp at h⟩
+    · exact ⟨h0, fun e => by rw [e] at h; simp at h⟩
+    · exact ⟨h0, fun e => by rw [e] at h; simp at h⟩
+    · exact ⟨h0, fun e => by rw [e] at h; simp at h⟩
+
+/-- `s ↦ ∫₀^∞ t^{s-1}/(1+e^t) dt` 在 Re s > 0 上可微。 -/
+theorem differentiableAt_mellin_inv_one_add_exp {s : ℂ} (hs : 0 < s.re) :
+    DifferentiableAt ℂ (mellin (fun t : ℝ => (((1 + Real.exp t)⁻¹ : ℝ) : ℂ))) s := by
+  have hpos (t : ℝ) : 0 < 1 + Real.exp t := by positivity
+  refine mellin_differentiableAt_of_isBigO_rpow_exp (a := 1) (b := 0) one_pos ?_ ?_ ?_ hs
+  · have hc : Continuous fun t : ℝ => (((1 + Real.exp t)⁻¹ : ℝ) : ℂ) :=
+      Complex.continuous_ofReal.comp
+        ((continuous_const.add Real.continuous_exp).inv₀ fun t => (hpos t).ne')
+    exact hc.locallyIntegrable.locallyIntegrableOn _
+  · refine Asymptotics.IsBigO.of_bound 1 (Filter.Eventually.of_forall fun t => ?_)
+    rw [Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr (hpos t)),
+      abs_of_pos (Real.exp_pos _), one_mul, neg_one_mul, Real.exp_neg]
+    exact inv_anti₀ (Real.exp_pos t) (by linarith [hpos t])
+  · refine Asymptotics.IsBigO.of_bound 1 (Filter.Eventually.of_forall fun t => ?_)
+    rw [Complex.norm_real, Real.norm_eq_abs, neg_zero, Real.rpow_zero, norm_one, mul_one,
+      abs_of_pos (inv_pos.mpr (hpos t))]
+    exact inv_le_one_of_one_le₀ (by linarith [Real.exp_pos t])
+
+/-- `(1 - 2^{1-s}) Γ(s) ζ(s)` 在 Re s > 0、s ≠ 1 处可微。 -/
+private theorem differentiableAt_eta_Gamma {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :
+    DifferentiableAt ℂ (fun z => (1 - 2 ^ (1 - z)) * Complex.Gamma z * riemannZeta z) s := by
+  have hpow : DifferentiableAt ℂ (fun z : ℂ => (2 : ℂ) ^ (1 - z)) s :=
+    (differentiableAt_id.const_sub 1).const_cpow (Or.inl two_ne_zero)
+  have hΓ : DifferentiableAt ℂ Complex.Gamma s := by
+    refine Complex.differentiableAt_Gamma s fun m h => ?_
+    have := congrArg Complex.re h
+    simp only [Complex.neg_re, Complex.natCast_re] at this
+    linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+  exact ((differentiableAt_const _).sub hpow).mul hΓ |>.mul (differentiableAt_riemannZeta hs1)
+
+/-- `∫₀^∞ t^{s-1}/(1+e^t) dt = (1 - 2^{1-s}) Γ(s) ζ(s)` 对 Re s > 0、s ≠ 1 成立（解析延拓）。
+在 `s = 1` 处 Mathlib 的 `riemannZeta 1` 是约定值，右边变成 0，所以单独见
+`mellin_inv_one_add_exp_one`。 -/
+theorem mellin_inv_one_add_exp_of_re_pos {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :
+    mellin (fun t : ℝ => (((1 + Real.exp t)⁻¹ : ℝ) : ℂ)) s =
+      (1 - 2 ^ (1 - s)) * Complex.Gamma s * riemannZeta s := by
+  set U : Set ℂ := {z : ℂ | 0 < z.re} \ {1}
+  have hUo : IsOpen U :=
+    (isOpen_lt continuous_const Complex.continuous_re).sdiff isClosed_singleton
+  have hf : AnalyticOnNhd ℂ (mellin (fun t : ℝ => (((1 + Real.exp t)⁻¹ : ℝ) : ℂ))) U :=
+    DifferentiableOn.analyticOnNhd
+      (fun z hz => (differentiableAt_mellin_inv_one_add_exp hz.1).differentiableWithinAt) hUo
+  have hg : AnalyticOnNhd ℂ (fun z => (1 - 2 ^ (1 - z)) * Complex.Gamma z * riemannZeta z) U :=
+    DifferentiableOn.analyticOnNhd
+      (fun z hz => (differentiableAt_eta_Gamma hz.1 hz.2).differentiableWithinAt) hUo
+  have h2 : (2 : ℂ) ∈ U := ⟨by simp, by norm_num⟩
+  have heq : mellin (fun t : ℝ => (((1 + Real.exp t)⁻¹ : ℝ) : ℂ)) =ᶠ[𝓝 (2 : ℂ)]
+      fun z => (1 - 2 ^ (1 - z)) * Complex.Gamma z * riemannZeta z := by
+    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
+      (show (2 : ℂ) ∈ {z : ℂ | 1 < z.re} by norm_num)] with z hz
+    exact mellin_inv_one_add_exp hz
+  exact hf.eqOn_of_preconnected_of_eventuallyEq hg isPreconnected_rightHalfPlane_diff_one h2 heq
+    ⟨hs, hs1⟩
+
+/-- `s = 1`：`∫₀^∞ dt/(1+e^t) = log 2`（右边公式在 s → 1 时的极限）。 -/
+theorem mellin_inv_one_add_exp_one :
+    mellin (fun t : ℝ => (((1 + Real.exp t)⁻¹ : ℝ) : ℂ)) 1 = (Real.log 2 : ℂ) := by
+  have hpos (t : ℝ) : 0 < 1 + Real.exp (-t) := by positivity
+  have hderiv (t : ℝ) : HasDerivAt (fun t => -Real.log (1 + Real.exp (-t)))
+      ((1 + Real.exp t)⁻¹) t := by
+    have h := (((Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)).const_add 1).log
+      (hpos t).ne'
+    refine h.neg.congr_deriv ?_
+    have h1 : 1 + Real.exp t ≠ 0 := by positivity
+    simp only [Function.comp_apply]
+    rw [Real.exp_neg]
+    field_simp
+    ring
+  have hint : IntegrableOn (fun t : ℝ => (1 + Real.exp t)⁻¹) (Ioi 0) := by
+    refine (exp_neg_integrableOn_Ioi 0 one_pos).mono' ?_ ?_
+    · exact ((continuous_const.add Real.continuous_exp).inv₀
+        fun t => (by positivity : (0 : ℝ) < 1 + Real.exp t).ne').aestronglyMeasurable
+    · refine Filter.Eventually.of_forall fun t => ?_
+      rw [Real.norm_eq_abs, abs_of_pos (by positivity), neg_one_mul, Real.exp_neg]
+      exact inv_anti₀ (Real.exp_pos t) (by linarith [Real.exp_pos t])
+  have hlim : Filter.Tendsto (fun t => -Real.log (1 + Real.exp (-t))) Filter.atTop (𝓝 0) := by
+    have h := (tendsto_const_nhds (x := (1 : ℝ))).add Real.tendsto_exp_neg_atTop_nhds_zero
+    have h' := ((Real.continuousAt_log (by norm_num : (1 : ℝ) + 0 ≠ 0)).tendsto.comp h).neg
+    simpa using h'
+  have hI := integral_Ioi_of_hasDerivAt_of_tendsto (hderiv 0).continuousAt.continuousWithinAt
+    (fun t _ => hderiv t) hint hlim
+  unfold mellin
+  rw [setIntegral_congr_fun measurableSet_Ioi
+    (g := fun t : ℝ => (((1 + Real.exp t)⁻¹ : ℝ) : ℂ))
+    (fun t _ => by simp only [sub_self, Complex.cpow_zero, one_smul])]
+  rw [integral_complex_ofReal, hI, neg_zero, Real.exp_zero, one_add_one_eq_two, sub_neg_eq_add,
+    zero_add]
+
 end Collatz

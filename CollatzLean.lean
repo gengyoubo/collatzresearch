@@ -26,8 +26,13 @@ import CollatzLean.WordDiscrepancyExamples
 import CollatzLean.RotationMismatches
 import CollatzLean.ShortCycleWindows
 import CollatzLean.WindowError
+import CollatzLean.CarryExclusion
 import CollatzLean.LocalRepeat65
 import CollatzLean.SignedSum
 import CollatzLean.Completed
 import CollatzLean.Eulerian
 import CollatzLean.EulerMellin
+import CollatzLean.EvenDensity
+import CollatzLean.OddStepSeries
+import CollatzLean.Equivalents
+import CollatzLean.CosProduct

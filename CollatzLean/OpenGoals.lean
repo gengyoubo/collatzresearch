@@ -15,7 +15,9 @@ import CollatzLean.Tree
 | G2 | `G2` | `G2 ∧ G3 ↔ CollatzConjecture` |
 | G3 | `G3` | `G2 ∧ G3 ↔ CollatzConjecture`；`G4 → G3`（G3 较弱） |
 | G4 | `G4` | `G4 → G3`（G4 较强） |
+| G3.E | `G3E`（`EvenDensity.lean`） | `G3 → G3E`；有界部分 `g3E_bounded` 已证，发散部分 `G3E_divergent` 未证 |
 | G5 | `G5` | `G5 ↔ CollatzConjecture` |
+| G8, G9, G12–G15 | `G8` … `G15`（`Equivalents.lean`） | 都 `↔ CollatzConjecture` |
 | G6 | `G6` | `G6 → G2`；反方向 `G6_of_G2` 与 `G6_iff_G2` 在 `WordCycles.lean` |
 
 G7（生成函数路线）是一条证明策略，不是一个具体命题，这里不写成 Lean 命题。

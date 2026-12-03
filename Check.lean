@@ -149,3 +149,12 @@ open Collatz
 #print axioms FPS_coeff_zero
 #print axioms eul_eq_zero
 #print axioms eul_palindrome
+#print axioms mellin_eulerProductLog
+#print axioms mellin_log_of_eulerProduct
+#print axioms mellin_log_neg_alternatingPowerSeries
+#print axioms summable_norm_alternatingReciprocalTerm
+#print axioms summable_norm_alternatingReciprocalTerm_of_pos
+#print axioms hasSum_alternatingReciprocalSeries_zero
+#print axioms hasSum_alternating_zeta
+#print axioms mellin_inv_one_add_exp
+#print axioms mellin_log_one_add_exp_neg

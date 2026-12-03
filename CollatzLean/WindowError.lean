@@ -47,7 +47,14 @@ private theorem windowStepError_mul (S L : ℕ) (w : ℕ → Bool) (i : ℕ) :
     (2 : ℤ) ^ L * windowStepError S L w i = windowStepNumerator S L w i := by
   rw [windowStepError, mul_comm, Int.ediv_mul_cancel (windowStepNumerator_dvd S L w i)]
 
-private theorem cyclicWindowResidue_start_mod (S L : ℕ) (w : ℕ → Bool) (i : ℕ) :
+/-- 清除单步窗口误差的分母，得到原仿射递推的误差。 -/
+theorem windowStepError_affine (S L : ℕ) (w : ℕ → Bool) (i : ℕ) :
+    (2 : ℤ) ^ L * windowStepError S L w i =
+      (3 : ℤ) ^ bit (w (i % S)) * cyclicWindowResidue S w i L + bit (w (i % S)) -
+        2 * cyclicWindowResidue S w (i + 1) L :=
+  windowStepError_mul S L w i
+
+theorem cyclicWindowResidue_start_mod (S L : ℕ) (w : ℕ → Bool) (i : ℕ) :
     cyclicWindowResidue S w (i % S) L = cyclicWindowResidue S w i L := by
   apply terras_injective (cyclicWindowResidue_lt ..) (cyclicWindowResidue_lt ..)
   intro t ht

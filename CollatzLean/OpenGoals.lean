@@ -13,8 +13,8 @@ import CollatzLean.Tree
 |---|---|---|
 | G1 | `G1` | `G1 ↔ CollatzConjecture` |
 | G2 | `G2` | `G2 ∧ G3 ↔ CollatzConjecture` |
-| G3 | `G3` | 同上 |
-| G4 | `G4` | `G4 → G3` |
+| G3 | `G3` | `G2 ∧ G3 ↔ CollatzConjecture`；`G4 → G3`（G3 较弱） |
+| G4 | `G4` | `G4 → G3`（G4 较强） |
 | G5 | `G5` | `G5 ↔ CollatzConjecture` |
 | G6 | `G6` | `G6 → G2`；反方向 `G6_of_G2` 与 `G6_iff_G2` 在 `WordCycles.lean` |
 

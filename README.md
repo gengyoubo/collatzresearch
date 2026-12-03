@@ -25,6 +25,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/SignedSum.lean` | 伸缩和：令 uₜ = 3^{aₜ}·2ᵗ（aₜ = 第 t 步之后的奇数步数），N = 奇数位之和、P = 偶数位之和，则 c = N、D = P − N，整数循环 ⇔ D ∣ (P + N)；循环点的几何级数 c/D = Σ (c/2ᵏ)(3ʲ/2ᵏ)ⁱ |
 | `CollatzLean/Completed.lean` | 以 −1（奇数步的不动点）为基点：x = −1 + P/D，x + 1 = 正项几何级数；变形映射族（2、3 换成任意 A、B，A = 2ˢ、B = 3ˢ）的伸缩恒等式 Aᵏ − Bʲ = (A−1)P + (A−B)N；完备化函数 g_w 的函数方程 g_w(−s) = g_{w*}(s)，回文串为偶函数 |
 | `CollatzLean/Eulerian.lean` | 交替幂和生成函数 F(z) = −1 + Σ (−1)ⁿ nᵏ z^{n−1}（常数 k）：Euler 数与 Euler 多项式 A_k，F(z)·(1+z)^{k+1} = −A_k(−z)，A_k 的系数回文（函数方程）与次数 |
+| `CollatzLean/EulerMellin.lean` | 欧拉乘积对数的 Mellin 变换及变指数倒数幂 Dirichlet 级数的收敛；η(s) = (1 − 2^{1−s})ζ(s) 与 Fermi–Dirac 型 Mellin 积分 |
 | `Check.lean` | 打印每个主要定理用到的公理 |
 
 ## 待证目标的状态
@@ -32,8 +33,9 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | 目标 | 已证明的关系 | 目标本身 |
 |---|---|---|
 | G1 每个 n ≥ 2 停止时间有限 | `G1 ↔ 猜想` | 未证 |
-| G2 无非平凡循环 / G3 无发散轨道 | `G2 ∧ G3 ↔ 猜想` | 未证 |
-| G4 M(x) ≤ K·x² | `G4 → G3` | 未证 |
+| G2 无非平凡循环 | `G2 ∧ G3 ↔ 猜想`、`G6 ↔ G2` | 未证 |
+| G3 无发散轨道（较弱：被 G4 推出） | `G2 ∧ G3 ↔ 猜想`、`G4 → G3` | 未证（开放问题） |
+| G4 M(x) ≤ K·x²（较强：推出 G3） | `G4 → G3` | 未证 |
 | G5 反向树覆盖所有正整数 | `G5 ↔ 猜想` | 未证 |
 | G6 奇偶串形式：D ∣ c ⇒ c/D ≤ 2 | `G6 ↔ G2` | 未证 |
 G7（生成函数路线）是证明策略而不是具体命题，没有写成 Lean 命题。
@@ -228,13 +230,12 @@ G6 ⇔ G2（Lean 已证）
 
 给一个指数序列 k₁, k₂, …，定义
 
-  F(z) = −1 + Σ_{n≥2} (−1)ⁿ · n^{k_{n−1}} · z^{n−1}。
+  F(z) = Σ_{n≥1} (−1)ⁿ · n^{kₙ} · z^{n−1}。
 
-开头的 −1 正好是 n = 1 那一项（(−1)¹·1^{k₀} = −1），所以 F(z) = Σ_{n≥1} (−1)ⁿ n^{k_{n−1}} z^{n−1}。
+开头的 −1 正好是 n = 1 那一项（(−1)¹·1^{k₁} = −1）。
 这个 −1 和上一节的基点 −1（奇数步的不动点，x = −1 + P/D）是同一个数。
 
-z = 1 时形式上就是交替和 Σ (−1)ⁿ n^{kₙ}，也就是上面 X_{n,N} 那种无限和；z 是让它收敛的「正则化变量」。
-|z| < 1 时级数收敛，z → 1 的极限（Abel 和）就是这个发散和的「值」。
+z = 1 时形式上得到交替和 Σ (−1)ⁿ n^{kₙ}。当指数序列有上界时，级数在 |z| < 1 内绝对收敛。若 z 从左趋于 1 时有有限极限，该极限就是交替和的 Abel 和。
 
 ### 常数 k：Euler 多项式（已在 Lean 中证明，`Eulerian.lean`）
 
@@ -279,6 +280,40 @@ kₙ ≡ k 时可以完全算出来：
 
 两者可以合成一个两变量函数：把 3^{aₜ}·2ᵗ 换成 y^{aₜ}·zᵗ，就是上一节的 N(y, z)、P(y, z)
 （`NAB`、`PAB`，A = z、B = y）。伸缩恒等式 z^S − y^R = (z − 1)P + (z − y)N 对任意 y、z 成立（`telescope_AB`）。
+
+### 欧拉乘积的 Mellin 恒等式
+
+设 $\sigma=\operatorname{Re}s>0$ 且 $\sum_{m\ge1}|b_m|m^{-\sigma}<\infty$。
+若对每个 $t>0$ 都有收敛的乘积分解 $-F_k(e^{-t})=\prod_{m\ge1}(1-e^{-mt})^{b_m}$，则
+
+$$
+\mathcal M[\log(-F_k(e^{-t}))](s)=-\Gamma(s)\zeta(s+1)B(s),\qquad
+B(s)=\sum_{m\ge1} b_m m^{-s}.
+$$
+
+Lean 定理 `mellin_log_neg_alternatingPowerSeries` 用 `HasProd` 表达乘积分解。
+`mellin_eulerProductLog` 直接从因子对数的级数出发。Lean 中的下标 `n` 对应公式中的 `n + 1`。
+
+### 交错 zeta 函数与 Fermi–Dirac 积分
+
+| 恒等式 | 条件 | Lean |
+|---|---|---|
+| $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}=(1-2^{1-s})\zeta(s)$ | $\operatorname{Re}s>1$ | `hasSum_alternating_zeta` |
+| $\int_0^\infty \frac{t^{s-1}}{1+e^t}\,dt=(1-2^{1-s})\Gamma(s)\zeta(s)$ | $\operatorname{Re}s>1$ | `mellin_inv_one_add_exp` |
+| $\int_0^\infty t^{s-1}\log(1+e^{-t})\,dt=(1-2^{-s})\Gamma(s)\zeta(s+1)$ | $\operatorname{Re}s>0$ | `mellin_log_one_add_exp_neg` |
+
+证明：$1/(1+e^t)=\sum_{n\ge1}(-1)^{n-1}e^{-nt}$、$\log(1+e^{-t})=\sum_{n\ge1}(-1)^{n-1}e^{-nt}/n$，再用 Mathlib 的 `hasSum_mellin` 逐项积分；η 与 ζ 的关系由奇偶拆分得到。
+第二个积分在 $0<\operatorname{Re}s\le1$ 上也成立（数学上由解析延拓），但级数在那里只条件收敛，Lean 中只证了 $\operatorname{Re}s>1$。
+第三个积分的被积因子就是 $P_S$ 中的 $\log(1+e^{-y})$。
+
+### 交替倒数幂 Dirichlet 级数
+
+`alternatingReciprocalSeries` 定义 $H_k(s)=\sum_{n\ge1}(-1)^n/n^{s+k_n}$。
+若存在统一下界 $k_n\ge a$，则在 $\operatorname{Re}s+a>1$ 时绝对收敛（`summable_norm_alternatingReciprocalTerm`）。
+正整数指数可取 $a=1$，所以 $\operatorname{Re}s>0$ 足以保证绝对收敛。
+若统一下界 $a>1$，`hasSum_alternatingReciprocalSeries_zero` 证明实数级数
+$X=\sum_{n\ge1}(-1)^n/n^{k_n}$ 收敛且 $H_k(0)=X$。
+只要求 $k_n$ 为正整数时，取 $k_{2j}=1$、$k_{2j-1}=2$，偶数项的和按调和级数发散，奇数项的绝对值之和有限，因此 $X$ 发散到 $+\infty$。
 
 ### 开放问题
 

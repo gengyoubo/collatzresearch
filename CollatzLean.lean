@@ -23,4 +23,6 @@ import CollatzLean.NearMechanicalFinite
 import CollatzLean.NearMechanicalDistance
 import CollatzLean.WordDiscrepancy
 import CollatzLean.WordDiscrepancyExamples
+import CollatzLean.RotationMismatches
+import CollatzLean.ShortCycleWindows
 import CollatzLean.LocalRepeat65

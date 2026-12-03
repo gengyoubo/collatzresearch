@@ -119,6 +119,23 @@ theorem cycle_min_rhin {C μ : ℝ} (hR : RhinBound C μ) {n k m : ℕ} (hn : 1 
   rw [e, inv_mul_cancel₀ hkμ.ne', mul_one] at h4
   exact h4
 
+/-- 循环最小元素的对数上界，将 Rhin 型估计中的奇步数放宽至周期长度。 -/
+theorem cycle_log_min_le_of_rhin {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C μ)
+    {n S : ℕ} (hn : 1 ≤ n) (hS : 1 ≤ S) (hper : T^[S] n = n)
+    (hmin : ∀ t < S, n ≤ T^[t] n) :
+    Real.logb 2 n ≤ (μ + 1) * Real.logb 2 S - Real.logb 2 (3 * C) := by
+  have hSr : (0 : ℝ) < S := by exact_mod_cast hS
+  have hnr : (0 : ℝ) < n := by exact_mod_cast hn
+  have hRle : (oddCount S n : ℝ) ≤ S := by exact_mod_cast oddCount_le n S
+  have hpow : 3 * C * (n : ℝ) ≤ (S : ℝ) ^ (μ + 1) := by
+    calc
+      _ ≤ oddCount S n * (S : ℝ) ^ μ := cycle_min_rhin hRhin hn hS hper hmin hn
+      _ ≤ (S : ℝ) * (S : ℝ) ^ μ := mul_le_mul_of_nonneg_right hRle (by positivity)
+      _ = _ := by rw [Real.rpow_add hSr, Real.rpow_one, mul_comm]
+  have hlog := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) (by positivity) hpow
+  rw [Real.logb_mul (by positivity) hnr.ne', Real.logb_rpow_eq_mul_logb_of_pos hSr] at hlog
+  linarith only [hlog]
+
 /-- **G6.F**：非平凡循环的最小元素有超多项式下界。
 对每个 B，存在 J₀，使得最小元素为 n ≠ 1、奇数步数 j ≥ J₀ 的循环都满足 j^B < n。 -/
 def G6F : Prop :=

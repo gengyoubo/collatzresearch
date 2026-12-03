@@ -15,7 +15,8 @@ theorem cycleDefect_mul_log (S R : ℕ) :
   unfold cycleDefect logb
   field_simp
 
-private theorem cycleDefect_pos {n S : ℕ} (hn : 1 ≤ n) (hS : 1 ≤ S) (hper : T^[S] n = n) :
+/-- 正整数循环的对数差为正。 -/
+theorem cycleDefect_pos {n S : ℕ} (hn : 1 ≤ n) (hS : 1 ≤ S) (hper : T^[S] n = n) :
     0 < cycleDefect S (oddCount S n) := by
   have hpow : (3 : ℝ) ^ oddCount S n < 2 ^ S := by exact_mod_cast cycle_pow_lt hn hS hper
   have h := log_lt_log (by positivity) hpow
@@ -171,8 +172,6 @@ theorem near_mechanical_cycle_linear_log {C μ : ℝ} (hC : 0 < C) (hRhin : Rhin
     (S : ℝ) / (4 * ((d : ℝ) + 1)) <
       (μ + 1) * logb 2 S + ((d : ℝ) + 1) * logb 2 3 + 2 - logb 2 (3 * C) := by
   have hS : 1 ≤ S := by omega
-  have hSr : (0 : ℝ) < S := by exact_mod_cast hS
-  have hnr : (0 : ℝ) < n := by exact_mod_cast hn
   have hper : T^[S] n = n := hperiod ▸ (Function.isPeriodicPt_minimalPeriod T n).eq
   have hcount : oddCount S n = R := by
     exact (wOdd_trajWord n S).symm.trans ((w_congr hagree).1.symm.trans
@@ -194,15 +193,7 @@ theorem near_mechanical_cycle_linear_log {C μ : ℝ} (hC : 0 < C) (hRhin : Rhin
         mul_le_mul_of_nonneg_left hlarge hδ.le
       _ = cycleDefect S R * log 2 * (3 * n) := by ring
       _ ≤ S := hδm
-  have hrhin := cycle_min_rhin hRhin hn hS hper hmin hn
-  rw [hcount] at hrhin
-  have hrpow : 3 * C * (n : ℝ) ≤ (S : ℝ) ^ (μ + 1) := by
-    calc
-      _ ≤ R * (S : ℝ) ^ μ := hrhin
-      _ ≤ (S : ℝ) * (S : ℝ) ^ μ := mul_le_mul_of_nonneg_right hRle (by positivity)
-      _ = _ := by rw [rpow_add hSr, rpow_one, mul_comm]
-  have hlog := logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) (by positivity) hrpow
-  rw [logb_mul (by positivity) hnr.ne', logb_rpow_eq_mul_logb_of_pos hSr] at hlog
+  have hlog := cycle_log_min_le_of_rhin hC hRhin hn hS hper hmin
   have hwindow := window_lower_real S d
   have hsplit : (S : ℝ) / (2 * ((d : ℝ) + 1)) = 2 * ((S : ℝ) / (4 * ((d : ℝ) + 1))) := by
     have hd : (d : ℝ) + 1 ≠ 0 := by positivity

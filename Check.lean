@@ -103,6 +103,15 @@ open Collatz
 #print axioms bounded_wordDrift_linear_swap_distance
 #print axioms zeroPairBlockWord_rotation_mismatches
 #print axioms zeroPairBlockWord_shared_window
+#print axioms cycle_min_rotation_mismatch_lower
+#print axioms cycle_min_rotation_mismatch_rhin14_lower
+#print axioms cycle_min_rotation_mismatch_log_lower
+#print axioms cycle_period_bounded_of_rotation_mismatches
+#print axioms checkCyclicWindowOrbit_iff
+#print axioms checkCyclicWindowOrbit_minimalPeriod_iff
+#print axioms cycle_check_short_windows_of_defect
+#print axioms cycle_check_short_windows_of_nat_width
+#print axioms highMismatch65Word_no_cycle
 #print axioms g61_single_swap65
 #print axioms cycle_min_rhin
 #print axioms bounded_j_of_rhin_G6F

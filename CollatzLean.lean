@@ -25,4 +25,8 @@ import CollatzLean.WordDiscrepancy
 import CollatzLean.WordDiscrepancyExamples
 import CollatzLean.RotationMismatches
 import CollatzLean.ShortCycleWindows
+import CollatzLean.WindowError
 import CollatzLean.LocalRepeat65
+import CollatzLean.SignedSum
+import CollatzLean.Completed
+import CollatzLean.Eulerian

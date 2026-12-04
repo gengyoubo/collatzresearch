@@ -31,7 +31,9 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/Equivalents.lean` | 猜想的等价形式 G8（奇数步下密度 ≤ 0.55）、G9（Σ 2ⁱ/4^{Rᵢ} 发散）、G12（奇偶串最终交替）、G13（Lyapunov 函数）、G14（不变函数为常数）、G15（Collatz 无向图连通）；轨道三分法、非平凡循环的奇数步比例 > 0.56 |
 | `CollatzLean/CosProduct.lean` | 余弦的 Euler 乘积：\|u\| < π 时 ∏(1 − 4u²/((2j+1)²π²)) → cos u，由正弦乘积的奇偶拆分 S_{2N}(2x) = S_N(x)·C_N(x) 推出（ln cos 的 ζ(2k) 级数的准备） |
 | `CollatzLean/LogCos.lean` | ln cos 的 ζ(2k) 级数：\|u\| < π/2 时 ln cos u = −Σ_{k≥1} (2^{2k}−1)ζ(2k)/(kπ^{2k})·u^{2k}（`hasSum_log_cos_zeta`）；由余弦乘积取对数、ln(1−t) 展开、非负双重级数交换和奇数项和 Σ1/(2n+1)^s = (1−2^{−s})ζ(s) 得到（ln F_x(z) 展开的准备，不涉及 G9 的证明） |
-| `CollatzLean/SteinerBaker.lean` | Steiner 定理的大 a 部分：1-循环满足 0 < (a+b)log 2 − a log 3 < 1/(2ᵃ−1)（`one_cycle_log_bound`，无条件）；在 log 2、log 3 线性型下界 `LogMeasure c ν`（Baker 理论，作为假设）下得到 G6.A（`steiner_of_measure`），a < 100 由计算覆盖；`steiner_of_measure_big` 用只比较大小的内核检查（`sizeGo`）把计算覆盖扩大到 a < 20002，于是常数只需满足 a ≥ 20002 时 a^ν ≤ c·(2ᵃ−1)（c = 1/100 时 ν ≤ 1399 即可） |
+| `CollatzLean/SteinerBaker.lean` | Steiner 定理的大 a 部分：1-循环满足 0 < (a+b)log 2 − a log 3 < 1/(2ᵃ−1)（`one_cycle_log_bound`，无条件）；在 log 2、log 3 线性型下界 `LogMeasure c ν`（Baker 理论，作为假设）下得到 G6.A（`steiner_of_measure`），a < 100 由计算覆盖；`steiner_of_measure_big` 用只比较大小的内核检查（`sizeGo`）把计算覆盖扩大到 a < 20002，于是常数只需满足 a ≥ 20002 时 a^ν ≤ c·(2ᵃ−1)（c = 1/100 时 ν ≤ 1399 即可）；`steiner_of_lam_lower`：由 `LamLower`（与 E. Merle 仓库 one-obstruction-three-faces-lean 中的 `Logs23.lam_lower` 逐字相同）推出 G6.A |
+| `CollatzLean/Logs23/*.lean` | 移植自 E. Merle, *one-obstruction-three-faces-lean* 的 `logs23/`（CC BY 4.0，DOI 10.5281/zenodo.23498095）：`lam_lower`（k > 20000 ⇒ 1/(2ᵏ−1) ≤ \|(k+l)log 2 − k log 3\|），无假设。20000 < k < 6.34·10¹⁰⁰ 用 log₂3 的两个相邻渐近分数（`Pont.lean`）；k ≥ 2³³⁴ 用 Laurent 型插值行列式、以正性论证代替零点引理（`CauchyBinet`、`GenVandermonde`、`ExpKernel`、`Confluence`、`Interpolation`、`Proposition`、`Constantes`、`TwoLog`）。改动：路径与导入、去掉对 steiner1978 的依赖、`Matrix.mul_apply` 限定名、一处 `maxRecDepth` |
+| `CollatzLean/SteinerFinal.lean` | **G6.A 无条件证明**：`steiner_one_cycle : SteinerOneCycle`、`steiner_reduced : SteinerReduced` |
 | `CollatzLean/TerrasDensity.lean` | Terras 定理：有限停时的自然密度为 1（`terras_density`）；权重和 Σ_{r<2ᵏ} 3^{jₖ}2^{k−jₖ} = 5ᵏ，坏余数比例 ≤ (3125/3456)^{k/5} |
 | `CollatzLean/MasonQ.lean` | 到达 1 的轨道的多项式 Qt、Dt：Qt = x + (3X−2)·Dt，Qt(2/3) = x；由 Mason–Stothers 得 deg Qt + 1 ≤ deg rad((3X−2)·Dt·Qt) |
 | `Check.lean` | 打印每个主要定理用到的公理 |
@@ -80,7 +82,7 @@ k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循�
 
 | 小命题 | 内容 | 状态 | Lean |
 |---|---|---|---|
-| G6.A | **1-循环**（串 1ᵃ0ᵇ）：D ∣ 3ᵃ − 2ᵃ ⇒ a = b = 1。等价的约化形式：a ≥ 2 时 (2^{a+b} − 3ᵃ) ∤ (2ᵇ − 1) | 文献已证（Steiner 1977，用 Baker 型对数线性型下界）。Rukhin（arXiv:1805.10496）给出三个「代数」证明，但其中模运算部分依赖假设 n_max < min(3^τ, 2^E)，这个大小界仍来自 Rhin 的对数线性型下界和计算；**完全不用 Baker 型结果的证明未知** | `Steiner.lean`：`steiner_of_G6`、`steiner_iff`；`steiner_small` 验证了 a < 100 |
+| G6.A | **1-循环**（串 1ᵃ0ᵇ）：D ∣ 3ᵃ − 2ᵃ ⇒ a = b = 1。等价的约化形式：a ≥ 2 时 (2^{a+b} − 3ᵃ) ∤ (2ᵇ − 1) | **已在 Lean 中无条件证明**（`SteinerFinal.lean`）。文献：Steiner 1977（Baker 型对数线性型下界）。Lean 证明：a < 20002 用内核计算（`steiner_small`、`steiner_size_small`），a > 20000 用移植的 `Logs23.lam_lower`（两对数线性型的粗糙有效下界，插值行列式 + 正性论证，仍属 Baker/Laurent 一类方法） | `Steiner.lean`、`SteinerBaker.lean`、`SteinerFinal.lean`：`steiner_one_cycle`、`steiner_reduced` |
 | G6.B | **m-循环**（m 组上升 + 下降段，2m 个参数）的整数性证明 | 文献已证 m ≤ 91（Hercher 2023，大小估计）；纯整数性证明未知 | — |
 | G6.C | 按长度 k 逐个检验：每个 G6(k) 是有限可判定的 | 小的 k 可直接计算；永远只覆盖有限个 k | — |
 | G6.D | c mod D 在所有长度 k 的串上等分布，且误差项小于主项 | 未证；误差项需要突破平方根屏障（约 0.6√N） | — |

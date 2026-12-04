@@ -195,4 +195,31 @@ theorem steiner_of_measure_big {c ν : ℝ} (hm : LogMeasure c ν)
   · exact (steiner_size_small h2 hsmall hlt h').elim
   · exact absurd (hbig a hlarge) (not_le.mpr (one_cycle_of_measure hm h2 hlt h'))
 
+/-! ## 从 `LamLower` 直接得到 G6.A
+
+`LamLower` 与 E. Merle 的仓库 *one-obstruction-three-faces-lean*（CC BY 4.0，
+https://github.com/ericmerle3789/one-obstruction-three-faces-lean ，文件夹 `logs23/`）中的冻结命题
+`Logs23.lam_lower` 逐字相同：那里 `Lam k l = ((k + l : ℕ) : ℝ) * log 2 − k * log 3`。
+该仓库声称在 Lean 4.34.0 / Mathlib v4.34.0 下无假设地证明了它（`Logs23.lam_lower_thm`，
+只用标准公理）；本项目**尚未**移植或复核那份证明，这里只把它作为命题使用。 -/
+
+/-- 对 k > 20000：1/(2ᵏ − 1) ≤ |(k + l)·log 2 − k·log 3|（即 `Logs23.lam_lower`）。 -/
+def LamLower : Prop :=
+  ∀ k l : ℕ, 20000 < k →
+    1 / ((2 : ℝ) ^ k - 1) ≤ |((k + l : ℕ) : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3|
+
+/-- **G6.A（Steiner 定理）由 `LamLower` 推出**：a < 20002 用计算（`steiner_small`、`steiner_size_small`），
+a > 20000 时 `one_cycle_log_bound` 给出 0 < Λ < 1/(2ᵃ − 1)，与 `LamLower` 矛盾。 -/
+theorem steiner_of_lam_lower (hL : LamLower) : SteinerOneCycle := by
+  intro a b ha hlt h
+  rcases Nat.lt_or_ge a 2 with h1 | h2
+  · exact steiner_small ha (by omega) hlt h
+  have h' := (one_cycle_reduce a b (by omega)).1 h
+  rcases Nat.lt_or_ge a 20002 with hsmall | hlarge
+  · exact (steiner_size_small h2 hsmall hlt h').elim
+  · obtain ⟨hpos, hup⟩ := one_cycle_log_bound h2 hlt h'
+    have := hL a b (by omega)
+    rw [abs_of_pos hpos] at this
+    exact absurd hup (not_lt.mpr this)
+
 end Collatz

@@ -40,3 +40,4 @@ import CollatzLean.LogCos
 import CollatzLean.SteinerBaker
 import CollatzLean.TerrasDensity
 import CollatzLean.MasonQ
+import CollatzLean.SteinerFinal

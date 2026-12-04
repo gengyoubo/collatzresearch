@@ -209,3 +209,9 @@ open Collatz
 #print axioms Collatz.not_one_cycle_of_size
 #print axioms Collatz.steiner_size_small
 #print axioms Collatz.steiner_of_measure_big
+#print axioms Collatz.steiner_of_lam_lower
+#print axioms Logs23.lam_lower_thm
+#print axioms Logs23.two_log_lower_thm
+#print axioms Collatz.lamLower_holds
+#print axioms Collatz.steiner_one_cycle
+#print axioms Collatz.steiner_reduced

@@ -205,3 +205,7 @@ open Collatz
 #print axioms Qt_eq
 #print axioms Qt_eval_two_thirds
 #print axioms mason_Qt
+#print axioms Collatz.sizeGo_spec
+#print axioms Collatz.not_one_cycle_of_size
+#print axioms Collatz.steiner_size_small
+#print axioms Collatz.steiner_of_measure_big

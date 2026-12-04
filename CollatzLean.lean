@@ -36,3 +36,7 @@ import CollatzLean.EvenDensity
 import CollatzLean.OddStepSeries
 import CollatzLean.Equivalents
 import CollatzLean.CosProduct
+import CollatzLean.LogCos
+import CollatzLean.SteinerBaker
+import CollatzLean.TerrasDensity
+import CollatzLean.MasonQ

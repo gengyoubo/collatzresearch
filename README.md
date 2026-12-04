@@ -30,6 +30,10 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/OddStepSeries.lean` | 合并映射到达 1 当且仅当奇数步级数的部分和趋于正无穷 |
 | `CollatzLean/Equivalents.lean` | 猜想的等价形式 G8（奇数步下密度 ≤ 0.55）、G9（Σ 2ⁱ/4^{Rᵢ} 发散）、G12（奇偶串最终交替）、G13（Lyapunov 函数）、G14（不变函数为常数）、G15（Collatz 无向图连通）；轨道三分法、非平凡循环的奇数步比例 > 0.56 |
 | `CollatzLean/CosProduct.lean` | 余弦的 Euler 乘积：\|u\| < π 时 ∏(1 − 4u²/((2j+1)²π²)) → cos u，由正弦乘积的奇偶拆分 S_{2N}(2x) = S_N(x)·C_N(x) 推出（ln cos 的 ζ(2k) 级数的准备） |
+| `CollatzLean/LogCos.lean` | ln cos 的 ζ(2k) 级数：\|u\| < π/2 时 ln cos u = −Σ_{k≥1} (2^{2k}−1)ζ(2k)/(kπ^{2k})·u^{2k}（`hasSum_log_cos_zeta`）；由余弦乘积取对数、ln(1−t) 展开、非负双重级数交换和奇数项和 Σ1/(2n+1)^s = (1−2^{−s})ζ(s) 得到（ln F_x(z) 展开的准备，不涉及 G9 的证明） |
+| `CollatzLean/SteinerBaker.lean` | Steiner 定理的大 a 部分：1-循环满足 0 < (a+b)log 2 − a log 3 < 1/(2ᵃ−1)（`one_cycle_log_bound`，无条件）；在 log 2、log 3 线性型下界 `LogMeasure c ν`（Baker 理论，作为假设）下得到 G6.A（`steiner_of_measure`），a < 100 由计算覆盖 |
+| `CollatzLean/TerrasDensity.lean` | Terras 定理：有限停时的自然密度为 1（`terras_density`）；权重和 Σ_{r<2ᵏ} 3^{jₖ}2^{k−jₖ} = 5ᵏ，坏余数比例 ≤ (3125/3456)^{k/5} |
+| `CollatzLean/MasonQ.lean` | 到达 1 的轨道的多项式 Qt、Dt：Qt = x + (3X−2)·Dt，Qt(2/3) = x；由 Mason–Stothers 得 deg Qt + 1 ≤ deg rad((3X−2)·Dt·Qt) |
 | `Check.lean` | 打印每个主要定理用到的公理 |
 
 ## 待证目标的状态

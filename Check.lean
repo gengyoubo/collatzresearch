@@ -98,6 +98,11 @@ open Collatz
 #print axioms G33_limsup
 #print axioms G3_iff_G32'
 #print axioms G3_iff_G31_G32
+#print axioms bridge_univ
+#print axioms bridge_zmod
+#print axioms bridgeEquiv
+#print axioms bridgeEquiv_theta
+#print axioms bridge_iso
 #print axioms near_mechanical_cycle_linear_log_uncond
 #print axioms near_mechanical_cycle_linear_log_integer_uncond
 #print axioms near_mechanical_cycle_length_lt_dyadic_uncond

@@ -215,3 +215,12 @@ open Collatz
 #print axioms Collatz.lamLower_holds
 #print axioms Collatz.steiner_one_cycle
 #print axioms Collatz.steiner_reduced
+#print axioms Collatz.peak_relation
+#print axioms Collatz.peak_two_pow_dvd
+#print axioms Collatz.PeakCycle.peak_log_identity
+#print axioms Collatz.PeakCycle.peak_lam_pos
+#print axioms Collatz.PeakCycle.peak_lam_lt
+#print axioms Collatz.PeakCycle.no_peak_cycle_of_sum_le
+#print axioms Collatz.PeakCycle.no_peak_cycle_of_sum_le_large
+#print axioms Collatz.PeakCycle.no_peak_cycle_long_ascents_bridge
+#print axioms Collatz.PeakCycle.no_peak_cycle_long_ascents

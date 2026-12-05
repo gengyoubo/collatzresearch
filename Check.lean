@@ -91,6 +91,13 @@ open Collatz
 #print axioms G2_of_G62_G64
 #print axioms G6_of_G62_G64
 #print axioms G6_iff_G64_of_G62
+#print axioms orbit_injective_of_unbounded
+#print axioms orbit_tendsto_of_unbounded
+#print axioms orbit_log_le
+#print axioms G33_error
+#print axioms G33_limsup
+#print axioms G3_iff_G32'
+#print axioms G3_iff_G31_G32
 #print axioms near_mechanical_cycle_linear_log_uncond
 #print axioms near_mechanical_cycle_linear_log_integer_uncond
 #print axioms near_mechanical_cycle_length_lt_dyadic_uncond

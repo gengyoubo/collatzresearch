@@ -31,6 +31,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/Eulerian.lean` | 交替幂和生成函数 F(z) = −1 + Σ (−1)ⁿ nᵏ z^{n−1}（常数 k）：Euler 数与 Euler 多项式 A_k，F(z)·(1+z)^{k+1} = −A_k(−z)，A_k 的系数回文（函数方程）与次数 |
 | `CollatzLean/EulerMellin.lean` | 欧拉乘积对数的 Mellin 变换及变指数倒数幂 Dirichlet 级数的收敛；η(s) = (1 − 2^{1−s})ζ(s) 与 Fermi–Dirac 型 Mellin 积分 |
 | `CollatzLean/EvenDensity.lean` | G3.E（偶数步的统一正下密度）：拆成有界、发散两部分；有界部分已证（δ = 1 − log₃2），G3 ⇒ G3.E |
+| `CollatzLean/G3Split.lean` | G3 的拆分 G3.0–G3.3：G3.0（发散轨道互不重复、趋于无穷）与 G3.3（累积误差 Eₖ ≤ (1/6)ln k + O(1)，发散轨道 lim sup Hₖ/ln k ≥ 5/6）无条件证明；归约 **G3 ⇔ G3.2′**、**G3 ⇔ G3.1 ∧ G3.2**。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/OddStepSeries.lean` | 合并映射到达 1 当且仅当奇数步级数的部分和趋于正无穷 |
 | `CollatzLean/Equivalents.lean` | 猜想的等价形式 G8（奇数步下密度 ≤ 0.55）、G9（Σ 2ⁱ/4^{Rᵢ} 发散）、G12（奇偶串最终交替）、G13（Lyapunov 函数）、G14（不变函数为常数）、G15（Collatz 无向图连通）；轨道三分法、非平凡循环的奇数步比例 > 0.56 |
 | `CollatzLean/CosProduct.lean` | 余弦的 Euler 乘积：\|u\| < π 时 ∏(1 − 4u²/((2j+1)²π²)) → cos u，由正弦乘积的奇偶拆分 S_{2N}(2x) = S_N(x)·C_N(x) 推出（ln cos 的 ζ(2k) 级数的准备） |
@@ -49,7 +50,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 |---|---|---|
 | G1 每个 n ≥ 2 停止时间有限 | `G1 ↔ 猜想` | 未证 |
 | G2 无非平凡循环 | `G2 ∧ G3 ↔ 猜想`、`G6 ↔ G2` | 未证 |
-| G3 无发散轨道（较弱：被 G4 推出） | `G2 ∧ G3 ↔ 猜想`、`G4 → G3` | 未证（开放问题） |
+| G3 无发散轨道（较弱：被 G4 推出） | `G2 ∧ G3 ↔ 猜想`、`G4 → G3`、`G3_iff_G32'`、`G3_iff_G31_G32`（见下面「G3 的小命题」） | 未证（开放问题） |
 | G4 M(x) ≤ K·x²（较强：推出 G3） | `G4 → G3` | 未证 |
 | G3.E 偶数步有统一正下密度：∃ δ > 0 ∀ n, liminf (k − jₖ)/k ≥ δ | `G3 → G3.E`、`G3E_divergent → G3.E` | 有界部分已证（`g3E_bounded`，δ = 1 − log₃2 ≈ 0.369）；发散部分未证 |
 | G5 反向树覆盖所有正整数 | `G5 ↔ 猜想` | 未证 |
@@ -61,6 +62,29 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | G15 正整数上的无向图 n — T(n) 连通 | `G15_iff : G15 ↔ 猜想` | 未证 |
 | G6 奇偶串形式：D ∣ c ⇒ c/D ≤ 2 | `G6 ↔ G2` | 未证 |
 G7（生成函数路线）是证明策略而不是具体命题，没有写成 Lean 命题。
+
+## G3 的小命题
+
+记号（T 映射）：xₖ = Tᵏ(n)，Rₖ = 前 k 步的奇数步个数（`oddCount k n`），ρ = ln2/ln3 = log₃2（`logRatio`），
+Hₖ = Rₖ·ln3 − k·ln2（`Hdev k n`）。恒等式 ln xₖ = ln n + Hₖ + Eₖ，其中 Eₖ = Σ_{i<k, xᵢ 奇} ln(1 + 1/(3xᵢ)) ≥ 0。
+Lean 里用的是不等式 ln xₖ ≤ ln n + Hₖ + Σ_{i<k, xᵢ 奇} 1/(3xᵢ)（`orbit_log_le`，对任何轨道成立）。
+
+| 编号 | 内容 | Lean 名称 | 状态 |
+|---|---|---|---|
+| G3.0 | 发散（无界）轨道上的值互不重复，且趋于无穷 | `orbit_injective_of_unbounded`、`orbit_tendsto_of_unbounded` | 已证（待 CI 编译确认） |
+| G3.1 | 对所有正整数轨道 lim sup Rₖ/k ≤ ρ | `G31` | 未证 |
+| G3.2 | 对 Rₖ/k → ρ 的轨道，lim sup Hₖ/ln k < 5/6 | `G32` | 未证 |
+| G3.2′ | 对所有正整数轨道，lim sup Hₖ/ln k < 5/6 | `G32'` | 未证 |
+| G3.3 | 累积误差的对数上界及发散轨道的偏差下界：发散轨道上奇数值互不相同，按重排不等式 Eₖ ≤ (1/3)Σ_{j<k} 1/(2j+1) ≤ (1/3)(1 + ½ln(2k+1))，即 Eₖ ≤ (1/6)ln k + O(1)；又有无穷多个记录下标 i 使 xᵢ > i，所以 lim sup Hₖ/ln k ≥ 1 − 1/6 = 5/6 | `G33_error`、`exists_record`、`G33_limsup` | 已证（待 CI 编译确认） |
+
+已证明的归约（待 CI 编译确认）：
+
+* **G3 ⇔ G3.2′**（`G3_iff_G32'`）：⇐ 由 G3.3 的偏差下界直接矛盾；⇒ 有界轨道 xₖ ≤ B 时 Hₖ ≤ ln B（`Hdev_le_of_bounded`）。
+* **G3 ⇔ G3.1 ∧ G3.2**（`G3_iff_G31_G32`）：发散轨道上 G3.3 给出 Hₖ ≥ −O(ln k)，即 Rₖ/k ≥ ρ − o(1)（`ratio_lower`）；
+  G3.1 补上界后 Rₖ/k → ρ，于是 G3.2 适用，与 G3.3 矛盾。
+* **G3.1 在逻辑上是多余的**：G3.2′ 单独就等价于 G3。G3.1 的作用只是把 G3.2 要处理的轨道缩小到 Rₖ/k → ρ 的那些；
+  它本身也是 G3 的推论（`G31_of_G3`），并不比 G3 容易。
+* 5/6 这个常数来自 G3.3：记录下标处 ln xᵢ ≥ ln i，误差最多吃掉 (1/6)ln i。
 
 ## G6 的小命题
 

@@ -100,7 +100,7 @@ theorem rhin14_upTo_qBr : RhinBoundUpTo (1 / 4096) 14 Logs23.qBr' := by
     have h0 : ((0 : ℕ) : ℝ) * Real.log 3 = 0 := by simp
     linarith
   · have hk2 : 2 ≤ k := by omega
-    rcases lt_or_le j qSm' with hjs | hjs
+    rcases lt_or_ge j qSm' with hjs | hjs
     · -- 0 < j < 10781274：第二对渐近分数
       have he₁ := e₁_sm_le
       have h₁ : (pSm : ℝ) * Real.log 2 - (qSm : ℝ) * Real.log 3 < 0 := by linarith
@@ -116,6 +116,7 @@ theorem rhin14_upTo_qBr : RhinBoundUpTo (1 / 4096) 14 Logs23.qBr' := by
       have hjQ : j < Logs23.qBr' := by omega
       have hgap := Logs23.bridge_gap_thm j (k : ℤ) hj0 hjQ
       have hval := Logs23.bridge_value_thm
+      unfold Logs23.bridge_value at hval
       rw [Int.cast_natCast] at hgap
       have hL : (1 : ℝ) / 10 ^ 101 ≤ (k : ℝ) * Real.log 2 - (j : ℝ) * Real.log 3 := by
         have := hval.trans hgap

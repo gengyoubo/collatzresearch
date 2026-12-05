@@ -58,11 +58,30 @@ theorem three_pow_succ_le_four_pow {k : ℕ} (hk : 4 ≤ k) : 3 ^ (k + 1) ≤ 4 
 
 /-! ## k ≤ 17 的内核穷举 -/
 
+/-- `small_check` 的 Bool 版：对 k, R < 18 逐个检查（只用 `decide` 判定原子比较）。 -/
+def smallCheckB : Bool :=
+  (List.range 18).all fun k => (List.range 18).all fun R =>
+    !decide (3 ^ R < 2 ^ k) || !decide (2 ^ k ≤ 2 * 3 ^ R) || !decide (5 ≤ k) ||
+      (decide (k = 5) && decide (R = 3)) || (decide (k = 8) && decide (R = 5)) ||
+      (decide (k = 16) && decide (R = 10)) || decide (3 ^ k < (2 ^ k - 3 ^ R) ^ 2)
+
+theorem smallCheckB_eq : smallCheckB = true := by decide +kernel
+
 /-- 最小的 k（2^k ≤ 2·3^R）且 k ≤ 17 时，除去 (5,3)、(8,5)、(16,10) 都有 3^k < D²。 -/
-theorem small_check : ∀ k, k < 18 → ∀ R, R < 18 → 3 ^ R < 2 ^ k → 2 ^ k ≤ 2 * 3 ^ R → 5 ≤ k →
-    ¬((k = 5 ∧ R = 3) ∨ (k = 8 ∧ R = 5) ∨ (k = 16 ∧ R = 10)) →
+theorem small_check : ∀ k : ℕ, k < 18 → ∀ R : ℕ, R < 18 → 3 ^ R < 2 ^ k → 2 ^ k ≤ 2 * 3 ^ R →
+    5 ≤ k → ¬((k = 5 ∧ R = 3) ∨ (k = 8 ∧ R = 5) ∨ (k = 16 ∧ R = 10)) →
     3 ^ k < (2 ^ k - 3 ^ R) ^ 2 := by
-  decide +kernel
+  intro k hk R hR h1 h2 h3 h4
+  have hall : (List.range 18).all (fun k => (List.range 18).all fun R =>
+      !decide (3 ^ R < 2 ^ k) || !decide (2 ^ k ≤ 2 * 3 ^ R) || !decide (5 ≤ k) ||
+        (decide (k = 5) && decide (R = 3)) || (decide (k = 8) && decide (R = 5)) ||
+        (decide (k = 16) && decide (R = 10)) || decide (3 ^ k < (2 ^ k - 3 ^ R) ^ 2)) = true :=
+    smallCheckB_eq
+  have h := List.all_eq_true.mp (List.all_eq_true.mp hall k (List.mem_range.mpr hk)) R
+    (List.mem_range.mpr hR)
+  simp only [Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not,
+    decide_eq_true_eq] at h
+  tauto
 
 /-! ## 11 ≤ R ≤ 1110 的递推内核检查 -/
 
@@ -210,10 +229,11 @@ theorem big_R_ineq {k R : ℕ} (hR : 1111 ≤ R) (hlt : 3 ^ R < 2 ^ k) :
     have := Real.log_lt_log (by positivity) h
     rwa [Real.log_pow, Real.log_pow] at this
   have hreal : (3 : ℝ) ^ k < ((2 : ℝ) ^ k - 3 ^ R) ^ 2 := by
-    rcases lt_or_le R Logs23.qBr' with hq | hq
+    rcases lt_or_ge R Logs23.qBr' with hq | hq
     · -- R < qBr′：|Λ| ≥ 10⁻¹⁰¹
       have hgap := Logs23.bridge_gap_thm R (k : ℤ) (by omega) hq
       have hval := Logs23.bridge_value_thm
+      unfold Logs23.bridge_value at hval
       rw [Int.cast_natCast] at hgap
       have hpos : 0 < (k : ℝ) * Real.log 2 - (R : ℝ) * Real.log 3 := by linarith
       have hL : (1 : ℝ) / 10 ^ 101 ≤ (k : ℝ) * Real.log 2 - (R : ℝ) * Real.log 3 := by
@@ -292,7 +312,7 @@ theorem big_R_ineq {k R : ℕ} (hR : 1111 ≤ R) (hlt : 3 ^ R < 2 ^ k) :
 theorem main_ineq {k R : ℕ} (hlt : 3 ^ R < 2 ^ k) (h5 : 5 ≤ k)
     (hex : ¬((k = 5 ∧ R = 3) ∨ (k = 8 ∧ R = 5) ∨ (k = 16 ∧ R = 10))) :
     3 ^ k < (2 ^ k - 3 ^ R) ^ 2 := by
-  rcases lt_or_le (2 * 3 ^ R) (2 ^ k) with hnm | hm
+  rcases lt_or_ge (2 * 3 ^ R) (2 ^ k) with hnm | hm
   · -- k 不是最小的：D > 2^{k−1}
     obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
     have e : 2 ^ (k' + 1) = 2 * 2 ^ k' := by ring
@@ -304,9 +324,9 @@ theorem main_ineq {k R : ℕ} (hlt : 3 ^ R < 2 ^ k) (h5 : 5 ≤ k)
     have h34 : 3 ^ (k' + 1) ≤ 4 ^ k' := three_pow_succ_le_four_pow (by omega)
     rw [h4] at hsq
     exact lt_of_le_of_lt h34 hsq
-  · rcases lt_or_le k 18 with hk18 | hk18
+  · rcases lt_or_ge k 18 with hk18 | hk18
     · exact small_check k hk18 R (by have := R_lt_k_of_pow hlt; omega) hlt hm h5 hex
-    · rcases lt_or_le R 1111 with hR | hR
+    · rcases lt_or_ge R 1111 with hR | hR
       · have hR11 : 11 ≤ R := by
           by_contra h
           push_neg at h
@@ -360,7 +380,7 @@ theorem exc_small (w : ℕ → Bool) (k : ℕ)
     ¬ wD w k ∣ (wRem w k : ℤ) := by
   rcases h with ⟨rfl, hR⟩ | ⟨rfl, hR⟩
   · have hc := w_congr (w := w) (v := listW [w 0, w 1, w 2, w 3, w 4]) (N := 5)
-      (by intro i hi; interval_cases i <;> first | rfl | simp [listW])
+      (by intro i hi; interval_cases i <;> rfl)
     have hD : wD w 5 = 5 := by unfold wD; rw [hR]; norm_num
     rw [hD]
     intro hdvd
@@ -370,7 +390,7 @@ theorem exc_small (w : ℕ → Bool) (k : ℕ)
     exact exc5_key _ _ _ _ _ hR hdvd'
   · have hc := w_congr (w := w)
       (v := listW [w 0, w 1, w 2, w 3, w 4, w 5, w 6, w 7]) (N := 8)
-      (by intro i hi; interval_cases i <;> first | rfl | simp [listW])
+      (by intro i hi; interval_cases i <;> rfl)
     have hD : wD w 8 = 13 := by unfold wD; rw [hR]; norm_num
     rw [hD]
     intro hdvd

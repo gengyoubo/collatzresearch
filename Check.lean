@@ -230,3 +230,11 @@ open Collatz
 #print axioms Collatz.PeakCycle.u_bound_le
 #print axioms Collatz.PeakCycle.coupled
 #print axioms Collatz.PeakCycle.coupled_int
+#print axioms Collatz.PeakCycle.three_dvd_u_iff
+#print axioms Collatz.PeakCycle.v3_u_succ
+#print axioms Collatz.v3_two_pow_sub_one_odd
+#print axioms Collatz.v3_two_pow_sub_one_even
+#print axioms Collatz.PeakCycle.v3_u_succ_of_lt
+#print axioms Collatz.PeakCycle.v3_u_succ_of_gt
+#print axioms Collatz.PeakCycle.lam_lt_U3
+#print axioms Collatz.PeakCycle.U3_lt_U2

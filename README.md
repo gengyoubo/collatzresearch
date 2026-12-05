@@ -34,7 +34,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/SteinerBaker.lean` | Steiner 定理的大 a 部分：1-循环满足 0 < (a+b)log 2 − a log 3 < 1/(2ᵃ−1)（`one_cycle_log_bound`，无条件）；在 log 2、log 3 线性型下界 `LogMeasure c ν`（Baker 理论，作为假设）下得到 G6.A（`steiner_of_measure`），a < 100 由计算覆盖；`steiner_of_measure_big` 用只比较大小的内核检查（`sizeGo`）把计算覆盖扩大到 a < 20002，于是常数只需满足 a ≥ 20002 时 a^ν ≤ c·(2ᵃ−1)（c = 1/100 时 ν ≤ 1399 即可）；`steiner_of_lam_lower`：由 `LamLower`（与 E. Merle 仓库 one-obstruction-three-faces-lean 中的 `Logs23.lam_lower` 逐字相同）推出 G6.A |
 | `CollatzLean/Logs23/*.lean` | 移植自 E. Merle, *one-obstruction-three-faces-lean* 的 `logs23/`（CC BY 4.0，DOI 10.5281/zenodo.23498095）：`lam_lower`（k > 20000 ⇒ 1/(2ᵏ−1) ≤ \|(k+l)log 2 − k log 3\|），无假设。20000 < k < 6.34·10¹⁰⁰ 用 log₂3 的两个相邻渐近分数（`Pont.lean`）；k ≥ 2³³⁴ 用 Laurent 型插值行列式、以正性论证代替零点引理（`CauchyBinet`、`GenVandermonde`、`ExpKernel`、`Confluence`、`Interpolation`、`Proposition`、`Constantes`、`TwoLog`）。改动：路径与导入、去掉对 steiner1978 的依赖、`Matrix.mul_apply` 限定名、一处 `maxRecDepth` |
 | `CollatzLean/SteinerFinal.lean` | **G6.A 无条件证明**：`steiner_one_cycle : SteinerOneCycle`、`steiner_reduced : SteinerReduced` |
-| `CollatzLean/MultiPeak.lean` | G6.B.1、G6.B.2：多峰循环 `PeakCycle m` 的单峰关系、对数恒等式与界 0 < Λ < Σ 1/(2^{aᵢ}−1)；上升段足够长（R < qBr′ 时 aᵢ ≥ 673；一般 aᵢ ≥ 10¹³(⌊log₂ R⌋+1)⁵）的循环不存在 |
+| `CollatzLean/MultiPeak.lean` | G6.B.1、G6.B.2、G6.B.3a–c、G6.B.3d.1–3：多峰循环 `PeakCycle m` 的单峰关系、对数恒等式与界 0 < Λ < Σ 1/(2^{aᵢ}−1)；上升段足够长（R < qBr′ 时 aᵢ ≥ 673；一般 aᵢ ≥ 10¹³(⌊log₂ R⌋+1)⁵）的循环不存在 |
 | `CollatzLean/TerrasDensity.lean` | Terras 定理：有限停时的自然密度为 1（`terras_density`）；权重和 Σ_{r<2ᵏ} 3^{jₖ}2^{k−jₖ} = 5ᵏ，坏余数比例 ≤ (3125/3456)^{k/5} |
 | `CollatzLean/MasonQ.lean` | 到达 1 的轨道的多项式 Qt、Dt：Qt = x + (3X−2)·Dt，Qt(2/3) = x；由 Mason–Stothers 得 deg Qt + 1 ≤ deg rad((3X−2)·Dt·Qt) |
 | `Check.lean` | 打印每个主要定理用到的公理 |
@@ -87,7 +87,16 @@ k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循�
 | G6.B | **m-循环**（m 组上升 + 下降段，2m 个参数）的整数性证明 | 拆成 B.1–B.3。文献已证 m ≤ 91（Hercher 2023，大小估计）；纯整数性证明未知 | `MultiPeak.lean` |
 | G6.B.1 | 多峰循环的对数恒等式：每段 3^{aᵢ}(nᵢ+1) = 2^{aᵢ}(2^{bᵢ}nᵢ₊₁+1)，2^{aᵢ} ∣ nᵢ+1；Λ = S log 2 − R log 3 = Σ log((nᵢ₊₁+1)/(nᵢ₊₁+2^{−bᵢ}))，0 < Λ < Σ 1/(2^{aᵢ}−1) | **已在 Lean 中证明** | `MultiPeak.lean`：`peak_relation`、`peak_two_pow_dvd`、`peak_log_identity`、`peak_lam_pos`、`peak_lam_lt` |
 | G6.B.2 | 排除所有上升段足够长的循环：R < qBr′ 且 Σ 1/(2^{aᵢ}−1) ≤ 10⁻¹⁰¹（特别地，所有 aᵢ ≥ 673）；R ≥ qBr′ 且 Σ ≤ exp(−10¹²ν⁵)；统一形式：所有 aᵢ ≥ 10¹³(⌊log₂ R⌋+1)⁵ 时不存在循环 | **已在 Lean 中无条件证明**（用 `Logs23` 的两对数下界） | `MultiPeak.lean`：`no_peak_cycle_of_sum_le`、`no_peak_cycle_of_sum_le_large`、`no_peak_cycle_long_ascents_bridge`、`no_peak_cycle_long_ascents` |
-| G6.B.3 | 排除含大量短上升段或高度不均匀的循环 | 未解决：Σ 1/(2^{aᵢ}−1) 可能远大于 Λ 的下界，B.2 的方法失效 | — |
+| G6.B.3 | 排除含大量短上升段或高度不均匀的循环 | 拆成 3a–3e；Σ 1/(2^{aᵢ}−1) 可能远大于 Λ 的下界，B.2 的方法失效 | `MultiPeak.lean` |
+| G6.B.3a | 精确二进赋值 v₂(nᵢ+1) = aᵢ；对偶地 v₂(3^{aᵢ}uᵢ − 1) = bᵢ | **已写入 Lean**（待 CI 编译确认） | `v2_exact`、`v2_descent` |
+| G6.B.3b | 奇数因子 uᵢ = (nᵢ+1)/2^{aᵢ}，加强上界 Λ < Σ 1/(2^{aᵢ}uᵢ − 1) | **已写入 Lean**（待 CI 编译确认） | `u_odd`、`lam_lt_u`、`u_bound_le` |
+| G6.B.3c | 循环耦合方程组 3^{aᵢ}uᵢ + 2^{bᵢ} = 2^{a_{i+1}+bᵢ}u_{i+1} + 1 | **已写入 Lean**（待 CI 编译确认） | `coupled`、`coupled_int` |
+| G6.B.3d.1 | 3 ∣ u_{i+1} ⇔ 2 ∣ bᵢ | **已写入 Lean**（待 CI 编译确认） | `three_dvd_u_iff` |
+| G6.B.3d.2 | 精确三进赋值：v₃(u_{i+1}) = v₃(3^{aᵢ}uᵢ + 2^{bᵢ} − 1)；v₃(2ᵇ − 1) = 0（b 奇）或 1 + v₃(b)（b 偶）；两种不等情形下 v₃(u_{i+1}) 的精确值 | **已写入 Lean**（待 CI 编译确认） | `v3_u_succ`、`v3_two_pow_sub_one_odd/even`、`v3_u_succ_of_lt/gt` |
+| G6.B.3d.3 | 保留下降段信息的上界 Λ < U₃ = Σ (2^{bᵢ} − 1)/(3^{aᵢ}uᵢ)，逐项严格小于 3b 的上界 | **已写入 Lean**（待 CI 编译确认） | `lam_lt_U3`、`U3_lt_U2` |
+| G6.B.3d.4 | 二进与三进赋值的循环相容性 | 待研究 | — |
+| G6.B.3d.5 | 奇数因子的整体分布估计 | 未解决 | — |
+| G6.B.3e | 构造最终矛盾 | 未解决 | — |
 | G6.C | 按长度 k 逐个检验：每个 G6(k) 是有限可判定的 | 小的 k 可直接计算；永远只覆盖有限个 k | — |
 | G6.D | c mod D 在所有长度 k 的串上等分布，且误差项小于主项 | 未证；误差项需要突破平方根屏障（约 0.6√N） | — |
 | G6.E | G(w) = gcd(c, D) 的上界：先证弱化版（如「含两种以上段长的串 G(w) < D」） | 完整版等价于 G6，未证。**已证的部分**：G(w) ≤ E(w)，以及判据「某个旋转余项的整数组合 Σλᵢcᵢ = 2ᵃ3ᵇz，0 < \|z\| < D ⇒ 不是循环」（数值上排除了所有测试过的串，见 G6.2） | `GcdBound.lean`：`G_le_of_pair`、`not_cycle_of_pair`、`not_cycle_of_combo`、`den_rotN`、`den_eq_one_iff` |

@@ -23,8 +23,12 @@ import CollatzLean.Logs23.TwoLog
 | G6.B.3a | 精确二进赋值 v₂(nᵢ + 1) = aᵢ（`v2_exact`）；对偶地 v₂(3^{aᵢ}uᵢ − 1) = bᵢ（`v2_descent`） | ✓ |
 | G6.B.3b | 奇数因子 uᵢ = (nᵢ + 1)/2^{aᵢ}（`u_odd`、`n_add_one_eq`）；加强上界 Λ < Σᵢ 1/(2^{aᵢ}uᵢ − 1)（`lam_lt_u`，每项不超过 B.1d 的对应项：`u_bound_le`） | ✓ |
 | G6.B.3c | uᵢ 的循环耦合方程组：3^{aᵢ}uᵢ + 2^{bᵢ} = 2^{a_{i+1}+bᵢ}u_{i+1} + 1（`coupled`），即 3^{aᵢ}uᵢ − 1 = 2^{bᵢ}(2^{a_{i+1}}u_{i+1} − 1)（`coupled_int`） | ✓ |
-| G6.B.3d | uᵢ 的整体分布与下界 | 未解决 |
-| G6.B.3e | 用行列式或数论下界排除剩余循环 | 未解决 |
+| G6.B.3d.1 | 3 ∣ u_{i+1} ⇔ 2 ∣ bᵢ（`three_dvd_u_iff`） | ✓ |
+| G6.B.3d.2 | 精确三进赋值：v₃(u_{i+1}) = v₃(3^{aᵢ}uᵢ + 2^{bᵢ} − 1)（`v3_u_succ`）；v₃(2ᵇ − 1) = 0（b 奇）或 1 + v₃(b)（b 偶，LTE）；v₃(2^{bᵢ} − 1) < aᵢ ⇒ v₃(u_{i+1}) = v₃(2^{bᵢ} − 1)，aᵢ + v₃(uᵢ) < v₃(2^{bᵢ} − 1) ⇒ v₃(u_{i+1}) = aᵢ + v₃(uᵢ) | ✓ |
+| G6.B.3d.3 | 保留下降段信息的上界 U₃：Λ < Σᵢ (2^{bᵢ} − 1)/(3^{aᵢ}uᵢ)（`lam_lt_U3`），逐项严格小于 3b 的对应项（`U3_lt_U2`） | ✓ |
+| G6.B.3d.4 | 二进与三进赋值的循环相容性 | 待研究 |
+| G6.B.3d.5 | 奇数因子的整体分布估计 | 未解决 |
+| G6.B.3e | 构造最终矛盾（行列式或数论下界） | 未解决 |
 
 下界来自移植的 `CollatzLean/Logs23/`（E. Merle，CC BY 4.0）：`bridge_gap_thm`、`bridge_value_thm`、
 `two_log_lower_thm`。
@@ -109,6 +113,46 @@ theorem peak_odd_part {a b x y : ℕ} (hb : 1 ≤ b) (h : PeakStep a b x y) :
     ((Nat.even_pow.2 ⟨even_two, by omega⟩).mul_right y).add_one
   rw [← h3] at hodd
   exact Nat.odd_iff.1 (Nat.odd_mul.1 hodd).2
+
+/-- 2ᵇ mod 3：b 偶时为 1，b 奇时为 2。 -/
+theorem two_pow_mod_three (b : ℕ) : 2 ^ b % 3 = if b % 2 = 0 then 1 else 2 := by
+  induction b with
+  | zero => norm_num
+  | succ b ih =>
+    rw [pow_succ, Nat.mul_mod, ih]
+    split_ifs <;> omega
+
+/-- 若 v_p(y) < v_p(x)，则 v_p(x + y) = v_p(y)。 -/
+theorem mult_add_eq_of_lt {p x y : ℕ} [hp : Fact p.Prime] (hx : x ≠ 0) (hy : y ≠ 0)
+    (h : multiplicity p y < multiplicity p x) : multiplicity p (x + y) = multiplicity p y := by
+  have hxy : x + y ≠ 0 := by omega
+  refine le_antisymm (not_lt.1 fun hc => ?_) ?_
+  · have h1 : p ^ (multiplicity p y + 1) ∣ x + y :=
+      (multiplicity_dvd_iff_le hxy).2 (Nat.succ_le_of_lt hc)
+    have h2 : p ^ (multiplicity p y + 1) ∣ x :=
+      (multiplicity_dvd_iff_le hx).2 (Nat.succ_le_of_lt h)
+    exact pow_succ_multiplicity_not_dvd hy ((Nat.dvd_add_right h2).1 h1)
+  · rw [← multiplicity_dvd_iff_le hxy]
+    exact dvd_add ((multiplicity_dvd_iff_le hx).2 h.le) ((multiplicity_dvd_iff_le hy).2 le_rfl)
+
+/-- b 奇时 v₃(2ᵇ − 1) = 0。 -/
+theorem v3_two_pow_sub_one_odd {b : ℕ} (ho : b % 2 = 1) : multiplicity 3 (2 ^ b - 1) = 0 := by
+  apply multiplicity_eq_zero_of_not_dvd
+  have h := two_pow_mod_three b
+  rw [if_neg (by omega)] at h
+  have h1 : 1 ≤ 2 ^ b := Nat.one_le_two_pow
+  omega
+
+/-- b 偶（b ≠ 0）时 v₃(2ᵇ − 1) = 1 + v₃(b)（升幂引理）。 -/
+theorem v3_two_pow_sub_one_even {b : ℕ} (hb : b ≠ 0) (he : 2 ∣ b) :
+    multiplicity 3 (2 ^ b - 1) = 1 + multiplicity 3 b := by
+  obtain ⟨k, rfl⟩ := he
+  have hk : k ≠ 0 := by omega
+  have h := Nat.multiplicity_pow_sub_pow (p := 3) (x := 4) (y := 1) ⟨1, rfl⟩ (by norm_num)
+    (by decide) (by decide) hk
+  rw [one_pow, show (4 : ℕ) - 1 = 3 from rfl, Nat.Prime.multiplicity_self] at h
+  rw [pow_mul, show (2 : ℕ) ^ 2 = 4 from rfl, h, Nat.multiplicity_mul (p := 3) (by norm_num) hk,
+    multiplicity_eq_zero_of_not_dvd (by decide : ¬ 3 ∣ 2), zero_add]
 
 /-! ## G6.B.1：多峰循环 -/
 
@@ -375,18 +419,18 @@ theorem n_odd (c : PeakCycle m) (i : Fin m) : c.n i % 2 = 1 := by
     rw [h]; exact Dvd.dvd.mul_right (dvd_pow_self 2 (by have := c.ha i; omega)) _
   omega
 
-/-- **G6.B.3a 精确二进赋值**：v₂(nᵢ + 1) = aᵢ。 -/
-theorem v2_exact (c : PeakCycle m) (i : Fin m) : padicValNat 2 (c.n i + 1) = c.a i := by
+/-- **G6.B.3a 精确二进赋值**：v₂(nᵢ + 1) = aᵢ（`multiplicity 2` 即 v₂）。 -/
+theorem v2_exact (c : PeakCycle m) (i : Fin m) : multiplicity 2 (c.n i + 1) = c.a i := by
   have hu := c.u_odd i
-  rw [c.n_add_one_eq i, padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,
-    padicValNat.eq_zero_of_not_dvd (by omega), add_zero]
+  rw [c.n_add_one_eq i, Nat.multiplicity_mul (p := 2) (by positivity) (by omega),
+    Nat.multiplicity_prime_pow (p := 2), multiplicity_eq_zero_of_not_dvd (by omega), add_zero]
 
 /-- G6.B.3a 的对偶：v₂(3^{aᵢ}uᵢ − 1) = bᵢ（下降段长度也由 uᵢ 精确决定）。 -/
 theorem v2_descent (c : PeakCycle m) (i : Fin m) :
-    padicValNat 2 (3 ^ c.a i * c.u i - 1) = c.b i := by
+    multiplicity 2 (3 ^ c.a i * c.u i - 1) = c.b i := by
   have hn := c.n_odd (i + 1)
-  rw [c.u_relation i, Nat.add_sub_cancel, padicValNat.mul (by positivity) (by omega),
-    padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd (by omega), add_zero]
+  rw [c.u_relation i, Nat.add_sub_cancel, Nat.multiplicity_mul (p := 2) (by positivity) (by omega),
+    Nat.multiplicity_prime_pow (p := 2), multiplicity_eq_zero_of_not_dvd (by omega), add_zero]
 
 /-- 实数形式：nᵢ = 2^{aᵢ}uᵢ − 1。 -/
 theorem n_real (c : PeakCycle m) (i : Fin m) :
@@ -447,6 +491,113 @@ theorem coupled_int (c : PeakCycle m) (i : Fin m) :
   push_cast at h
   rw [pow_add] at h
   linear_combination h
+
+/-! ## G6.B.3d.1–3：三进信息与 U₃ -/
+
+/-- **G6.B.3d.1**：3 ∣ u_{i+1} ⇔ 2 ∣ bᵢ。 -/
+theorem three_dvd_u_iff (c : PeakCycle m) (i : Fin m) : 3 ∣ c.u (i + 1) ↔ 2 ∣ c.b i := by
+  have h := c.coupled i
+  have hX : 3 ∣ 3 ^ c.a i * c.u i :=
+    Dvd.dvd.mul_right (dvd_pow_self 3 (by have := c.ha i; omega)) _
+  have hY := two_pow_mod_three (c.b i)
+  have hZ := two_pow_mod_three (c.a (i + 1) + c.b i)
+  have hZW := Nat.mul_mod (2 ^ (c.a (i + 1) + c.b i)) (c.u (i + 1)) 3
+  generalize 3 ^ c.a i * c.u i = X at h hX
+  generalize 2 ^ (c.a (i + 1) + c.b i) = Z at h hZ hZW
+  generalize 2 ^ c.b i = Y at h hY
+  generalize c.u (i + 1) = W at h hZW ⊢
+  split_ifs at hY hZ <;> rw [hZ] at hZW <;> constructor <;> intro hh <;> omega
+
+/-- 3^{aᵢ}uᵢ 的三进赋值：aᵢ + v₃(uᵢ)。 -/
+theorem v3_head (c : PeakCycle m) (i : Fin m) :
+    multiplicity 3 (3 ^ c.a i * c.u i) = c.a i + multiplicity 3 (c.u i) := by
+  have hu := c.u_pos i
+  rw [Nat.multiplicity_mul (p := 3) (by positivity) (by omega), Nat.multiplicity_prime_pow (p := 3)]
+
+/-- **G6.B.3d.2 精确三进赋值关系**：v₃(u_{i+1}) = v₃(3^{aᵢ}uᵢ + 2^{bᵢ} − 1)。 -/
+theorem v3_u_succ (c : PeakCycle m) (i : Fin m) :
+    multiplicity 3 (c.u (i + 1)) = multiplicity 3 (3 ^ c.a i * c.u i + 2 ^ c.b i - 1) := by
+  have hu := c.u_pos (i + 1)
+  have hnd : ¬ 3 ∣ 2 ^ (c.a (i + 1) + c.b i) := fun h => by
+    have := Nat.Prime.dvd_of_dvd_pow Nat.prime_three h; omega
+  rw [c.coupled i, Nat.add_sub_cancel, Nat.multiplicity_mul (p := 3) (by positivity) (by omega),
+    multiplicity_eq_zero_of_not_dvd hnd, zero_add]
+
+theorem two_pow_b_sub_one_pos (c : PeakCycle m) (i : Fin m) : 1 ≤ 2 ^ c.b i - 1 := by
+  have := Nat.pow_le_pow_right (show 0 < 2 by norm_num) (c.hb i)
+  rw [pow_one] at this
+  omega
+
+/-- G6.B.3d.2：v₃(2^{bᵢ} − 1) < aᵢ 时，v₃(u_{i+1}) = v₃(2^{bᵢ} − 1)。 -/
+theorem v3_u_succ_of_lt (c : PeakCycle m) (i : Fin m)
+    (h : multiplicity 3 (2 ^ c.b i - 1) < c.a i) :
+    multiplicity 3 (c.u (i + 1)) = multiplicity 3 (2 ^ c.b i - 1) := by
+  have hb := c.two_pow_b_sub_one_pos i
+  have hu := c.u_pos i
+  have hX : 3 ^ c.a i * c.u i ≠ 0 := mul_ne_zero (by positivity) (by omega)
+  have hY : 2 ^ c.b i - 1 ≠ 0 := by omega
+  have hlt : multiplicity 3 (2 ^ c.b i - 1) < multiplicity 3 (3 ^ c.a i * c.u i) := by
+    rw [c.v3_head i]; omega
+  rw [c.v3_u_succ i, Nat.add_sub_assoc Nat.one_le_two_pow]
+  exact mult_add_eq_of_lt hX hY hlt
+
+/-- G6.B.3d.2：aᵢ + v₃(uᵢ) < v₃(2^{bᵢ} − 1) 时，v₃(u_{i+1}) = aᵢ + v₃(uᵢ)。 -/
+theorem v3_u_succ_of_gt (c : PeakCycle m) (i : Fin m)
+    (h : c.a i + multiplicity 3 (c.u i) < multiplicity 3 (2 ^ c.b i - 1)) :
+    multiplicity 3 (c.u (i + 1)) = c.a i + multiplicity 3 (c.u i) := by
+  have hb := c.two_pow_b_sub_one_pos i
+  have hu := c.u_pos i
+  have hX : 3 ^ c.a i * c.u i ≠ 0 := mul_ne_zero (by positivity) (by omega)
+  have hY : 2 ^ c.b i - 1 ≠ 0 := by omega
+  have hlt : multiplicity 3 (3 ^ c.a i * c.u i) < multiplicity 3 (2 ^ c.b i - 1) := by
+    rw [c.v3_head i]; exact h
+  rw [c.v3_u_succ i, Nat.add_sub_assoc Nat.one_le_two_pow, add_comm (3 ^ c.a i * c.u i),
+    ← c.v3_head i]
+  exact mult_add_eq_of_lt hY hX hlt
+
+/-- **G6.B.3d.3**：termᵢ < (2^{bᵢ} − 1)/(3^{aᵢ}uᵢ)（保留下降段长度 bᵢ 的信息）。 -/
+theorem term_lt_U3 (c : PeakCycle m) (i : Fin m) :
+    c.term i < ((2 : ℝ) ^ c.b i - 1) / ((3 : ℝ) ^ c.a i * c.u i) := by
+  have he := c.eps_lt_one i
+  have he0 := c.eps_pos i
+  have hrel : (3 : ℝ) ^ c.a i * c.u i = 2 ^ c.b i * c.n (i + 1) + 1 := by
+    exact_mod_cast c.u_relation i
+  have h2b : (0 : ℝ) < 2 ^ c.b i := by positivity
+  have hBε : (2 : ℝ) ^ c.b i * (1 / 2 ^ c.b i) = 1 := by field_simp
+  set ε : ℝ := 1 / 2 ^ c.b i with hε
+  set x : ℝ := (c.n (i + 1) : ℝ) with hx
+  have hx0 : 0 ≤ x := Nat.cast_nonneg _
+  have hpos : 0 < x + ε := by positivity
+  have hd : (2 : ℝ) ^ c.b i * x + 1 ≠ 0 := by
+    have := mul_nonneg h2b.le hx0
+    exact (show (0 : ℝ) < 2 ^ c.b i * x + 1 by linarith).ne'
+  have hgt : 1 < (x + 1) / (x + ε) := by rw [one_lt_div hpos]; linarith
+  rw [hrel]
+  calc c.term i = Real.log ((x + 1) / (x + ε)) := rfl
+    _ < (x + 1) / (x + ε) - 1 := Real.log_lt_sub_one_of_pos (by linarith) hgt.ne'
+    _ = (1 - ε) / (x + ε) := by field_simp; ring
+    _ = ((2 : ℝ) ^ c.b i - 1) / (2 ^ c.b i * x + 1) := by
+        rw [div_eq_div_iff hpos.ne' hd]
+        linear_combination (-(1 + x)) * hBε
+
+/-- **G6.B.3d.3 加强上界**：Λ < U₃ = Σᵢ (2^{bᵢ} − 1)/(3^{aᵢ}uᵢ)。 -/
+theorem lam_lt_U3 (c : PeakCycle m) :
+    c.Lam < ∑ i, ((2 : ℝ) ^ c.b i - 1) / ((3 : ℝ) ^ c.a i * c.u i) := by
+  rw [peak_log_identity]
+  exact Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun i _ => c.term_lt_U3 i)
+
+/-- U₃ 逐项严格小于 3b 的对应项：(2^{bᵢ} − 1)/(3^{aᵢ}uᵢ) < 1/(2^{a_{i+1}}u_{i+1} − 1)。 -/
+theorem U3_lt_U2 (c : PeakCycle m) (i : Fin m) :
+    ((2 : ℝ) ^ c.b i - 1) / ((3 : ℝ) ^ c.a i * c.u i) <
+      1 / ((2 : ℝ) ^ c.a (i + 1) * c.u (i + 1) - 1) := by
+  rw [← c.n_real]
+  have hrel : (3 : ℝ) ^ c.a i * c.u i = 2 ^ c.b i * c.n (i + 1) + 1 := by
+    exact_mod_cast c.u_relation i
+  have hn : (1 : ℝ) ≤ c.n (i + 1) := by
+    have := c.n_odd (i + 1); exact_mod_cast (show 1 ≤ c.n (i + 1) by omega)
+  have h2b : (0 : ℝ) < 2 ^ c.b i := by positivity
+  rw [hrel, div_lt_div_iff₀ (by positivity) (by linarith)]
+  nlinarith
 
 end PeakCycle
 

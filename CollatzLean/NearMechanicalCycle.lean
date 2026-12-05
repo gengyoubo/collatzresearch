@@ -163,8 +163,9 @@ private theorem window_lower_real (S d : ℕ) :
   linarith
 
 /-- 大于门槛的循环最小值给出线性与对数比较的不等式。 -/
-theorem near_mechanical_cycle_linear_log {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C μ)
-    {n S R a d : ℕ} {w : ℕ → Bool} (hn : 1 ≤ n) (hR0 : 0 < R) (hRS : R < S)
+theorem near_mechanical_cycle_linear_log_upTo {C μ : ℝ} {K : ℕ} (hC : 0 < C)
+    (hRhin : RhinBoundUpTo C μ K)
+    {n S R a d : ℕ} {w : ℕ → Bool} (hSK : S ≤ K) (hn : 1 ≤ n) (hR0 : 0 < R) (hRS : R < S)
     (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
     (hswap : CyclicSwapChain S (mechanicalWord S R a) d w)
     (hagree : ∀ t < S, w t = trajWord n t)
@@ -193,7 +194,7 @@ theorem near_mechanical_cycle_linear_log {C μ : ℝ} (hC : 0 < C) (hRhin : Rhin
         mul_le_mul_of_nonneg_left hlarge hδ.le
       _ = cycleDefect S R * log 2 * (3 * n) := by ring
       _ ≤ S := hδm
-  have hlog := cycle_log_min_le_of_rhin hC hRhin hn hS hper hmin
+  have hlog := cycle_log_min_le_of_rhin_upTo hC hRhin hn hS hSK hper hmin
   have hwindow := window_lower_real S d
   have hsplit : (S : ℝ) / (2 * ((d : ℝ) + 1)) = 2 * ((S : ℝ) / (4 * ((d : ℝ) + 1))) := by
     have hd : (d : ℝ) + 1 ≠ 0 := by positivity
@@ -201,6 +202,18 @@ theorem near_mechanical_cycle_linear_log {C μ : ℝ} (hC : 0 < C) (hRhin : Rhin
     norm_num
   rw [hsplit] at hwindow
   linarith
+/-- 完整 Rhin 假设的版本（`near_mechanical_cycle_linear_log_upTo` 取 K = S）。 -/
+theorem near_mechanical_cycle_linear_log {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C μ)
+    {n S R a d : ℕ} {w : ℕ → Bool} (hn : 1 ≤ n) (hR0 : 0 < R) (hRS : R < S)
+    (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
+    (hswap : CyclicSwapChain S (mechanicalWord S R a) d w)
+    (hagree : ∀ t < S, w t = trajWord n t)
+    (hnlarge : 8 * ((d : ℝ) + 1) / (3 * log 2) ≤ n) :
+    (S : ℝ) / (4 * ((d : ℝ) + 1)) <
+      (μ + 1) * logb 2 S + ((d : ℝ) + 1) * logb 2 3 + 2 - logb 2 (3 * C) :=
+  near_mechanical_cycle_linear_log_upTo hC (hRhin.upTo S) le_rfl hn hR0 hRS hperiod hmin hswap
+    hagree hnlarge
+
 
 private theorem linear_log_nat_bounded {K A B : ℝ} (hK : 0 < K) (hA : 0 ≤ A) :
     ∃ N : ℕ, ∀ S : ℕ, 1 ≤ S → (S : ℝ) / K < A * logb 2 S + B → S ≤ N := by
@@ -271,6 +284,49 @@ theorem near_mechanical_cycle_length_bounded {C μ : ℝ} (hC : 0 < C) (hμ : 0 
     have hS : 1 ≤ S := by omega
     have hK : 4 * ((e : ℝ) + 1) ≤ K := by dsimp only [K]; linarith
     have hleft : (S : ℝ) / K ≤ (S : ℝ) / (4 * ((e : ℝ) + 1)) :=
+      div_le_div_of_nonneg_left (by positivity) (by positivity) hK
+    have hα : 0 ≤ logb 2 3 := logb_nonneg (by norm_num) (by norm_num)
+    have hright : (μ + 1) * logb 2 S + ((e : ℝ) + 1) * logb 2 3 + 2 - logb 2 (3 * C)
+        ≤ (μ + 1) * logb 2 S + D := by
+      dsimp only [D]
+      linarith [mul_le_mul_of_nonneg_right hedR hα]
+    exact hBlarge S hS ((hleft.trans_lt hmain).trans_le hright)
+  · apply le_trans _ (le_max_left Bsmall Blarge)
+    have hnN : n ≤ N := by
+      have h : (n : ℝ) ≤ N := (le_of_lt (lt_of_not_ge hnlarge)).trans (Nat.le_ceil cutoff)
+      exact_mod_cast h
+    rw [← hperiod]
+    exact Finset.le_sup (f := Function.minimalPeriod T) (Finset.mem_range.mpr (by omega))
+
+/-- `near_mechanical_cycle_length_bounded` 只用 k ≤ K 的 Rhin 下界：结论限于周期 S ≤ K 的循环。 -/
+theorem near_mechanical_cycle_length_bounded_upTo {C μ : ℝ} {K : ℕ} (hC : 0 < C) (hμ : 0 ≤ μ)
+    (hRhin : RhinBoundUpTo C μ K) (d : ℕ) :
+    ∃ B : ℕ, ∀ (n S R a e : ℕ) (w : ℕ → Bool), S ≤ K → e ≤ d → 1 ≤ n → 0 < R → R < S →
+      Function.minimalPeriod T n = S → (∀ t < S, n ≤ T^[t] n) →
+      CyclicSwapChain S (mechanicalWord S R a) e w → (∀ t < S, w t = trajWord n t) → S ≤ B := by
+  let Kd : ℝ := 4 * ((d : ℝ) + 1)
+  let D : ℝ := ((d : ℝ) + 1) * logb 2 3 + 2 - logb 2 (3 * C)
+  obtain ⟨Blarge, hBlarge⟩ := linear_log_nat_bounded (K := Kd) (A := μ + 1) (B := D)
+    (by dsimp only [Kd]; positivity) (by positivity)
+  let cutoff : ℝ := 8 * ((d : ℝ) + 1) / (3 * log 2)
+  let N := ⌈cutoff⌉₊
+  let Bsmall := (Finset.range (N + 1)).sup (Function.minimalPeriod T)
+  refine ⟨max Bsmall Blarge, ?_⟩
+  intro n S R a e w hSK hed hn hR0 hRS hperiod hmin hswap hagree
+  by_cases hnlarge : cutoff ≤ (n : ℝ)
+  · apply le_trans _ (le_max_right Bsmall Blarge)
+    have hedR : (e : ℝ) ≤ d := by exact_mod_cast hed
+    have hln : 0 < log 2 := log_pos (by norm_num)
+    have hminE : 8 * ((e : ℝ) + 1) / (3 * log 2) ≤ n := by
+      apply le_trans _ hnlarge
+      unfold cutoff
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      linarith
+    have hmain := near_mechanical_cycle_linear_log_upTo hC hRhin hSK hn hR0 hRS hperiod hmin hswap
+      hagree hminE
+    have hS : 1 ≤ S := by omega
+    have hK : 4 * ((e : ℝ) + 1) ≤ Kd := by dsimp only [Kd]; linarith
+    have hleft : (S : ℝ) / Kd ≤ (S : ℝ) / (4 * ((e : ℝ) + 1)) :=
       div_le_div_of_nonneg_left (by positivity) (by positivity) hK
     have hα : 0 ≤ logb 2 3 := logb_nonneg (by norm_num) (by norm_num)
     have hright : (μ + 1) * logb 2 S + ((e : ℝ) + 1) * logb 2 3 + 2 - logb 2 (3 * C)

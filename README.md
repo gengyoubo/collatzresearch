@@ -21,6 +21,9 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/Spacing.lean` | G6.1：间距定理（命题 9.2）的整数部分：2-adic 精确赋值、3-adic 整除、循环版 2ᴸ3ᴾ < max、重复串只是更短循环 |
 | `CollatzLean/CycleHeight.lean` | G6.1：命题 9.1 的两侧高度估计、M ≤ m·2^(W+δ)，以及结合间距定理得到的 m 下界 |
 | `CollatzLean/GcdBound.lean` | G6.E：G 整除所有旋转余项；G ≤ E（两两之差去掉 2、3 因子）；E 判据与组合判据（⇒ D ∤ c）；有理循环点的分母 q = \|D\|/G 在旋转下不变，q = 1 ⇔ D ∣ c |
+| `CollatzLean/DoubleSwapFinal.lean` | G6.E′：两次相邻交换得到自身旋转的串不是整数循环（无条件；数值部分用内核计算 + `Logs23` 两对数下界）。**已写入 Lean（待 CI 编译确认）** |
+| `CollatzLean/WindowCombo.lean` | G6.E″：组合判据的无条件闭合（\|z\|² < 3^k 即可，不用知道 D）；窗口定理：旋转只在长度 ≤ k/2 的窗口内与原串不同的串不是整数循环；窗口组合定理（Σλᵢ = 0 时窗口外全部抵消）。**已写入 Lean（待 CI 编译确认）** |
+| `CollatzLean/NearMechanicalUncond.lean` | 对 k ≤ qBr′ ≈ 6.34·10¹⁰⁰ 无条件证明 Rhin 下界 Λ ≥ k^{−14}/4096（log₂3 的渐近分数 16785921/10590737、17087915/10781274 + `Logs23` 的桥）；上游 `CycleMin`、`NearMechanicalCycle`、`NearMechanicalFinite`、`NearMechanicalDistance`、`RotationMismatches`、`ShortCycleWindows` 的所有 Rhin 依赖定理都有只要求 `RhinBoundUpTo C μ K` + `S ≤ K` 的 `*_upTo` 版本（原名定理保留为包装），由此这些定理全部有 S ≤ qBr′ 的无条件版 `*_uncond`（循环最小元素上界、近机械循环长度界/有限检验/1 次与 6 次交换只有平凡循环、交换距离下界、旋转失配下界与周期界、短窗口检验）。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/CycleMin.lean` | G6.F：循环最小元素上界 2ᵏmʲ ≤ (3m+1)ʲ（无条件）、k ≤ 2j、Λ ≤ j/(3m)；Rhin 下界作为假设 ⇒ 3C·m ≤ j·k^μ；**Rhin + G6.F ⇒ 非平凡循环的奇数步数有界** |
 | `CollatzLean/SignedSum.lean` | 伸缩和：令 uₜ = 3^{aₜ}·2ᵗ（aₜ = 第 t 步之后的奇数步数），N = 奇数位之和、P = 偶数位之和，则 c = N、D = P − N，整数循环 ⇔ D ∣ (P + N)；循环点的几何级数 c/D = Σ (c/2ᵏ)(3ʲ/2ᵏ)ⁱ |
 | `CollatzLean/Completed.lean` | 以 −1（奇数步的不动点）为基点：x = −1 + P/D，x + 1 = 正项几何级数；变形映射族（2、3 换成任意 A、B，A = 2ˢ、B = 3ˢ）的伸缩恒等式 Aᵏ − Bʲ = (A−1)P + (A−B)N；完备化函数 g_w 的函数方程 g_w(−s) = g_{w*}(s)，回文串为偶函数 |
@@ -106,6 +109,9 @@ k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循�
 | G6.C | 按长度 k 逐个检验：每个 G6(k) 是有限可判定的 | 小的 k 可直接计算；永远只覆盖有限个 k | — |
 | G6.D | c mod D 在所有长度 k 的串上等分布，且误差项小于主项 | 未证；误差项需要突破平方根屏障（约 0.6√N） | — |
 | G6.E | G(w) = gcd(c, D) 的上界：先证弱化版（如「含两种以上段长的串 G(w) < D」） | 完整版等价于 G6，未证。**已证的部分**：G(w) ≤ E(w)，以及判据「某个旋转余项的整数组合 Σλᵢcᵢ = 2ᵃ3ᵇz，0 < \|z\| < D ⇒ 不是循环」（数值上排除了所有测试过的串，见 G6.2） | `GcdBound.lean`：`G_le_of_pair`、`not_cycle_of_pair`、`not_cycle_of_combo`、`den_rotN`、`den_eq_one_iff` |
+| G6.E′ | 两次不重叠相邻交换后得到自身旋转的串（间隔 l ≤ m + n，k ≥ 5）不是整数循环：G ≤ \|±3^{a+1} ± 2^{l+2}\| ≤ 3^{l+1} + 2^{l+2}，而 3^k < D² 除 (k,R) = (5,3)、(8,5)、(16,10) 外对一切 3^R < 2^k 成立 | **已写入 Lean（待 CI 编译确认）**：k ≤ 17 与 11 ≤ R ≤ 1110 用内核计算；R ≥ 1111 用 `bridge_gap_thm`/`bridge_value_thm`（Λ ≥ 10⁻¹⁰¹）和 `two_log_lower_thm`；三个特例单独处理 | `DoubleSwapFinal.lean`：`main_ineq`、`big_R_ineq`、`sq_lt_of_lam`、`exc_small`、`not_dvd_of_swap_bound`、`no_cycle_double_swap_rot` |
+| G6.E″ | 组合判据的无条件闭合与窗口排除：Σλᵢcᵢ = 2ᵃ3ᵇz，0 < \|z\|，\|z\|² < 3^k ⇒ D ∤ c（k ≥ 5，(16,10) 另需 \|z\| < 6487）；若 w = pre·A·suf 的某个旋转是 pre·B·suf（A ≠ B，窗口长 L，2L ≤ k），则 w 不是整数循环；若多个旋转都只在同一窗口内不同、Σλᵢ = 0，则 z = Σλᵢ c(Bᵢ) | **已写入 Lean（待 CI 编译确认）**；k ≤ 16 的穷举核对：17234 个窗口串，无反例 | `WindowCombo.lean`：`not_dvd_of_G_sq`、`not_cycle_of_pair_sq`、`not_cycle_of_combo_sq`、`wRem_add_two_pow_le`、`no_cycle_window_rot`、`no_cycle_window_combo` |
+| G6.F′ | 去掉 Rhin 假设（周期 S ≤ qBr′）：Λ = k log 2 − j log 3 ≥ k^{−14}/4096 对 1 ≤ k ≤ qBr′ 成立；于是周期 S ≤ qBr′ 的循环最小元素 log₂ n ≤ 15 log₂ S + log₂(4096/3)，接近机械串的循环满足 min(n/4, √S/4, S/(120 log₂ S + 112)) < d + 1；至多 6 次相邻交换的近机械循环只有平凡循环；旋转失配数 ≤ B 时 S < (3B(2W₀+28))²；低偏差候选必须通过短窗口整数检查（均限 S ≤ qBr′，无 Rhin 假设） | **已写入 Lean（待 CI 编译确认）**；j ≥ qBr′ 时 Logs23 只给出 exp(−10¹²ν⁵)，仍需 Rhin | `CycleMin.lean`：`RhinBoundUpTo`、`RhinBound.upTo`；各文件的 `*_upTo`；`NearMechanicalUncond.lean`：`rhin14_upTo_qBr`、`cycle_log_min_le_uncond`、`near_mechanical_swap_distance_lower_uncond`、`near_mechanical_swap_distance_sqrt_uncond`、`near_mechanical_cycle_length_bounded_uncond`、`near_mechanical_finite_verification_uncond`、`near_mechanical_one_swap_only_trivial_uncond`、`near_mechanical_six_swaps_only_trivial_uncond`、`cycle_period_bounded_of_rotation_mismatches_uncond`、`cycle_check_short_windows_of_nat_width_uncond` 等 |
 
 ### G6.1a 的有限检验
 
@@ -212,7 +218,7 @@ G6 ⇔ G2（Lean 已证）
 
 | 小命题 | 文献状态 | 来源 | 对本项目的意义 |
 |---|---|---|---|
-| G6.1 的极端情形（Christoffel 串 = 最平衡的串） | **已证（同行评审）**：「高循环」（给定长度和奇数步数时元素最大的有理循环，奇偶串是上 Christoffel 串）都不是整数循环 | Knight, *Collatz high cycles do not exist*, Discrete Math. 349(3) 114812 (2026), doi:10.1016/j.disc.2025.114812 | 不必再证；可以作为 G6.1 的已知端点引用 |
+| G6.1 的极端情形（Christoffel 串 = 最平衡的串） | **已证（同行评审）**：「高循环」（给定长度和奇数步数时元素最大的有理循环，奇偶串是上 Christoffel 串）都不是整数循环 | Knight, *Collatz high cycles do not exist*, Discrete Math. 349(3) 114812 (2026), doi:10.1016/j.disc.2025.114812 | 本项目已在 Lean 中独立证明了更强的结论：`MechanicalWord.lean` 的 `mechanical_word_no_cycle`、`mechanical_word_only_trivial`（机械串只有平凡循环） |
 | G6.1 的一般情形（偏差 W 小但不是 Christoffel） | 有预印本声称，但**有错**：Fernández arXiv:2607.24844 的定理 7.3 已被找到反例（N = 3, r = 1）；第 8 节依赖它 | arXiv:2607.24844；Pith 审稿意见 | 仍是开放问题，值得做 |
 | G6.2 / G6.3（E(w) < D） | 没有找到 | — | 用的是本框架自己的记号，可能是新问题 |
 | G6.4（连分数分母处的随机型串） | 开放（就是 G6 的核心） | — | — |

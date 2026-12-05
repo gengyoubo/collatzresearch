@@ -64,9 +64,9 @@ private theorem logb_two_three_le_two : logb 2 3 ≤ 2 := by
     Nat.cast_ofNat] using h
 
 /-- 将线性与对数的比较放宽到整数系数，便于给出显式长度或交换次数的界。 -/
-theorem near_mechanical_cycle_linear_log_integer {C μ : ℝ} {d A b : ℕ}
-    (hRhin : RhinBound C μ) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
-    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ d) (hn : 4 * (d + 1) ≤ n)
+theorem near_mechanical_cycle_linear_log_integer_upTo {C μ : ℝ} {K d A b : ℕ}
+    (hRhin : RhinBoundUpTo C μ K) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hSK : S ≤ K) (hed : e ≤ d) (hn : 4 * (d + 1) ≤ n)
     (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
     (hagree : ∀ t < S, w t = trajWord n t) :
@@ -82,7 +82,7 @@ theorem near_mechanical_cycle_linear_log_integer {C μ : ℝ} {d A b : ℕ}
       8 * ((e : ℝ) + 1) ≤ (4 * ((d : ℝ) + 1)) * 2 := by linarith
       _ ≤ (n : ℝ) * 2 := by linarith
       _ ≤ _ := mul_le_mul_of_nonneg_left hlog2.le (by positivity)
-  have hmain := near_mechanical_cycle_linear_log hCpos hRhin (by omega) hR0 hRS
+  have hmain := near_mechanical_cycle_linear_log_upTo hCpos hRhin hSK (by omega) hR0 hRS
     hperiod hmin hswap hagree hminE
   have hleft : (S : ℝ) / (4 * ((d : ℝ) + 1)) ≤ (S : ℝ) / (4 * ((e : ℝ) + 1)) :=
     div_le_div_of_nonneg_left (by positivity) (by positivity) (by linarith)
@@ -99,9 +99,35 @@ theorem near_mechanical_cycle_linear_log_integer {C μ : ℝ} {d A b : ℕ}
       _ ≤ ((e : ℝ) + 1) * 2 := mul_le_mul_of_nonneg_left hα (by positivity)
       _ ≤ _ := by linarith
   linarith only [hleft.trans_lt hmain, hμlog, hlogC, hright]
+/-- 完整 Rhin 假设的版本（`near_mechanical_cycle_linear_log_integer_upTo` 取 K = S）。 -/
+theorem near_mechanical_cycle_linear_log_integer {C μ : ℝ} {d A b : ℕ}
+    (hRhin : RhinBound C μ) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ d) (hn : 4 * (d + 1) ≤ n)
+    (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
+    (hagree : ∀ t < S, w t = trajWord n t) :
+    (S : ℝ) / (4 * ((d : ℝ) + 1)) <
+      A * logb 2 S + (2 * ((d : ℝ) + 1) + 2 + b) :=
+  near_mechanical_cycle_linear_log_integer_upTo (hRhin.upTo S) hC hμ le_rfl hed hn hR0 hRS hperiod
+    hmin hswap hagree
+
 
 /-- 长度上界的证书只需检查一个自然数不等式。d 是交换次数的上限。
 得到二次幂上界后，将 q 代回对数项可以再收紧一次。 -/
+theorem near_mechanical_cycle_length_lt_dyadic_upTo {C μ : ℝ} {K d A b q : ℕ}
+    (hRhin : RhinBoundUpTo C μ K) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
+    (hcert : (4 * (d + 1)) * (A * (q + 1) + (2 * (d + 1) + 2 + b)) ≤ 2 ^ q)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hSK : S ≤ K) (hed : e ≤ d) (hn : 4 * (d + 1) ≤ n)
+    (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
+    (hagree : ∀ t < S, w t = trajWord n t) :
+    S < min (2 ^ q) ((4 * (d + 1)) * (A * q + (2 * (d + 1) + 2 + b))) := by
+  have h := near_mechanical_cycle_linear_log_integer_upTo hRhin hC hμ
+    hSK hed hn hR0 hRS hperiod hmin hswap hagree
+  apply linear_log_dyadic_lt (by omega : 0 < S) (by omega : 0 < 4 * (d + 1)) hcert
+  push_cast
+  exact h
+/-- 完整 Rhin 假设的版本（`near_mechanical_cycle_length_lt_dyadic_upTo` 取 K = S）。 -/
 theorem near_mechanical_cycle_length_lt_dyadic {C μ : ℝ} {d A b q : ℕ}
     (hRhin : RhinBound C μ) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
     (hcert : (4 * (d + 1)) * (A * (q + 1) + (2 * (d + 1) + 2 + b)) ≤ 2 ^ q)
@@ -109,12 +135,10 @@ theorem near_mechanical_cycle_length_lt_dyadic {C μ : ℝ} {d A b q : ℕ}
     (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
     (hagree : ∀ t < S, w t = trajWord n t) :
-    S < min (2 ^ q) ((4 * (d + 1)) * (A * q + (2 * (d + 1) + 2 + b))) := by
-  have h := near_mechanical_cycle_linear_log_integer hRhin hC hμ
-    hed hn hR0 hRS hperiod hmin hswap hagree
-  apply linear_log_dyadic_lt (by omega : 0 < S) (by omega : 0 < 4 * (d + 1)) hcert
-  push_cast
-  exact h
+    S < min (2 ^ q) ((4 * (d + 1)) * (A * q + (2 * (d + 1) + 2 + b))) :=
+  near_mechanical_cycle_length_lt_dyadic_upTo (hRhin.upTo S) hC hμ hcert le_rfl hed hn hR0 hRS
+    hperiod hmin hswap hagree
+
 
 private def dropsBelowWithin (n : ℕ) : ℕ → ℕ → Bool
   | 0, x => decide (x < n)
@@ -179,11 +203,11 @@ private theorem cycle_min_eq_one_of_reaches {n S : ℕ} (hn : 1 ≤ n) (hS : 0 <
   omega
 
 /-- 小最小元素通过有限检查排除后，二次幂上界适用于所有非平凡候选。 -/
-theorem near_mechanical_cycle_length_lt_of_check {C μ : ℝ} {d A b q H : ℕ}
-    (hRhin : RhinBound C μ) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
+theorem near_mechanical_cycle_length_lt_of_check_upTo {C μ : ℝ} {K d A b q H : ℕ}
+    (hRhin : RhinBoundUpTo C μ K) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
     (hcert : (4 * (d + 1)) * (A * (q + 1) + (2 * (d + 1) + 2 + b)) ≤ 2 ^ q)
     (hcheck : checkSmallCycleMinima (4 * (d + 1)) H = true)
-    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ d) (hn : 1 < n)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hSK : S ≤ K) (hed : e ≤ d) (hn : 1 < n)
     (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
     (hagree : ∀ t < S, w t = trajWord n t) :
@@ -194,8 +218,21 @@ theorem near_mechanical_cycle_length_lt_of_check {C μ : ℝ} {d A b q H : ℕ}
     have hreach := reaches_one_of_checkSmallCycleMinima hcheck (by omega) hsmall.le
     have := cycle_min_eq_one_of_reaches (by omega) (by omega) hper hmin hreach
     omega
-  exact near_mechanical_cycle_length_lt_dyadic hRhin hC hμ hcert hed hnlarge
+  exact near_mechanical_cycle_length_lt_dyadic_upTo hRhin hC hμ hcert hSK hed hnlarge
     hR0 hRS hperiod hmin hswap hagree
+/-- 完整 Rhin 假设的版本（`near_mechanical_cycle_length_lt_of_check_upTo` 取 K = S）。 -/
+theorem near_mechanical_cycle_length_lt_of_check {C μ : ℝ} {d A b q H : ℕ}
+    (hRhin : RhinBound C μ) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
+    (hcert : (4 * (d + 1)) * (A * (q + 1) + (2 * (d + 1) + 2 + b)) ≤ 2 ^ q)
+    (hcheck : checkSmallCycleMinima (4 * (d + 1)) H = true)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ d) (hn : 1 < n)
+    (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
+    (hagree : ∀ t < S, w t = trajWord n t) :
+    S < min (2 ^ q) ((4 * (d + 1)) * (A * q + (2 * (d + 1) + 2 + b))) :=
+  near_mechanical_cycle_length_lt_of_check_upTo (hRhin.upTo S) hC hμ hcert hcheck le_rfl hed hn hR0
+    hRS hperiod hmin hswap hagree
+
 
 private def swapWords (S : ℕ) : ℕ → (ℕ → Bool) → List (ℕ → Bool)
   | 0, w => [w]
@@ -263,13 +300,13 @@ theorem no_near_mechanical_cycle_of_checkWords {B M d : ℕ}
   exact bad.elim (fun h => h hd) (fun h => (Nat.not_lt_of_ge hnM) h)
 
 /-- 两张检查证书闭合固定交换次数的验证。M 可独立于长度定理中的最低门槛选取。 -/
-theorem near_mechanical_finite_verification {C μ : ℝ} {d A b q M H : ℕ}
-    (hRhin : RhinBound C μ) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
+theorem near_mechanical_finite_verification_upTo {C μ : ℝ} {K d A b q M H : ℕ}
+    (hRhin : RhinBoundUpTo C μ K) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
     (hcert : (4 * (d + 1)) * (A * (q + 1) + (2 * (d + 1) + 2 + b)) ≤ 2 ^ q)
     (hM : 4 * (d + 1) ≤ M) (hsmall : checkSmallCycleMinima M H = true)
     (hwords : checkNearMechanicalWords
       (min (2 ^ q) ((4 * (d + 1)) * (A * q + (2 * (d + 1) + 2 + b)))) M d = true)
-    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ d) (hn : 1 < n)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hSK : S ≤ K) (hed : e ≤ d) (hn : 1 < n)
     (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
     (hagree : ∀ t < S, w t = trajWord n t) : False := by
@@ -279,10 +316,24 @@ theorem near_mechanical_finite_verification {C μ : ℝ} {d A b q M H : ℕ}
     have := cycle_min_eq_one_of_reaches (by omega) (by omega) hper hmin
       (reaches_one_of_checkSmallCycleMinima hsmall (by omega) hlt.le)
     omega
-  have hB := near_mechanical_cycle_length_lt_dyadic hRhin hC hμ hcert hed (hM.trans hnM)
+  have hB := near_mechanical_cycle_length_lt_dyadic_upTo hRhin hC hμ hcert hSK hed (hM.trans hnM)
     hR0 hRS hperiod hmin hswap hagree
   exact no_near_mechanical_cycle_of_checkWords hwords hed (by omega) hnM hB hR0 hRS
     hper hmin hswap hagree
+/-- 完整 Rhin 假设的版本（`near_mechanical_finite_verification_upTo` 取 K = S）。 -/
+theorem near_mechanical_finite_verification {C μ : ℝ} {d A b q M H : ℕ}
+    (hRhin : RhinBound C μ) (hC : 1 / (2 : ℝ) ^ b ≤ C) (hμ : μ + 1 ≤ A)
+    (hcert : (4 * (d + 1)) * (A * (q + 1) + (2 * (d + 1) + 2 + b)) ≤ 2 ^ q)
+    (hM : 4 * (d + 1) ≤ M) (hsmall : checkSmallCycleMinima M H = true)
+    (hwords : checkNearMechanicalWords
+      (min (2 ^ q) ((4 * (d + 1)) * (A * q + (2 * (d + 1) + 2 + b)))) M d = true)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ d) (hn : 1 < n)
+    (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
+    (hagree : ∀ t < S, w t = trajWord n t) : False :=
+  near_mechanical_finite_verification_upTo (hRhin.upTo S) hC hμ hcert hM hsmall hwords le_rfl hed hn
+    hR0 hRS hperiod hmin hswap hagree
+
 
 /-- 两个行列式为 1 的有理斜率界给出长度下界。假设只需比较整数幂。 -/
 theorem cycle_length_ge_of_farey {M a b c d n S : ℕ} (hM : 0 < M)
@@ -363,8 +414,8 @@ private theorem checkedMinima1200 : checkSmallCycleMinima 1200 81 = true := by
 set_option maxRecDepth 8000 in
 set_option exponentiation.threshold 2048 in
 /-- 在给定的 Rhin 型下界下，零次或一次循环邻位交换产生的机械词只可能对应平凡循环。 -/
-theorem near_mechanical_one_swap_only_trivial (hRhin : RhinBound (1 / 4096) 14)
-    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ 1) (hn : 1 ≤ n)
+theorem near_mechanical_one_swap_only_trivial_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hSK : S ≤ K) (hed : e ≤ 1) (hn : 1 ≤ n)
     (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
     (hagree : ∀ t < S, w t = trajWord n t) : n = 1 := by
@@ -376,8 +427,8 @@ theorem near_mechanical_one_swap_only_trivial (hRhin : RhinBound (1 / 4096) 14)
     exact hne (cycle_min_eq_one_of_reaches hn hS hper hmin
       (reaches_one_of_checkSmallCycleMinima checkedMinima1200 hn hlt.le))
   have hB : S < 1464 :=
-    near_mechanical_cycle_length_lt_dyadic (b := 12) (A := 15) (q := 11) hRhin
-      (by norm_num) (by norm_num) (by decide) hed (by omega) hR0 hRS hperiod hmin hswap hagree
+    near_mechanical_cycle_length_lt_dyadic_upTo (b := 12) (A := 15) (q := 11) hRhin
+      (by norm_num) (by norm_num) (by decide) hSK hed (by omega) hR0 hRS hperiod hmin hswap hagree
   have hSlower : 149 ≤ S := cycle_length_ge_of_farey (M := 1200) (a := 41) (b := 65)
     (c := 53) (d := 84) (by decide) (by decide) (by decide) (by decide) hnlarge hS hper hmin
   have hnupper : n < 100000 := by
@@ -417,6 +468,15 @@ theorem near_mechanical_one_swap_only_trivial (hRhin : RhinBound (1 / 4096) 14)
   change (↑(S / (2 * e + 2) - 1) : ℝ) <
     2 * cycleDefect S R + ((e : ℝ) + 1) * logb 2 3 + logb 2 n at hnecessary
   linarith only [hnecessary, hδbound, hlogn, hα, hF]
+/-- 完整 Rhin 假设的版本（`near_mechanical_one_swap_only_trivial_upTo` 取 K = S）。 -/
+theorem near_mechanical_one_swap_only_trivial (hRhin : RhinBound (1 / 4096) 14)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ 1) (hn : 1 ≤ n)
+    (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
+    (hagree : ∀ t < S, w t = trajWord n t) : n = 1 :=
+  near_mechanical_one_swap_only_trivial_upTo (hRhin.upTo S) le_rfl hed hn hR0 hRS hperiod hmin hswap
+    hagree
+
 
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 0 in
@@ -426,8 +486,8 @@ private theorem checkedMinima16384 : checkSmallCycleMinima 16384 105 = true := b
 set_option maxRecDepth 16000 in
 set_option exponentiation.threshold 6000 in
 /-- 在同一 Rhin 型假设下排除至多六次循环相邻交换的非平凡循环。 -/
-theorem near_mechanical_six_swaps_only_trivial (hRhin : RhinBound (1 / 4096) 14)
-    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ 6) (hn : 1 ≤ n)
+theorem near_mechanical_six_swaps_only_trivial_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hSK : S ≤ K) (hed : e ≤ 6) (hn : 1 ≤ n)
     (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
     (hagree : ∀ t < S, w t = trajWord n t) : n = 1 := by
@@ -439,8 +499,8 @@ theorem near_mechanical_six_swaps_only_trivial (hRhin : RhinBound (1 / 4096) 14)
     exact hne (cycle_min_eq_one_of_reaches hn hS hper hmin
       (reaches_one_of_checkSmallCycleMinima checkedMinima16384 hn hlt.le))
   have hB : S < 6244 :=
-    near_mechanical_cycle_length_lt_dyadic (b := 12) (A := 15) (q := 13) hRhin
-      (by norm_num) (by norm_num) (by decide) hed (by omega) hR0 hRS hperiod hmin hswap hagree
+    near_mechanical_cycle_length_lt_dyadic_upTo (b := 12) (A := 15) (q := 13) hRhin
+      (by norm_num) (by norm_num) (by decide) hSK hed (by omega) hR0 hRS hperiod hmin hswap hagree
   have hSlower : 401 ≤ S := cycle_length_ge_of_farey (M := 16384) (a := 200) (b := 317)
     (c := 53) (d := 84) (by decide) (by decide) (by decide) (by decide) hnlarge hS hper hmin
   obtain ⟨_, _, hnecessary⟩ :=
@@ -506,5 +566,14 @@ theorem near_mechanical_six_swaps_only_trivial (hRhin : RhinBound (1 / 4096) 14)
     have hlen : (33 : ℝ) ≤ (↑(S / (2 * e + 2) - 1) : ℝ) := by
       simpa only [Nat.cast_ofNat] using hF 33 (by omega)
     linarith only [hnecessary, hδbound, hlog, hwidth, hlen]
+/-- 完整 Rhin 假设的版本（`near_mechanical_six_swaps_only_trivial_upTo` 取 K = S）。 -/
+theorem near_mechanical_six_swaps_only_trivial (hRhin : RhinBound (1 / 4096) 14)
+    {n S R a e : ℕ} {w : ℕ → Bool} (hed : e ≤ 6) (hn : 1 ≤ n)
+    (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hswap : CyclicSwapChain S (mechanicalWord S R a) e w)
+    (hagree : ∀ t < S, w t = trajWord n t) : n = 1 :=
+  near_mechanical_six_swaps_only_trivial_upTo (hRhin.upTo S) le_rfl hed hn hR0 hRS hperiod hmin hswap
+    hagree
+
 
 end Collatz

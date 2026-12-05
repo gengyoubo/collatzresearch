@@ -13,6 +13,9 @@ import CollatzLean.Spacing
 import CollatzLean.CycleHeight
 import CollatzLean.GcdBound
 import CollatzLean.DoubleSwap
+import CollatzLean.DoubleSwapFinal
+import CollatzLean.WindowCombo
+import CollatzLean.NearMechanicalUncond
 import CollatzLean.WordRepeat
 import CollatzLean.MechanicalWord
 import CollatzLean.CycleMin

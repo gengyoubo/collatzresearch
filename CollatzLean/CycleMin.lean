@@ -103,12 +103,21 @@ theorem cycle_log_bound {n k m : ℕ} (hn : 1 ≤ n) (hper : T^[k] n = n)
 def RhinBound (C μ : ℝ) : Prop :=
   ∀ k j : ℕ, 1 ≤ k → 3 ^ j < 2 ^ k → C * (k : ℝ) ^ (-μ) ≤ (k : ℝ) * log 2 - j * log 3
 
+/-- Rhin 型下界，只要求 k ≤ K。循环的推理只在自己的 (S, R) 处用到 Rhin，
+所以周期 S ≤ K 的循环只需要这个弱化版（`NearMechanicalUncond.lean` 对 K = qBr′ 无条件证明了它）。 -/
+def RhinBoundUpTo (C μ : ℝ) (K : ℕ) : Prop :=
+  ∀ k j : ℕ, 1 ≤ k → k ≤ K → 3 ^ j < 2 ^ k → C * (k : ℝ) ^ (-μ) ≤ (k : ℝ) * log 2 - j * log 3
+
+theorem RhinBound.upTo {C μ : ℝ} (h : RhinBound C μ) (K : ℕ) : RhinBoundUpTo C μ K :=
+  fun k j hk _ hlt => h k j hk hlt
+
 /-- **Rhin ⇒ 最小元素至多是多项式**：3C·m ≤ j·k^μ。 -/
-theorem cycle_min_rhin {C μ : ℝ} (hR : RhinBound C μ) {n k m : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k)
-    (hper : T^[k] n = n) (hmin : ∀ i < k, m ≤ T^[i] n) (hm : 1 ≤ m) :
+theorem cycle_min_rhin_upTo {C μ : ℝ} {K : ℕ} (hR : RhinBoundUpTo C μ K) {n k m : ℕ}
+    (hn : 1 ≤ n) (hk : 1 ≤ k) (hkK : k ≤ K) (hper : T^[k] n = n)
+    (hmin : ∀ i < k, m ≤ T^[i] n) (hm : 1 ≤ m) :
     3 * C * m ≤ (oddCount k n : ℝ) * (k : ℝ) ^ μ := by
   have h3 : C * (k : ℝ) ^ (-μ) ≤ (oddCount k n : ℝ) / (3 * m) :=
-    (hR k (oddCount k n) hk (cycle_pow_lt hn hk hper)).trans (cycle_log_bound hn hper hmin hm)
+    (hR k (oddCount k n) hk hkK (cycle_pow_lt hn hk hper)).trans (cycle_log_bound hn hper hmin hm)
   have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
   have hkμ : (0 : ℝ) < (k : ℝ) ^ μ := Real.rpow_pos_of_pos hk0 μ
   have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
@@ -118,10 +127,17 @@ theorem cycle_min_rhin {C μ : ℝ} (hR : RhinBound C μ) {n k m : ℕ} (hn : 1 
       3 * C * m * (((k : ℝ) ^ μ)⁻¹ * (k : ℝ) ^ μ) := by ring
   rw [e, inv_mul_cancel₀ hkμ.ne', mul_one] at h4
   exact h4
+/-- 完整 Rhin 假设的版本（`cycle_min_rhin_upTo` 取 K = S）。 -/
+theorem cycle_min_rhin {C μ : ℝ} (hR : RhinBound C μ) {n k m : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k)
+    (hper : T^[k] n = n) (hmin : ∀ i < k, m ≤ T^[i] n) (hm : 1 ≤ m) :
+    3 * C * m ≤ (oddCount k n : ℝ) * (k : ℝ) ^ μ :=
+  cycle_min_rhin_upTo (hR.upTo k) hn hk le_rfl hper hmin hm
+
 
 /-- 循环最小元素的对数上界，将 Rhin 型估计中的奇步数放宽至周期长度。 -/
-theorem cycle_log_min_le_of_rhin {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C μ)
-    {n S : ℕ} (hn : 1 ≤ n) (hS : 1 ≤ S) (hper : T^[S] n = n)
+theorem cycle_log_min_le_of_rhin_upTo {C μ : ℝ} {K : ℕ} (hC : 0 < C)
+    (hRhin : RhinBoundUpTo C μ K)
+    {n S : ℕ} (hn : 1 ≤ n) (hS : 1 ≤ S) (hSK : S ≤ K) (hper : T^[S] n = n)
     (hmin : ∀ t < S, n ≤ T^[t] n) :
     Real.logb 2 n ≤ (μ + 1) * Real.logb 2 S - Real.logb 2 (3 * C) := by
   have hSr : (0 : ℝ) < S := by exact_mod_cast hS
@@ -129,12 +145,19 @@ theorem cycle_log_min_le_of_rhin {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C 
   have hRle : (oddCount S n : ℝ) ≤ S := by exact_mod_cast oddCount_le n S
   have hpow : 3 * C * (n : ℝ) ≤ (S : ℝ) ^ (μ + 1) := by
     calc
-      _ ≤ oddCount S n * (S : ℝ) ^ μ := cycle_min_rhin hRhin hn hS hper hmin hn
+      _ ≤ oddCount S n * (S : ℝ) ^ μ := cycle_min_rhin_upTo hRhin hn hS hSK hper hmin hn
       _ ≤ (S : ℝ) * (S : ℝ) ^ μ := mul_le_mul_of_nonneg_right hRle (by positivity)
       _ = _ := by rw [Real.rpow_add hSr, Real.rpow_one, mul_comm]
   have hlog := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) (by positivity) hpow
   rw [Real.logb_mul (by positivity) hnr.ne', Real.logb_rpow_eq_mul_logb_of_pos hSr] at hlog
   linarith only [hlog]
+/-- 完整 Rhin 假设的版本（`cycle_log_min_le_of_rhin_upTo` 取 K = S）。 -/
+theorem cycle_log_min_le_of_rhin {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C μ)
+    {n S : ℕ} (hn : 1 ≤ n) (hS : 1 ≤ S) (hper : T^[S] n = n)
+    (hmin : ∀ t < S, n ≤ T^[t] n) :
+    Real.logb 2 n ≤ (μ + 1) * Real.logb 2 S - Real.logb 2 (3 * C) :=
+  cycle_log_min_le_of_rhin_upTo hC (hRhin.upTo S) hn hS le_rfl hper hmin
+
 
 /-- **G6.F**：非平凡循环的最小元素有超多项式下界。
 对每个 B，存在 J₀，使得最小元素为 n ≠ 1、奇数步数 j ≥ J₀ 的循环都满足 j^B < n。 -/

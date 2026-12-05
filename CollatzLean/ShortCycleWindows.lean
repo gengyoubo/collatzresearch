@@ -240,8 +240,8 @@ theorem cycle_check_short_windows_of_defect {n S L : ℕ} {w : ℕ → Bool} {W 
 
 /-- G6.1.3 的整数必要条件。在固定宽度下，Rhin 型上界只要求对数长度的窗口。
 所有恢复出的状态都必须通过逐边整数检查。 -/
-theorem cycle_check_short_windows_of_width (hRhin : RhinBound (1 / 4096) 14)
-    {n S L : ℕ} {w : ℕ → Bool} {W : ℝ}
+theorem cycle_check_short_windows_of_width_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
+    {n S L : ℕ} {w : ℕ → Bool} {W : ℝ} (hSK : S ≤ K)
     (hn : 1 ≤ n) (hS : 1 < S) (hL : 0 < L)
     (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
     (hagree : ∀ t < S, w t = trajWord n t)
@@ -255,24 +255,36 @@ theorem cycle_check_short_windows_of_width (hRhin : RhinBound (1 / 4096) 14)
     norm_num
   have hlog : logb 2 n ≤ 15 * logb 2 S + logb 2 (4096 / 3) := by
     simpa only [show (14 : ℝ) + 1 = 15 by norm_num, sub_eq_add_neg, hrecip] using
-      cycle_log_min_le_of_rhin (by norm_num) hRhin hn hS.le hper hmin
+      cycle_log_min_le_of_rhin_upTo (by norm_num) hRhin hn hS.le hSK hper hmin
   apply checkCyclicWindowOrbit_of_log_height hn (by omega) hL hper (j := 0) (by omega) hagree hwidth
   rw [Function.iterate_zero_apply]
   linarith only [hδW, hlog, hsize]
+/-- 完整 Rhin 假设的版本（`cycle_check_short_windows_of_width_upTo` 取 K = S）。 -/
+theorem cycle_check_short_windows_of_width (hRhin : RhinBound (1 / 4096) 14)
+    {n S L : ℕ} {w : ℕ → Bool} {W : ℝ}
+    (hn : 1 ≤ n) (hS : 1 < S) (hL : 0 < L)
+    (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
+    (hagree : ∀ t < S, w t = trajWord n t)
+    (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W)
+    (hsize : 2 * W + 15 * logb 2 S + logb 2 (4096 / 3) < L) :
+    checkCyclicWindowOrbit S L w = true :=
+  cycle_check_short_windows_of_width_upTo (hRhin.upTo S) le_rfl hn hS hL hperiod hmin hagree hwidth
+    hsize
+
 
 /-- 自然数宽度上界 B 对应的可执行窗口长度。 -/
 def shortCycleWindowLength (B S : ℕ) : ℕ :=
   2 * B + 15 * (Nat.log 2 S + 1) + 12
 
 /-- 宽度上界与周期长度已知时，可以只用整数运算选择窗口长度。 -/
-theorem cycle_check_short_windows_of_nat_width (hRhin : RhinBound (1 / 4096) 14)
-    {n S B : ℕ} {w : ℕ → Bool}
+theorem cycle_check_short_windows_of_nat_width_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
+    {n S B : ℕ} {w : ℕ → Bool} (hSK : S ≤ K)
     (hn : 1 ≤ n) (hS : 1 < S)
     (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
     (hagree : ∀ t < S, w t = trajWord n t)
     (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ B) :
     checkCyclicWindowOrbit S (shortCycleWindowLength B S) w = true := by
-  apply cycle_check_short_windows_of_width hRhin hn hS (by unfold shortCycleWindowLength; omega)
+  apply cycle_check_short_windows_of_width_upTo hRhin hSK hn hS (by unfold shortCycleWindowLength; omega)
     hperiod hmin hagree hwidth
   let q := Nat.log 2 S
   have hlog : logb 2 S < (q : ℝ) + 1 := by
@@ -291,6 +303,16 @@ theorem cycle_check_short_windows_of_nat_width (hRhin : RhinBound (1 / 4096) 14)
   change 2 * (B : ℝ) + 15 * logb 2 S + logb 2 (4096 / 3) <
     2 * (B : ℝ) + 15 * ((q : ℝ) + 1) + 12
   linarith only [hlog, hC]
+/-- 完整 Rhin 假设的版本（`cycle_check_short_windows_of_nat_width_upTo` 取 K = S）。 -/
+theorem cycle_check_short_windows_of_nat_width (hRhin : RhinBound (1 / 4096) 14)
+    {n S B : ℕ} {w : ℕ → Bool}
+    (hn : 1 ≤ n) (hS : 1 < S)
+    (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
+    (hagree : ∀ t < S, w t = trajWord n t)
+    (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ B) :
+    checkCyclicWindowOrbit S (shortCycleWindowLength B S) w = true :=
+  cycle_check_short_windows_of_nat_width_upTo (hRhin.upTo S) le_rfl hn hS hperiod hmin hagree hwidth
+
 
 /-- 一个长度 65 的低偏差、高失配候选，最低位为奇偶串的第 0 位。 -/
 def highMismatch65Word (i : ℕ) : Bool := (33379368629343907562 : ℕ).testBit i

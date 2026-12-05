@@ -143,8 +143,9 @@ theorem cycle_min_rotation_mismatch_lower {n S : ℕ} {w : ℕ → Bool} {W : �
     _ < _ := mul_lt_mul_of_pos_left (by linarith only [hbound]) hHr
 
 /-- 用两个端点消去 δ，再用 Rhin 型上界消去循环最小元素。 -/
-theorem cycle_min_rotation_mismatch_rhin_lower {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C μ)
-    {n S : ℕ} {w : ℕ → Bool} {W : ℝ}
+theorem cycle_min_rotation_mismatch_rhin_lower_upTo {C μ : ℝ} {K : ℕ} (hC : 0 < C)
+    (hRhin : RhinBoundUpTo C μ K)
+    {n S : ℕ} {w : ℕ → Bool} {W : ℝ} (hSK : S ≤ K)
     (hn : 1 ≤ n) (hS : 1 < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hagree : ∀ t < S, w t = trajWord n t)
     (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W) :
@@ -156,16 +157,26 @@ theorem cycle_min_rotation_mismatch_rhin_lower {C μ : ℝ} (hC : 0 < C) (hRhin 
   have hδ : 0 < cycleDefect S (wOdd w S) := by
     rw [(w_congr hagree).1, wOdd_trajWord]
     exact cycleDefect_pos hn hS.le hper
-  have hlog := cycle_log_min_le_of_rhin hC hRhin hn hS.le hper hmin
+  have hlog := cycle_log_min_le_of_rhin_upTo hC hRhin hn hS.le hSK hper hmin
   have hlogn : 0 ≤ logb 2 n := logb_nonneg (by norm_num) (by exact_mod_cast hn)
   have hden : 0 < W + cycleDefect S (wOdd w S) + logb 2 n + 1 := by
     linarith only [hδW, hδ, hlogn]
   exact (div_le_div_of_nonneg_left (by positivity) hden
     (by linarith only [hδW, hlog])).trans_lt hbase
+/-- 完整 Rhin 假设的版本（`cycle_min_rotation_mismatch_rhin_lower_upTo` 取 K = S）。 -/
+theorem cycle_min_rotation_mismatch_rhin_lower {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C μ)
+    {n S : ℕ} {w : ℕ → Bool} {W : ℝ}
+    (hn : 1 ≤ n) (hS : 1 < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hagree : ∀ t < S, w t = trajWord n t)
+    (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W) :
+    (S : ℝ) / (2 * W + (μ + 1) * logb 2 S - logb 2 (3 * C) + 1) <
+      minRotationMismatchCount S w :=
+  cycle_min_rotation_mismatch_rhin_lower_upTo hC (hRhin.upTo S) le_rfl hn hS hperiod hmin hagree hwidth
+
 
 /-- 项目中使用的显式 Rhin 型常数给出的最小旋转失配下界。 -/
-theorem cycle_min_rotation_mismatch_rhin14_lower (hRhin : RhinBound (1 / 4096) 14)
-    {n S : ℕ} {w : ℕ → Bool} {W : ℝ}
+theorem cycle_min_rotation_mismatch_rhin14_lower_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
+    {n S : ℕ} {w : ℕ → Bool} {W : ℝ} (hSK : S ≤ K)
     (hn : 1 ≤ n) (hS : 1 < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hagree : ∀ t < S, w t = trajWord n t)
     (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W) :
@@ -175,16 +186,26 @@ theorem cycle_min_rotation_mismatch_rhin14_lower (hRhin : RhinBound (1 / 4096) 1
     rw [← logb_inv]
     norm_num
   simpa only [show (14 : ℝ) + 1 = 15 by norm_num, sub_eq_add_neg, hrecip] using
-    cycle_min_rotation_mismatch_rhin_lower (by norm_num) hRhin hn hS hperiod hmin hagree hwidth
+    cycle_min_rotation_mismatch_rhin_lower_upTo (by norm_num) hRhin hSK hn hS hperiod hmin hagree hwidth
+/-- 完整 Rhin 假设的版本（`cycle_min_rotation_mismatch_rhin14_lower_upTo` 取 K = S）。 -/
+theorem cycle_min_rotation_mismatch_rhin14_lower (hRhin : RhinBound (1 / 4096) 14)
+    {n S : ℕ} {w : ℕ → Bool} {W : ℝ}
+    (hn : 1 ≤ n) (hS : 1 < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hagree : ∀ t < S, w t = trajWord n t)
+    (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W) :
+    (S : ℝ) / (2 * W + 15 * logb 2 S + logb 2 (4096 / 3) + 1) <
+      minRotationMismatchCount S w :=
+  cycle_min_rotation_mismatch_rhin14_lower_upTo (hRhin.upTo S) le_rfl hn hS hperiod hmin hagree hwidth
+
 
 /-- 固定偏差上界 W₀ 后，H_min 在所有 S ≥ 2 的候选循环上至少按 S/log₂ S 增长。 -/
-theorem cycle_min_rotation_mismatch_log_lower (hRhin : RhinBound (1 / 4096) 14)
-    {n S : ℕ} {w : ℕ → Bool} {W₀ : ℝ}
+theorem cycle_min_rotation_mismatch_log_lower_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
+    {n S : ℕ} {w : ℕ → Bool} {W₀ : ℝ} (hSK : S ≤ K)
     (hn : 1 ≤ n) (hS : 1 < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hagree : ∀ t < S, w t = trajWord n t)
     (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W₀) :
     (S : ℝ) / ((2 * W₀ + 28) * logb 2 S) < minRotationMismatchCount S w := by
-  have hbase := cycle_min_rotation_mismatch_rhin14_lower hRhin hn hS hperiod hmin hagree hwidth
+  have hbase := cycle_min_rotation_mismatch_rhin14_lower_upTo hRhin hSK hn hS hperiod hmin hagree hwidth
   have hW₀ : 0 ≤ W₀ := by simpa using hwidth 0 (Nat.zero_le S) 0 (Nat.zero_le S)
   have hlS : 1 ≤ logb 2 S := by
     have h := logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) (by norm_num : (0 : ℝ) < 2)
@@ -201,16 +222,25 @@ theorem cycle_min_rotation_mismatch_log_lower (hRhin : RhinBound (1 / 4096) 14)
     linarith only [hW₀, hlS, hlog₀]
   exact (div_le_div_of_nonneg_left (by positivity) hden
     (by nlinarith only [hlog₁, hprod])).trans_lt hbase
+/-- 完整 Rhin 假设的版本（`cycle_min_rotation_mismatch_log_lower_upTo` 取 K = S）。 -/
+theorem cycle_min_rotation_mismatch_log_lower (hRhin : RhinBound (1 / 4096) 14)
+    {n S : ℕ} {w : ℕ → Bool} {W₀ : ℝ}
+    (hn : 1 ≤ n) (hS : 1 < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hagree : ∀ t < S, w t = trajWord n t)
+    (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W₀) :
+    (S : ℝ) / ((2 * W₀ + 28) * logb 2 S) < minRotationMismatchCount S w :=
+  cycle_min_rotation_mismatch_log_lower_upTo (hRhin.upTo S) le_rfl hn hS hperiod hmin hagree hwidth
+
 
 /-- 同时限制偏差与最小失配数，就得到与具体奇偶串无关的显式周期上界。 -/
-theorem cycle_period_bounded_of_rotation_mismatches (hRhin : RhinBound (1 / 4096) 14)
-    {n S B : ℕ} {w : ℕ → Bool} {W₀ : ℝ}
+theorem cycle_period_bounded_of_rotation_mismatches_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
+    {n S B : ℕ} {w : ℕ → Bool} {W₀ : ℝ} (hSK : S ≤ K)
     (hn : 1 ≤ n) (hS : 1 < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n) (hagree : ∀ t < S, w t = trajWord n t)
     (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W₀)
     (hm : minRotationMismatchCount S w ≤ B) :
     (S : ℝ) < (3 * B * (2 * W₀ + 28)) ^ 2 := by
-  have h := cycle_min_rotation_mismatch_log_lower hRhin hn hS hperiod hmin hagree hwidth
+  have h := cycle_min_rotation_mismatch_log_lower_upTo hRhin hSK hn hS hperiod hmin hagree hwidth
   have hW₀ : 0 ≤ W₀ := by simpa using hwidth 0 (Nat.zero_le S) 0 (Nat.zero_le S)
   have hSr : (0 : ℝ) < S := by exact_mod_cast (show 0 < S by omega)
   have hlS : 0 < logb 2 S := logb_pos (by norm_num) (by exact_mod_cast hS)
@@ -239,5 +269,16 @@ theorem cycle_period_bounded_of_rotation_mismatches (hRhin : RhinBound (1 / 4096
       _ = _ := by ring
   rw [← sq_sqrt hSr.le]
   exact pow_lt_pow_left₀ hroot (sqrt_nonneg _) (by decide)
+/-- 完整 Rhin 假设的版本（`cycle_period_bounded_of_rotation_mismatches_upTo` 取 K = S）。 -/
+theorem cycle_period_bounded_of_rotation_mismatches (hRhin : RhinBound (1 / 4096) 14)
+    {n S B : ℕ} {w : ℕ → Bool} {W₀ : ℝ}
+    (hn : 1 ≤ n) (hS : 1 < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n) (hagree : ∀ t < S, w t = trajWord n t)
+    (hwidth : ∀ x ≤ S, ∀ y ≤ S, wordDrift w x - wordDrift w y ≤ W₀)
+    (hm : minRotationMismatchCount S w ≤ B) :
+    (S : ℝ) < (3 * B * (2 * W₀ + 28)) ^ 2 :=
+  cycle_period_bounded_of_rotation_mismatches_upTo (hRhin.upTo S) le_rfl hn hS hperiod hmin hagree
+    hwidth hm
+
 
 end Collatz

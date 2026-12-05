@@ -7,8 +7,8 @@ namespace Collatz
 open Real
 
 /-- 对任意交换链给出显式步数下界。最短交换链也满足同一个下界。 -/
-theorem near_mechanical_swap_distance_lower (hRhin : RhinBound (1 / 4096) 14)
-    {n S R a d : ℕ} {w : ℕ → Bool} (hn : 1 ≤ n) (hR0 : 0 < R) (hRS : R < S)
+theorem near_mechanical_swap_distance_lower_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
+    {n S R a d : ℕ} {w : ℕ → Bool} (hSK : S ≤ K) (hn : 1 ≤ n) (hR0 : 0 < R) (hRS : R < S)
     (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
     (hswap : CyclicSwapChain S (mechanicalWord S R a) d w)
     (hagree : ∀ t < S, w t = trajWord n t) :
@@ -23,8 +23,8 @@ theorem near_mechanical_swap_distance_lower (hRhin : RhinBound (1 / 4096) 14)
     dsimp only [B]
     linarith
   by_cases hlarge : 4 * (d + 1) ≤ n
-  · have hmain := near_mechanical_cycle_linear_log_integer (b := 12) (A := 15)
-      hRhin (by norm_num) (by norm_num) le_rfl hlarge hR0 hRS hperiod hmin hswap hagree
+  · have hmain := near_mechanical_cycle_linear_log_integer_upTo (b := 12) (A := 15)
+      hRhin (by norm_num) (by norm_num) hSK le_rfl hlarge hR0 hRS hperiod hmin hswap hagree
     change (S : ℝ) / (4 * x) < 15 * logb 2 S + (2 * x + 2 + 12) at hmain
     have hmult := (div_lt_iff₀ (show 0 < 4 * x by positivity)).mp hmain
     have hpoly : (S : ℝ) < 8 * (x * x) + B * x / 2 := by
@@ -46,6 +46,15 @@ theorem near_mechanical_swap_distance_lower (hRhin : RhinBound (1 / 4096) 14)
       dsimp only [x]
       exact_mod_cast (show n < 4 * (d + 1) by omega)
     exact (min_le_left _ _).trans_lt (by linarith)
+/-- 完整 Rhin 假设的版本（`near_mechanical_swap_distance_lower_upTo` 取 K = S）。 -/
+theorem near_mechanical_swap_distance_lower (hRhin : RhinBound (1 / 4096) 14)
+    {n S R a d : ℕ} {w : ℕ → Bool} (hn : 1 ≤ n) (hR0 : 0 < R) (hRS : R < S)
+    (hperiod : Function.minimalPeriod T n = S) (hmin : ∀ t < S, n ≤ T^[t] n)
+    (hswap : CyclicSwapChain S (mechanicalWord S R a) d w)
+    (hagree : ∀ t < S, w t = trajWord n t) :
+    min ((n : ℝ) / 4) (min (√(S : ℝ) / 4) (S / (120 * logb 2 S + 112))) < (d : ℝ) + 1 :=
+  near_mechanical_swap_distance_lower_upTo (hRhin.upTo S) le_rfl hn hR0 hRS hperiod hmin hswap hagree
+
 
 private theorem sqrt_div_four_le_log_term {S : ℕ} (hS : 2 ^ 20 ≤ S) :
     √(S : ℝ) / 4 ≤ S / (120 * logb 2 S + 112) := by
@@ -89,14 +98,24 @@ private theorem sqrt_div_four_le_log_term {S : ℕ} (hS : 2 ^ 20 ≤ S) :
     _ = S := sq_sqrt (by positivity)
 
 /-- 长度至少为 2²⁰ 时，交换距离受到循环最小值和长度平方根的显式限制。 -/
+theorem near_mechanical_swap_distance_sqrt_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
+    {n S R a d : ℕ} {w : ℕ → Bool} (hSK : S ≤ K) (hn : 1 ≤ n) (hS : 2 ^ 20 ≤ S)
+    (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
+    (hmin : ∀ t < S, n ≤ T^[t] n)
+    (hswap : CyclicSwapChain S (mechanicalWord S R a) d w)
+    (hagree : ∀ t < S, w t = trajWord n t) :
+    min ((n : ℝ) / 4) (√(S : ℝ) / 4) < (d : ℝ) + 1 := by
+  have h := near_mechanical_swap_distance_lower_upTo hRhin hSK hn hR0 hRS hperiod hmin hswap hagree
+  rwa [min_eq_left (sqrt_div_four_le_log_term hS)] at h
+/-- 完整 Rhin 假设的版本（`near_mechanical_swap_distance_sqrt_upTo` 取 K = S）。 -/
 theorem near_mechanical_swap_distance_sqrt (hRhin : RhinBound (1 / 4096) 14)
     {n S R a d : ℕ} {w : ℕ → Bool} (hn : 1 ≤ n) (hS : 2 ^ 20 ≤ S)
     (hR0 : 0 < R) (hRS : R < S) (hperiod : Function.minimalPeriod T n = S)
     (hmin : ∀ t < S, n ≤ T^[t] n)
     (hswap : CyclicSwapChain S (mechanicalWord S R a) d w)
     (hagree : ∀ t < S, w t = trajWord n t) :
-    min ((n : ℝ) / 4) (√(S : ℝ) / 4) < (d : ℝ) + 1 := by
-  have h := near_mechanical_swap_distance_lower hRhin hn hR0 hRS hperiod hmin hswap hagree
-  rwa [min_eq_left (sqrt_div_four_le_log_term hS)] at h
+    min ((n : ℝ) / 4) (√(S : ℝ) / 4) < (d : ℝ) + 1 :=
+  near_mechanical_swap_distance_sqrt_upTo (hRhin.upTo S) le_rfl hn hS hR0 hRS hperiod hmin hswap hagree
+
 
 end Collatz

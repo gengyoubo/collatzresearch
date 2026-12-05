@@ -238,3 +238,11 @@ open Collatz
 #print axioms Collatz.PeakCycle.v3_u_succ_of_gt
 #print axioms Collatz.PeakCycle.lam_lt_U3
 #print axioms Collatz.PeakCycle.U3_lt_U2
+#print axioms Collatz.PeakCycle.v3_u_succ_ge_min
+#print axioms Collatz.PeakCycle.v3_u_succ_eq_min
+#print axioms Collatz.PeakCycle.v3_global_min
+#print axioms Collatz.PeakCycle.global_dvd_iff
+#print axioms Collatz.PeakCycle.global_dvd_iff_b
+#print axioms Collatz.PeakCycle.lam_lt_U3_v3
+#print axioms Collatz.PeakCycle.lam_lt_u_v3
+#print axioms Collatz.PeakCycle.lam_lt_wmin

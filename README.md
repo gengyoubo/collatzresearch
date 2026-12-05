@@ -34,7 +34,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/SteinerBaker.lean` | Steiner 定理的大 a 部分：1-循环满足 0 < (a+b)log 2 − a log 3 < 1/(2ᵃ−1)（`one_cycle_log_bound`，无条件）；在 log 2、log 3 线性型下界 `LogMeasure c ν`（Baker 理论，作为假设）下得到 G6.A（`steiner_of_measure`），a < 100 由计算覆盖；`steiner_of_measure_big` 用只比较大小的内核检查（`sizeGo`）把计算覆盖扩大到 a < 20002，于是常数只需满足 a ≥ 20002 时 a^ν ≤ c·(2ᵃ−1)（c = 1/100 时 ν ≤ 1399 即可）；`steiner_of_lam_lower`：由 `LamLower`（与 E. Merle 仓库 one-obstruction-three-faces-lean 中的 `Logs23.lam_lower` 逐字相同）推出 G6.A |
 | `CollatzLean/Logs23/*.lean` | 移植自 E. Merle, *one-obstruction-three-faces-lean* 的 `logs23/`（CC BY 4.0，DOI 10.5281/zenodo.23498095）：`lam_lower`（k > 20000 ⇒ 1/(2ᵏ−1) ≤ \|(k+l)log 2 − k log 3\|），无假设。20000 < k < 6.34·10¹⁰⁰ 用 log₂3 的两个相邻渐近分数（`Pont.lean`）；k ≥ 2³³⁴ 用 Laurent 型插值行列式、以正性论证代替零点引理（`CauchyBinet`、`GenVandermonde`、`ExpKernel`、`Confluence`、`Interpolation`、`Proposition`、`Constantes`、`TwoLog`）。改动：路径与导入、去掉对 steiner1978 的依赖、`Matrix.mul_apply` 限定名、一处 `maxRecDepth` |
 | `CollatzLean/SteinerFinal.lean` | **G6.A 无条件证明**：`steiner_one_cycle : SteinerOneCycle`、`steiner_reduced : SteinerReduced` |
-| `CollatzLean/MultiPeak.lean` | G6.B.1、G6.B.2、G6.B.3a–c、G6.B.3d.1–3：多峰循环 `PeakCycle m` 的单峰关系、对数恒等式与界 0 < Λ < Σ 1/(2^{aᵢ}−1)；上升段足够长（R < qBr′ 时 aᵢ ≥ 673；一般 aᵢ ≥ 10¹³(⌊log₂ R⌋+1)⁵）的循环不存在 |
+| `CollatzLean/MultiPeak.lean` | G6.B.1、G6.B.2、G6.B.3a–c、G6.B.3d.1–3、G6.B.3d.4a–d：多峰循环 `PeakCycle m` 的单峰关系、对数恒等式与界 0 < Λ < Σ 1/(2^{aᵢ}−1)；上升段足够长（R < qBr′ 时 aᵢ ≥ 673；一般 aᵢ ≥ 10¹³(⌊log₂ R⌋+1)⁵）的循环不存在 |
 | `CollatzLean/TerrasDensity.lean` | Terras 定理：有限停时的自然密度为 1（`terras_density`）；权重和 Σ_{r<2ᵏ} 3^{jₖ}2^{k−jₖ} = 5ᵏ，坏余数比例 ≤ (3125/3456)^{k/5} |
 | `CollatzLean/MasonQ.lean` | 到达 1 的轨道的多项式 Qt、Dt：Qt = x + (3X−2)·Dt，Qt(2/3) = x；由 Mason–Stothers 得 deg Qt + 1 ≤ deg rad((3X−2)·Dt·Qt) |
 | `Check.lean` | 打印每个主要定理用到的公理 |
@@ -92,9 +92,15 @@ k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循�
 | G6.B.3b | 奇数因子 uᵢ = (nᵢ+1)/2^{aᵢ}，加强上界 Λ < Σ 1/(2^{aᵢ}uᵢ − 1) | **已写入 Lean**（待 CI 编译确认） | `u_odd`、`lam_lt_u`、`u_bound_le` |
 | G6.B.3c | 循环耦合方程组 3^{aᵢ}uᵢ + 2^{bᵢ} = 2^{a_{i+1}+bᵢ}u_{i+1} + 1 | **已写入 Lean**（待 CI 编译确认） | `coupled`、`coupled_int` |
 | G6.B.3d.1 | 3 ∣ u_{i+1} ⇔ 2 ∣ bᵢ | **已写入 Lean**（待 CI 编译确认） | `three_dvd_u_iff` |
-| G6.B.3d.2 | 精确三进赋值：v₃(u_{i+1}) = v₃(3^{aᵢ}uᵢ + 2^{bᵢ} − 1)；v₃(2ᵇ − 1) = 0（b 奇）或 1 + v₃(b)（b 偶）；两种不等情形下 v₃(u_{i+1}) 的精确值 | **已写入 Lean**（待 CI 编译确认） | `v3_u_succ`、`v3_two_pow_sub_one_odd/even`、`v3_u_succ_of_lt/gt` |
+| G6.B.3d.2 | 精确三进赋值：v₃(u_{i+1}) = v₃(3^{aᵢ}uᵢ + 2^{bᵢ} − 1)；v₃(2ᵇ − 1) = 0（b 奇）或 1 + v₃(b)（b 偶）；aᵢ + v₃(uᵢ) ≠ v₃(2^{bᵢ} − 1) 时 v₃(u_{i+1}) 的精确值 | **已写入 Lean**（待 CI 编译确认） | `v3_u_succ`、`v3_two_pow_sub_one_odd/even`、`v3_u_succ_of_lt/gt` |
 | G6.B.3d.3 | 保留下降段信息的上界 Λ < U₃ = Σ (2^{bᵢ} − 1)/(3^{aᵢ}uᵢ)，逐项严格小于 3b 的上界 | **已写入 Lean**（待 CI 编译确认） | `lam_lt_U3`、`U3_lt_U2` |
-| G6.B.3d.4 | 二进与三进赋值的循环相容性 | 待研究 | — |
+| G6.B.3d.4 | 二进与三进赋值的循环相容性 | 拆成 4a–4f | — |
+| G6.B.3d.4a | 一般化三进赋值递推：v₃(u_{i+1}) ≥ min(aᵢ + v₃(uᵢ), v₃(2^{bᵢ} − 1))，两者不等时取等 | **已写入 Lean**（待 CI 编译确认） | `v3_u_succ_ge_min`、`v3_u_succ_eq_min` |
+| G6.B.3d.4b | 全局最小赋值恒等式：minᵢ v₃(uᵢ) = minᵢ v₃(2^{bᵢ} − 1) | **已写入 Lean**（待 CI 编译确认） | `v3_global_min` |
+| G6.B.3d.4c | 全局整除等价：∀i 3ᵏ ∣ uᵢ ⇔ ∀i 3ᵏ ∣ 2^{bᵢ} − 1 ⇔（k ≥ 1）∀i 2·3^{k−1} 整除 bᵢ | **已写入 Lean**（待 CI 编译确认） | `global_dvd_iff`、`global_dvd_iff_b` |
+| G6.B.3d.4d | 引入三进赋值的对数上界：Λ < Σ (2^{bᵢ}−1)/3^{aᵢ+v₃(uᵢ)}，Λ < Σ 1/(2^{aᵢ}3^{v₃(uᵢ)} − 1)，Λ < 3^{−min v₃}·Σ (2^{bᵢ}−1)/3^{aᵢ} | **已写入 Lean**（待 CI 编译确认） | `lam_lt_U3_v3`、`lam_lt_u_v3`、`lam_lt_wmin` |
+| G6.B.3d.4e | 相等情形下的单位抵消 | 待研究 | — |
+| G6.B.3d.4f | 二进、三进单位的整体相容性 | 未解决 | — |
 | G6.B.3d.5 | 奇数因子的整体分布估计 | 未解决 | — |
 | G6.B.3e | 构造最终矛盾 | 未解决 | — |
 | G6.C | 按长度 k 逐个检验：每个 G6(k) 是有限可判定的 | 小的 k 可直接计算；永远只覆盖有限个 k | — |

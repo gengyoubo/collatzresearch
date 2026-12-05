@@ -20,7 +20,11 @@ import CollatzLean.Logs23.TwoLog
 | G6.B.2b | 判据：R ≥ qBr′ 时 Σ 1/(2^{aᵢ} − 1) ≤ exp(−10¹²ν⁵) ⇒ 不是循环（`no_peak_cycle_of_sum_le_large`） | ✓ |
 | G6.B.2c | R < 6.34·10¹⁰⁰ 且每个上升段 aᵢ ≥ 673 ⇒ 不是循环（`no_peak_cycle_long_ascents_bridge`） | ✓ |
 | G6.B.2d | 每个上升段 aᵢ ≥ 10¹³·(⌊log₂ R⌋ + 1)⁵ ⇒ 不是循环（`no_peak_cycle_long_ascents`） | ✓ |
-| G6.B.3 | 排除含大量短上升段（Σ 1/(2^{aᵢ} − 1) 大）或高度不均匀的循环 | 未解决 |
+| G6.B.3a | 精确二进赋值 v₂(nᵢ + 1) = aᵢ（`v2_exact`）；对偶地 v₂(3^{aᵢ}uᵢ − 1) = bᵢ（`v2_descent`） | ✓ |
+| G6.B.3b | 奇数因子 uᵢ = (nᵢ + 1)/2^{aᵢ}（`u_odd`、`n_add_one_eq`）；加强上界 Λ < Σᵢ 1/(2^{aᵢ}uᵢ − 1)（`lam_lt_u`，每项不超过 B.1d 的对应项：`u_bound_le`） | ✓ |
+| G6.B.3c | uᵢ 的循环耦合方程组：3^{aᵢ}uᵢ + 2^{bᵢ} = 2^{a_{i+1}+bᵢ}u_{i+1} + 1（`coupled`），即 3^{aᵢ}uᵢ − 1 = 2^{bᵢ}(2^{a_{i+1}}u_{i+1} − 1)（`coupled_int`） | ✓ |
+| G6.B.3d | uᵢ 的整体分布与下界 | 未解决 |
+| G6.B.3e | 用行列式或数论下界排除剩余循环 | 未解决 |
 
 下界来自移植的 `CollatzLean/Logs23/`（E. Merle，CC BY 4.0）：`bridge_gap_thm`、`bridge_value_thm`、
 `two_log_lower_thm`。
@@ -86,6 +90,25 @@ theorem peak_two_pow_dvd {a b x y : ℕ} (h : PeakStep a b x y) : 2 ^ a ∣ x + 
 /-- 峰底 x ≥ 2ᵃ − 1，即 2ᵃ ≤ x + 1。 -/
 theorem peak_base_ge {a b x y : ℕ} (h : PeakStep a b x y) : 2 ^ a ≤ x + 1 :=
   Nat.le_of_dvd (by omega) (peak_two_pow_dvd h)
+
+/-- 单峰的奇数因子（G6.B.3 用）：b ≥ 1 时 x + 1 = 2ᵃ·u，u 为奇数，且 3ᵃ·u = 2ᵇ·y + 1，
+其中 u = (x + 1)/2ᵃ。 -/
+theorem peak_odd_part {a b x y : ℕ} (hb : 1 ≤ b) (h : PeakStep a b x y) :
+    x + 1 = 2 ^ a * ((x + 1) / 2 ^ a) ∧ (x + 1) / 2 ^ a % 2 = 1 ∧
+      3 ^ a * ((x + 1) / 2 ^ a) = 2 ^ b * y + 1 := by
+  obtain ⟨u, hu⟩ := peak_two_pow_dvd h
+  have hdiv : (x + 1) / 2 ^ a = u := by rw [hu]; exact Nat.mul_div_cancel_left u (by positivity)
+  rw [hdiv]
+  have hrel := peak_relation h
+  rw [hu] at hrel
+  have h3 : 3 ^ a * u = 2 ^ b * y + 1 := by
+    apply Nat.eq_of_mul_eq_mul_left (show 0 < 2 ^ a by positivity)
+    rw [← hrel]; ring
+  refine ⟨hu, ?_, h3⟩
+  have hodd : Odd (2 ^ b * y + 1) :=
+    ((Nat.even_pow.2 ⟨even_two, by omega⟩).mul_right y).add_one
+  rw [← h3] at hodd
+  exact Nat.odd_iff.1 (Nat.odd_mul.1 hodd).2
 
 /-! ## G6.B.1：多峰循环 -/
 
@@ -325,6 +348,105 @@ theorem no_peak_cycle_long_ascents (c : PeakCycle m)
     have hcastN : (10 : ℝ) ^ 12 * ((ν : ℕ) : ℝ) ^ 5 = (N : ℝ) := by rw [hN]; push_cast; ring
     rw [hcastN, div_le_iff₀ hpos, Real.exp_neg, inv_mul_eq_div, le_div_iff₀ hexp_pos]
     exact hfin
+
+/-! ## G6.B.3a–c：奇数因子 uᵢ -/
+
+/-- 奇数因子 uᵢ = (nᵢ + 1)/2^{aᵢ}。 -/
+def u (c : PeakCycle m) (i : Fin m) : ℕ := (c.n i + 1) / 2 ^ c.a i
+
+theorem n_add_one_eq (c : PeakCycle m) (i : Fin m) : c.n i + 1 = 2 ^ c.a i * c.u i :=
+  (peak_odd_part (c.hb i) (c.step i)).1
+
+/-- uᵢ 是奇数。 -/
+theorem u_odd (c : PeakCycle m) (i : Fin m) : c.u i % 2 = 1 :=
+  (peak_odd_part (c.hb i) (c.step i)).2.1
+
+theorem u_pos (c : PeakCycle m) (i : Fin m) : 1 ≤ c.u i := by have := c.u_odd i; omega
+
+/-- 3^{aᵢ}uᵢ = 2^{bᵢ}n_{i+1} + 1。 -/
+theorem u_relation (c : PeakCycle m) (i : Fin m) :
+    3 ^ c.a i * c.u i = 2 ^ c.b i * c.n (i + 1) + 1 :=
+  (peak_odd_part (c.hb i) (c.step i)).2.2
+
+/-- 每个峰底 nᵢ 都是奇数。 -/
+theorem n_odd (c : PeakCycle m) (i : Fin m) : c.n i % 2 = 1 := by
+  have h := c.n_add_one_eq i
+  have : 2 ∣ c.n i + 1 := by
+    rw [h]; exact Dvd.dvd.mul_right (dvd_pow_self 2 (by have := c.ha i; omega)) _
+  omega
+
+/-- **G6.B.3a 精确二进赋值**：v₂(nᵢ + 1) = aᵢ。 -/
+theorem v2_exact (c : PeakCycle m) (i : Fin m) : padicValNat 2 (c.n i + 1) = c.a i := by
+  have hu := c.u_odd i
+  rw [c.n_add_one_eq i, padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,
+    padicValNat.eq_zero_of_not_dvd (by omega), add_zero]
+
+/-- G6.B.3a 的对偶：v₂(3^{aᵢ}uᵢ − 1) = bᵢ（下降段长度也由 uᵢ 精确决定）。 -/
+theorem v2_descent (c : PeakCycle m) (i : Fin m) :
+    padicValNat 2 (3 ^ c.a i * c.u i - 1) = c.b i := by
+  have hn := c.n_odd (i + 1)
+  rw [c.u_relation i, Nat.add_sub_cancel, padicValNat.mul (by positivity) (by omega),
+    padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd (by omega), add_zero]
+
+/-- 实数形式：nᵢ = 2^{aᵢ}uᵢ − 1。 -/
+theorem n_real (c : PeakCycle m) (i : Fin m) :
+    (c.n i : ℝ) = (2 : ℝ) ^ c.a i * c.u i - 1 := by
+  have h' : (c.n i : ℝ) + 1 = (2 : ℝ) ^ c.a i * (c.u i : ℝ) := by exact_mod_cast c.n_add_one_eq i
+  linarith
+
+/-- 每一项都小于 1/n_{i+1}。 -/
+theorem term_lt_inv (c : PeakCycle m) (i : Fin m) : c.term i < 1 / (c.n (i + 1) : ℝ) := by
+  have he := c.eps_lt_one i
+  have he0 := c.eps_pos i
+  set ε : ℝ := 1 / 2 ^ c.b i with hε
+  set x : ℝ := (c.n (i + 1) : ℝ) with hx
+  have hbase : (2 : ℝ) ^ c.a (i + 1) ≤ x + 1 := by
+    have := peak_base_ge (c.step (i + 1)); rw [hx]; exact_mod_cast this
+  have h2 : (2 : ℝ) ≤ 2 ^ c.a (i + 1) := by
+    have := pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (c.ha (i + 1)); simpa using this
+  have hx1 : 1 ≤ x := by linarith
+  calc c.term i = Real.log ((x + 1) / (x + ε)) := rfl
+    _ ≤ (x + 1) / (x + ε) - 1 := Real.log_le_sub_one_of_pos (by positivity)
+    _ = (1 - ε) / (x + ε) := by field_simp; ring
+    _ < 1 / x := by
+      rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+      nlinarith
+
+/-- **G6.B.3b**：每一项都小于 1/(2^{a_{i+1}}u_{i+1} − 1)。 -/
+theorem term_lt_u (c : PeakCycle m) (i : Fin m) :
+    c.term i < 1 / ((2 : ℝ) ^ c.a (i + 1) * c.u (i + 1) - 1) := by
+  rw [← c.n_real]; exact c.term_lt_inv i
+
+/-- **G6.B.3b 加强的对数上界**：Λ < Σᵢ 1/(2^{aᵢ}uᵢ − 1)。 -/
+theorem lam_lt_u (c : PeakCycle m) : c.Lam < ∑ i, 1 / ((2 : ℝ) ^ c.a i * c.u i - 1) := by
+  rw [peak_log_identity, ← sum_shift (fun i => 1 / ((2 : ℝ) ^ c.a i * c.u i - 1))]
+  exact Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun i _ => c.term_lt_u i)
+
+/-- 加强版逐项不弱于 B.1d：1/(2^{aᵢ}uᵢ − 1) ≤ 1/(2^{aᵢ} − 1)。 -/
+theorem u_bound_le (c : PeakCycle m) (i : Fin m) :
+    1 / ((2 : ℝ) ^ c.a i * c.u i - 1) ≤ 1 / ((2 : ℝ) ^ c.a i - 1) := by
+  have h2 : (2 : ℝ) ≤ 2 ^ c.a i := by
+    have := pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (c.ha i); simpa using this
+  have hu : (1 : ℝ) ≤ c.u i := by exact_mod_cast c.u_pos i
+  apply one_div_le_one_div_of_le (by linarith)
+  nlinarith
+
+/-- **G6.B.3c 循环耦合方程组**：3^{aᵢ}uᵢ + 2^{bᵢ} = 2^{a_{i+1}+bᵢ}u_{i+1} + 1。 -/
+theorem coupled (c : PeakCycle m) (i : Fin m) :
+    3 ^ c.a i * c.u i + 2 ^ c.b i = 2 ^ (c.a (i + 1) + c.b i) * c.u (i + 1) + 1 := by
+  have h1 := c.u_relation i
+  have h2 := c.n_add_one_eq (i + 1)
+  calc 3 ^ c.a i * c.u i + 2 ^ c.b i = 2 ^ c.b i * (c.n (i + 1) + 1) + 1 := by rw [h1]; ring
+    _ = _ := by rw [h2, pow_add]; ring
+
+/-- G6.B.3c 的整数形式：3^{aᵢ}uᵢ − 1 = 2^{bᵢ}(2^{a_{i+1}}u_{i+1} − 1)。 -/
+theorem coupled_int (c : PeakCycle m) (i : Fin m) :
+    (3 : ℤ) ^ c.a i * c.u i - 1 = 2 ^ c.b i * (2 ^ c.a (i + 1) * c.u (i + 1) - 1) := by
+  have h : ((3 ^ c.a i * c.u i + 2 ^ c.b i : ℕ) : ℤ) =
+      ((2 ^ (c.a (i + 1) + c.b i) * c.u (i + 1) + 1 : ℕ) : ℤ) := by rw [c.coupled i]
+  push_cast at h
+  rw [pow_add] at h
+  linear_combination h
 
 end PeakCycle
 

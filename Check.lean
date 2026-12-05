@@ -224,3 +224,9 @@ open Collatz
 #print axioms Collatz.PeakCycle.no_peak_cycle_of_sum_le_large
 #print axioms Collatz.PeakCycle.no_peak_cycle_long_ascents_bridge
 #print axioms Collatz.PeakCycle.no_peak_cycle_long_ascents
+#print axioms Collatz.PeakCycle.v2_exact
+#print axioms Collatz.PeakCycle.v2_descent
+#print axioms Collatz.PeakCycle.lam_lt_u
+#print axioms Collatz.PeakCycle.u_bound_le
+#print axioms Collatz.PeakCycle.coupled
+#print axioms Collatz.PeakCycle.coupled_int

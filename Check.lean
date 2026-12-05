@@ -88,6 +88,9 @@ open Collatz
 #print axioms cycle_log_min_le_uncond
 #print axioms near_mechanical_swap_distance_lower_uncond
 #print axioms near_mechanical_swap_distance_sqrt_uncond
+#print axioms G2_of_G62_G64
+#print axioms G6_of_G62_G64
+#print axioms G6_iff_G64_of_G62
 #print axioms near_mechanical_cycle_linear_log_uncond
 #print axioms near_mechanical_cycle_linear_log_integer_uncond
 #print axioms near_mechanical_cycle_length_lt_dyadic_uncond

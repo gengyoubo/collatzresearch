@@ -12,6 +12,7 @@ import CollatzLean.Steiner
 import CollatzLean.Spacing
 import CollatzLean.CycleHeight
 import CollatzLean.GcdBound
+import CollatzLean.G6Reduction
 import CollatzLean.DoubleSwap
 import CollatzLean.DoubleSwapFinal
 import CollatzLean.WindowCombo

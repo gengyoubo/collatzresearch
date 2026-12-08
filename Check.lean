@@ -30,6 +30,14 @@ open Collatz
 #print axioms noNontrivialCycle_of_G2
 #print axioms conjecture_of_G1_G2
 #print axioms G3_of_G2
+#print axioms excessSmall_add_excessLarge
+#print axioms excessSmall_le
+#print axioms g4A_of_yu
+#print axioms excess_le_of_G4A_G4B
+#print axioms excess_eq
+#print axioms log_rad_sandwich
+#print axioms log_rad_sandwich_div
+#print axioms excess_le_two_log_b
 #print axioms boehm_sontacchi
 #print axioms periodic_iff_word
 #print axioms G2_iff_noNontrivialCycle

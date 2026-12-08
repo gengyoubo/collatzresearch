@@ -46,3 +46,4 @@ import CollatzLean.TerrasDensity
 import CollatzLean.MasonQ
 import CollatzLean.SteinerFinal
 import CollatzLean.MultiPeak
+import CollatzLean.G4Small

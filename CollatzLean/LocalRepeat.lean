@@ -3,7 +3,7 @@ import CollatzLean.CycleMin
 import CollatzLean.MechanicalWord
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
-/-! # G6.1 的局部重复判据及有限待证目标 -/
+/-! # G2.1 的局部重复判据及有限待证目标 -/
 
 namespace Collatz
 
@@ -219,10 +219,10 @@ theorem cycle_local_repeat_le_arithmetic {n k i j L s : ℕ} (hn : 1 ≤ n) (hk 
 def SharedCyclicWindow (w : ℕ → Bool) (k i j len : ℕ) : Prop :=
   ∀ t < len, w ((i + t) % k) = w ((j + t) % k)
 
-/-- G6.1a（有限命题）：在 S = 65、R = 41 的斜率上，机械词做一次循环相邻交换后，
+/-- G2.1a（有限命题）：在 S = 65、R = 41 的斜率上，机械词做一次循环相邻交换后，
 以最小旋转分子为起点，存在共享未来 ≥ 12 步、共享过去 ≥ 1 个奇数步的两处位置，
 且三点的偏差振幅 ≤ 3。 -/
-def G61SingleSwap65 : Prop :=
+def G21SingleSwap65 : Prop :=
   ∀ w : ℕ → Bool,
     (∃ a p : ℕ, p < 65 ∧
       mechanicalWord 65 41 a p ≠ mechanicalWord 65 41 a ((p + 1) % 65) ∧

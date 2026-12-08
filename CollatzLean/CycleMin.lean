@@ -1,7 +1,7 @@
 import CollatzLean.Cycles
 
 /-!
-# G6.F：循环最小元素的上界，以及「Rhin + G6.F ⇒ 循环长度有界」
+# G2.F：循环最小元素的上界，以及「Rhin + G2.F ⇒ 循环长度有界」
 
 设 n ≥ 1 在周期 k 的循环上，j = 其中奇数步的个数，m 不超过循环上的每个元素（例如 m = 最小元素）。
 
@@ -12,9 +12,9 @@ import CollatzLean.Cycles
 * `RhinBound C μ`：把 Rhin 型的对数线性型下界 Λ ≥ C·k^(−μ) 写成**假设**（不在 Lean 中证明；
   Rhin 1987 的结果大约是 μ ≈ 13.3）。
 * `cycle_min_rhin`：在 Rhin 假设下，3C·m ≤ j·k^μ，即最小元素至多是 j 的多项式。
-* `G6F`：最小元素有超多项式下界（对每个 B，j 足够大时 m > j^B）。
-* `bounded_j_of_rhin_G6F`：**Rhin + G6.F ⇒ 非平凡循环的奇数步数 j 有界**。
-  于是 G2 只剩有限个 (j, k)，每个只有有限个串要检查。
+* `G2F`：最小元素有超多项式下界（对每个 B，j 足够大时 m > j^B）。
+* `bounded_j_of_rhin_G2F`：**Rhin + G2.F ⇒ 非平凡循环的奇数步数 j 有界**。
+  于是「无非平凡循环」只剩有限个 (j, k)，每个只有有限个串要检查。
 -/
 
 namespace Collatz
@@ -159,16 +159,16 @@ theorem cycle_log_min_le_of_rhin {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C 
   cycle_log_min_le_of_rhin_upTo hC (hRhin.upTo S) hn hS le_rfl hper hmin
 
 
-/-- **G6.F**：非平凡循环的最小元素有超多项式下界。
+/-- **G2.F**：非平凡循环的最小元素有超多项式下界。
 对每个 B，存在 J₀，使得最小元素为 n ≠ 1、奇数步数 j ≥ J₀ 的循环都满足 j^B < n。 -/
-def G6F : Prop :=
+def G2F : Prop :=
   ∀ B : ℝ, ∃ J₀ : ℕ, ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → T^[k] n = n → (∀ i < k, n ≤ T^[i] n) →
     n ≠ 1 → J₀ ≤ oddCount k n → (oddCount k n : ℝ) ^ B < n
 
-/-- **Rhin + G6.F ⇒ 非平凡循环的奇数步数有界**：存在 J，使每个非平凡循环
+/-- **Rhin + G2.F ⇒ 非平凡循环的奇数步数有界**：存在 J，使每个非平凡循环
 （以最小元素 n 表示）的奇数步数 j < J。 -/
-theorem bounded_j_of_rhin_G6F {C μ : ℝ} (hC : 0 < C) (hμ : 0 ≤ μ) (hR : RhinBound C μ)
-    (hF : G6F) :
+theorem bounded_j_of_rhin_G2F {C μ : ℝ} (hC : 0 < C) (hμ : 0 ≤ μ) (hR : RhinBound C μ)
+    (hF : G2F) :
     ∃ J : ℕ, ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → T^[k] n = n → (∀ i < k, n ≤ T^[i] n) → n ≠ 1 →
       oddCount k n < J := by
   obtain ⟨J₀, hJ₀⟩ := hF (μ + 2)

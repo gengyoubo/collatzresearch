@@ -238,7 +238,7 @@ theorem cycle_check_short_windows_of_defect {n S L : ℕ} {w : ℕ → Bool} {W 
   exact checkCyclicWindowOrbit_of_log_height hn hS hL hper (Finset.mem_range.mp hj) hagree hwidth
     (by change W + δ + logb 2 (R / (3 * δ * log 2)) < L at hsize; linarith only [hsize, hlog])
 
-/-- G6.1.3 的整数必要条件。在固定宽度下，Rhin 型上界只要求对数长度的窗口。
+/-- G2.1.3 的整数必要条件。在固定宽度下，Rhin 型上界只要求对数长度的窗口。
 所有恢复出的状态都必须通过逐边整数检查。 -/
 theorem cycle_check_short_windows_of_width_upTo {K : ℕ} (hRhin : RhinBoundUpTo (1 / 4096) 14 K)
     {n S L : ℕ} {w : ℕ → Bool} {W : ℝ} (hSK : S ≤ K)

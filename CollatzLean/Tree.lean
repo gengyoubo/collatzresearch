@@ -5,7 +5,7 @@ import CollatzLean.Basic
 
 * 引理 6.1：m 的奇数前驱存在 ⇔ m ≡ 4 (mod 6)；3 的倍数没有奇数前驱。
 * 反向树 `InTree`：从 1 出发，反复做「×2」和「(m−1)/3（当 m ≡ 4 mod 6）」。
-* `inTree_iff`：n 在反向树中 ⇔ n 的 C-轨道到达 1。所以 G5 ⇔ 猜想。
+* `inTree_iff`：n 在反向树中 ⇔ n 的 C-轨道到达 1。所以「反向树覆盖所有正整数」⇔ 猜想。
 -/
 
 namespace Collatz

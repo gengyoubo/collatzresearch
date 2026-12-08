@@ -1,7 +1,7 @@
 import CollatzLean.OpenGoals
 
 /-!
-# 奇偶串 ⇔ 整数轨道（Böhm–Sontacchi 的逆方向），以及 G6 ⇔ G2
+# 奇偶串 ⇔ 整数轨道（Böhm–Sontacchi 的逆方向），以及 G2 ⇔ 无非平凡循环
 
 给定奇偶串 w、长度 k，记 j = wOdd w k，c = wRem w k，D = 2ᵏ − 3ʲ > 0。
 
@@ -15,7 +15,7 @@ import CollatzLean.OpenGoals
 4. 令 yᵢ = Aᵢ / 2ⁱ，则 2·y_{i+1} = 3^{bᵢ}·yᵢ + bᵢ，于是 yᵢ 的奇偶就是 bᵢ，且 T(yᵢ) = y_{i+1}。
 5. y₀ = x，y_k = x，所以 Tᵏ(x) = x。
 
-推论：G6 ⇔ G2（「奇偶串形式」与「无非平凡循环」等价）。
+推论：G2 ⇔ `NoNontrivialCycle`（「奇偶串形式」与「无非平凡循环」等价）。
 -/
 
 namespace Collatz
@@ -146,15 +146,16 @@ theorem periodic_iff_word {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) :
     rw [wOdd_trajWord, wRem_trajWord, hx] at this
     exact this
 
-/-- G2 ⇒ G6。 -/
-theorem G6_of_G2 : G2 → G6 := by
+/-- 无非平凡循环 ⇒ G2。 -/
+theorem G2_of_noNontrivialCycle : NoNontrivialCycle → G2 := by
   intro h2 w k hk hlt hd
   have hcyc := (boehm_sontacchi hlt hd).1
   by_cases hx0 : wRem w k / (2 ^ k - 3 ^ wOdd w k) = 0
   · omega
   · rcases h2 _ k (by omega) hk hcyc with h | h <;> omega
 
-/-- **G6 ⇔ G2**：奇偶串形式的「D ∣ c ⇒ 平凡」与「无非平凡循环」等价。 -/
-theorem G6_iff_G2 : G6 ↔ G2 := ⟨G2_of_G6, G6_of_G2⟩
+/-- **G2 ⇔ 无非平凡循环**：奇偶串形式的「D ∣ c ⇒ 平凡」与「无非平凡循环」等价。 -/
+theorem G2_iff_noNontrivialCycle : G2 ↔ NoNontrivialCycle :=
+  ⟨noNontrivialCycle_of_G2, G2_of_noNontrivialCycle⟩
 
 end Collatz

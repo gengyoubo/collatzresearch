@@ -1,6 +1,6 @@
 import CollatzLean.LocalRepeat
 
-/-! # G6.1a 的有限证明 -/
+/-! # G2.1a 的有限证明 -/
 
 namespace Collatz
 
@@ -283,7 +283,7 @@ private theorem width_le_of_scaled {w : ℕ → Bool} {row : SwapWitness}
     nlinarith [mul_nonneg hnonneg (sub_nonneg.mpr hloα)]
 
 /-- S = 65、R = 41 时，机械词一次相邻交换后的局部重复见证存在。 -/
-theorem g61_single_swap65 : G61SingleSwap65 := by
+theorem g21_single_swap65 : G21SingleSwap65 := by
   intro w hswap hmin
   obtain ⟨a, p, hp, hd, hw⟩ := hswap
   let q : Fin 65 := ⟨(46 * a) % 65, Nat.mod_lt _ (by decide)⟩

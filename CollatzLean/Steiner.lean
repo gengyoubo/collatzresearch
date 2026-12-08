@@ -1,16 +1,16 @@
 import CollatzLean.AffineGcd
 
 /-!
-# G6.A：1-循环（Steiner 1977）
+# G2.A：1-循环（Steiner 1977）
 
 1-循环是形如 1ᵃ0ᵇ 的奇偶串：先连续 a 个奇数步，再连续 b 个偶数步。
 对这种串 j = a，c = 3ᵃ − 2ᵃ，D = 2^{a+b} − 3ᵃ。
 
-* `SteinerOneCycle`（G6.A）：若 D > 0 且 D ∣ 3ᵃ − 2ᵃ，则 a = b = 1（平凡循环 1 → 2 → 1）。
+* `SteinerOneCycle`（G2.A）：若 D > 0 且 D ∣ 3ᵃ − 2ᵃ，则 a = b = 1（平凡循环 1 → 2 → 1）。
   Steiner 用 Baker 理论证明了它；这里**没有**证明它，只写成命题。
-* `steiner_of_G6`：G6 ⇒ G6.A（所以 G6.A 确实是 G6 的子命题）。
-* `steiner_iff`：G6.A ⇔ 约化形式 `SteinerReduced`：a ≥ 2 时 2^{a+b} − 3ᵃ ∤ 2ᵇ − 1。
-* `steiner_small`：a < 100 时 G6.A 成立（由大小界 b < a 化为有限检验）。
+* `steiner_of_G2`：G2 ⇒ G2.A（所以 G2.A 确实是 G2 的子命题）。
+* `steiner_iff`：G2.A ⇔ 约化形式 `SteinerReduced`：a ≥ 2 时 2^{a+b} − 3ᵃ ∤ 2ᵇ − 1。
+* `steiner_small`：a < 100 时 G2.A 成立（由大小界 b < a 化为有限检验）。
 
 3n−1 的对照：条件变成 (3ᵃ − 2^{a+b}) ∣ (3ᵃ − 2ᵃ)，有解 a = 2, b = 1，
 就是 3n−1 的循环 5 → 7 → 10 → 5。所以任何证明都必须用到 D > 0。
@@ -56,14 +56,14 @@ theorem oneW_suffix (a : ℕ) :
     · simp only [pow_zero, one_mul, zero_mul, add_zero]
       exact h2
 
-/-! ## G6.A 与约化形式 -/
+/-! ## G2.A 与约化形式 -/
 
-/-- **G6.A（Steiner 1977）**：1-循环只有平凡的那个。 -/
+/-- **G2.A（Steiner 1977）**：1-循环只有平凡的那个。 -/
 def SteinerOneCycle : Prop :=
   ∀ a b : ℕ, 1 ≤ a → (3 : ℤ) ^ a < 2 ^ (a + b) →
     ((2 : ℤ) ^ (a + b) - 3 ^ a) ∣ (3 ^ a - 2 ^ a) → a = 1 ∧ b = 1
 
-/-- **G6.A 的约化形式**：a ≥ 2 且 D > 0 时，D = 2^{a+b} − 3ᵃ 不整除 2ᵇ − 1。 -/
+/-- **G2.A 的约化形式**：a ≥ 2 且 D > 0 时，D = 2^{a+b} − 3ᵃ 不整除 2ᵇ − 1。 -/
 def SteinerReduced : Prop :=
   ∀ a b : ℕ, 2 ≤ a → (3 : ℤ) ^ a < 2 ^ (a + b) →
     ¬ ((2 : ℤ) ^ (a + b) - 3 ^ a) ∣ (2 ^ b - 1)
@@ -166,7 +166,7 @@ theorem one_cycle_a_one {b : ℕ} (hlt : (3 : ℤ) ^ 1 < 2 ^ (1 + b))
     have := pow_pos (by norm_num : (0 : ℤ) < 2) b
     omega
 
-/-- **G6.A ⇔ 约化形式**。 -/
+/-- **G2.A ⇔ 约化形式**。 -/
 theorem steiner_iff : SteinerOneCycle ↔ SteinerReduced := by
   constructor
   · intro hS a b ha hlt h
@@ -178,7 +178,7 @@ theorem steiner_iff : SteinerOneCycle ↔ SteinerReduced := by
       exact ⟨rfl, one_cycle_a_one hlt h⟩
     · exact absurd ((one_cycle_reduce a b (by omega)).1 h) (hR a b h2 hlt)
 
-/-- **a < 100 时 G6.A 成立**（全部由 Lean 计算验证，不依赖 Baker 理论）。 -/
+/-- **a < 100 时 G2.A 成立**（全部由 Lean 计算验证，不依赖 Baker 理论）。 -/
 theorem steiner_small {a b : ℕ} (ha : 1 ≤ a) (ha' : a < 100)
     (hlt : (3 : ℤ) ^ a < 2 ^ (a + b))
     (h : ((2 : ℤ) ^ (a + b) - 3 ^ a) ∣ (3 ^ a - 2 ^ a)) : a = 1 ∧ b = 1 := by
@@ -187,10 +187,10 @@ theorem steiner_small {a b : ℕ} (ha : 1 ≤ a) (ha' : a < 100)
     exact ⟨rfl, one_cycle_a_one hlt h⟩
   · exact absurd ((one_cycle_reduce a b (by omega)).1 h) (steiner_reduced_small h2 ha' hlt)
 
-/-! ## G6 ⇒ G6.A -/
+/-! ## G2 ⇒ G2.A -/
 
-/-- G2 ⇒ G6.A：1-循环给出一个周期点 x，由 G2 只能是 1 或 2，再看奇偶串即得 a = b = 1。 -/
-theorem steiner_of_G2 : G2 → SteinerOneCycle := by
+/-- 无非平凡循环 ⇒ G2.A：1-循环给出一个周期点 x，它只能是 1 或 2，再看奇偶串即得 a = b = 1。 -/
+theorem steiner_of_noNontrivialCycle : NoNontrivialCycle → SteinerOneCycle := by
   intro h2 a b ha hlt hdvd
   have hb1 := one_cycle_b_pos hlt
   have hlt' : 3 ^ a < 2 ^ (a + b) := by exact_mod_cast hlt
@@ -229,7 +229,8 @@ theorem steiner_of_G2 : G2 → SteinerOneCycle := by
   rw [bit_oneW_ge (a := a) (i := 2) (by omega), hxone, hT2] at p2
   omega
 
-/-- **G6 ⇒ G6.A**。 -/
-theorem steiner_of_G6 : G6 → SteinerOneCycle := fun h => steiner_of_G2 (G2_of_G6 h)
+/-- **G2 ⇒ G2.A**。 -/
+theorem steiner_of_G2 : G2 → SteinerOneCycle := fun h =>
+  steiner_of_noNontrivialCycle (noNontrivialCycle_of_G2 h)
 
 end Collatz

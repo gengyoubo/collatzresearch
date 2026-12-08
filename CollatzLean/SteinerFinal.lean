@@ -2,7 +2,7 @@ import CollatzLean.SteinerBaker
 import CollatzLean.Logs23.TwoLog
 
 /-!
-# G6.A（Steiner 定理）：无条件证明
+# G2.A（Steiner 定理）：无条件证明
 
 `SteinerBaker.lean` 证明了 `LamLower → SteinerOneCycle`（`steiner_of_lam_lower`）。
 `LamLower` 就是 `Logs23.lam_lower`，它在 `CollatzLean/Logs23/` 中无假设地证明
@@ -17,7 +17,7 @@ import CollatzLean.Logs23.TwoLog
 于是：
 
 * `lamLower_holds : LamLower`；
-* `steiner_one_cycle : SteinerOneCycle`（G6.A）；
+* `steiner_one_cycle : SteinerOneCycle`（G2.A）；
 * `steiner_reduced : SteinerReduced`（约化形式：a ≥ 2 时 2^{a+b} − 3ᵃ ∤ 2ᵇ − 1）。
 -/
 
@@ -26,10 +26,10 @@ namespace Collatz
 /-- `LamLower` 成立（`Logs23.lam_lower_thm`，`Logs23.Lam` 展开后与 `LamLower` 逐字相同）。 -/
 theorem lamLower_holds : LamLower := fun k l hk => Logs23.lam_lower_thm k l hk
 
-/-- **G6.A（Steiner 定理）**：唯一的 1-循环是 1 → 2 → 1。 -/
+/-- **G2.A（Steiner 定理）**：唯一的 1-循环是 1 → 2 → 1。 -/
 theorem steiner_one_cycle : SteinerOneCycle := steiner_of_lam_lower lamLower_holds
 
-/-- G6.A 的约化形式：a ≥ 2 且 3ᵃ < 2^{a+b} 时，2^{a+b} − 3ᵃ 不整除 2ᵇ − 1。 -/
+/-- G2.A 的约化形式：a ≥ 2 且 3ᵃ < 2^{a+b} 时，2^{a+b} − 3ᵃ 不整除 2ᵇ − 1。 -/
 theorem steiner_reduced : SteinerReduced := steiner_iff.1 steiner_one_cycle
 
 end Collatz

@@ -1,7 +1,7 @@
 import CollatzLean.AffineGcd
 
 /-!
-# G6.E：G(w) = gcd(c, D) 的上界判据
+# G2.E：G(w) = gcd(c, D) 的上界判据
 
 记 k = n + 1，D = 2ᵏ − 3ʲ，G(w) = gcd(c, D)，cᵢ = 串旋转 i 次后的常数项。
 

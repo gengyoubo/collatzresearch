@@ -12,9 +12,9 @@ import CollatzLean.Steiner
 import CollatzLean.Spacing
 import CollatzLean.CycleHeight
 import CollatzLean.GcdBound
-import CollatzLean.G6Reduction
-import CollatzLean.G3Split
+import CollatzLean.G2Reduction
 import CollatzLean.AlgebraBridge
+import CollatzLean.BlockSum
 import CollatzLean.DoubleSwap
 import CollatzLean.DoubleSwapFinal
 import CollatzLean.WindowCombo
@@ -38,9 +38,7 @@ import CollatzLean.SignedSum
 import CollatzLean.Completed
 import CollatzLean.Eulerian
 import CollatzLean.EulerMellin
-import CollatzLean.EvenDensity
 import CollatzLean.OddStepSeries
-import CollatzLean.Equivalents
 import CollatzLean.CosProduct
 import CollatzLean.LogCos
 import CollatzLean.SteinerBaker

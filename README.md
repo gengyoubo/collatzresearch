@@ -1,7 +1,7 @@
 # CollatzLean：《考拉兹猜想：证明框架》的 Lean 4 形式化
 
 Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结论都已形式化并编译通过，
-没有 `sorry`，也没有自加公理（见 `Check.lean`）。待证目标 G1–G6 写成命题，**未证明**。
+没有 `sorry`，也没有自加公理（见 `Check.lean`）。待证目标 G1（峰值上界）、G2（奇偶串形式的无整数循环）写成命题，**未证明**。
 
 ## 文件
 
@@ -12,35 +12,33 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/Reduction.lean` | 第 1 节：引理 1.1、1.2，猜想 ⇔ 每个 n ≥ 2 停止时间有限 |
 | `CollatzLean/Structure.lean` | 第 2 节：k 步公式 2.1、Terras 2.2（双射）、推论 2.3、引理 2.4、2.5、2.6 |
 | `CollatzLean/MinimalCounterexample.lean` | 第 3 节：命题 3.1–3.4 |
-| `CollatzLean/Cycles.lean` | 第 4、5 节：有界 ⇒ 循环、G2∧G3 ⇔ 猜想、循环方程 4.2、3ʲ < 2ᵏ、命题 5.1 |
+| `CollatzLean/Cycles.lean` | 第 4、5 节：有界 ⇒ 循环、无非平凡循环 ∧ 无发散轨道 ⇔ 猜想、循环方程 4.2、3ʲ < 2ᵏ、命题 5.1 |
 | `CollatzLean/Tree.lean` | 第 6 节：引理 6.1、反向树 ⇔ 到达 1 |
-| `CollatzLean/OpenGoals.lean` | 第 7 节：G1–G6 命题及其已证明的关系 |
-| `CollatzLean/WordCycles.lean` | 第 8 节：Böhm–Sontacchi 逆方向（D ∣ c ⇒ c/D 是整数循环，奇偶序列就是 w）、G6 ⇔ G2 |
+| `CollatzLean/OpenGoals.lean` | 第 7 节：G1、G2 命题及其已证明的关系（G1 ⇒ 无发散轨道、G2 ⇒ 无非平凡循环、G1 ∧ G2 ⇒ 猜想） |
+| `CollatzLean/WordCycles.lean` | 第 8 节：Böhm–Sontacchi 逆方向（D ∣ c ⇒ c/D 是整数循环，奇偶序列就是 w）、G2 ⇔ 无非平凡循环 |
 | `CollatzLean/AffineGcd.lean` | 路线图前两步：仿射半群（拼接 ↦ 复合、自由性）、旋转恒等式 2c′ = 3^{b₀}c + b₀D、G(w) = gcd(c, D) 旋转不变 |
-| `CollatzLean/Steiner.lean` | G6.A（1-循环）：命题陈述、G6 ⇒ G6.A、约化形式 D ∣ 2ᵇ − 1、a < 100 的计算验证 |
-| `CollatzLean/Spacing.lean` | G6.1：间距定理（命题 9.2）的整数部分：2-adic 精确赋值、3-adic 整除、循环版 2ᴸ3ᴾ < max、重复串只是更短循环 |
-| `CollatzLean/CycleHeight.lean` | G6.1：命题 9.1 的两侧高度估计、M ≤ m·2^(W+δ)，以及结合间距定理得到的 m 下界 |
-| `CollatzLean/GcdBound.lean` | G6.E：G 整除所有旋转余项；G ≤ E（两两之差去掉 2、3 因子）；E 判据与组合判据（⇒ D ∤ c）；有理循环点的分母 q = \|D\|/G 在旋转下不变，q = 1 ⇔ D ∣ c |
-| `CollatzLean/G6Reduction.lean` | 条件归约 **G6.2(C) ∧ G6.4(C) ⇒ G6**（G6.2 限定本原串，G6.4 取精确版：R·δ < C 的所有本原串），以及 G6.2(C) 之下 G6 ⇔ G6.4(C)。**已写入 Lean（待 CI 编译确认）** |
-| `CollatzLean/DoubleSwapFinal.lean` | G6.E′：两次相邻交换得到自身旋转的串不是整数循环（无条件；数值部分用内核计算 + `Logs23` 两对数下界）。**已写入 Lean（待 CI 编译确认）** |
-| `CollatzLean/WindowCombo.lean` | G6.E″：组合判据的无条件闭合（\|z\|² < 3^k 即可，不用知道 D）；窗口定理：旋转只在长度 ≤ k/2 的窗口内与原串不同的串不是整数循环；窗口组合定理（Σλᵢ = 0 时窗口外全部抵消）。**已写入 Lean（待 CI 编译确认）** |
+| `CollatzLean/Steiner.lean` | G2.A（1-循环）：命题陈述、G2 ⇒ G2.A、约化形式 D ∣ 2ᵇ − 1、a < 100 的计算验证 |
+| `CollatzLean/Spacing.lean` | G2.1：间距定理（命题 9.2）的整数部分：2-adic 精确赋值、3-adic 整除、循环版 2ᴸ3ᴾ < max、重复串只是更短循环 |
+| `CollatzLean/CycleHeight.lean` | G2.1：命题 9.1 的两侧高度估计、M ≤ m·2^(W+δ)，以及结合间距定理得到的 m 下界 |
+| `CollatzLean/GcdBound.lean` | G2.E：G 整除所有旋转余项；G ≤ E（两两之差去掉 2、3 因子）；E 判据与组合判据（⇒ D ∤ c）；有理循环点的分母 q = \|D\|/G 在旋转下不变，q = 1 ⇔ D ∣ c |
+| `CollatzLean/G2Reduction.lean` | 条件归约 **G2.2(C) ∧ G2.4(C) ⇒ G2**（G2.2 限定本原串，G2.4 取精确版：R·δ < C 的所有本原串），以及 G2.2(C) 之下 G2 ⇔ G2.4(C)。**已写入 Lean（待 CI 编译确认）** |
+| `CollatzLean/DoubleSwapFinal.lean` | G2.E′：两次相邻交换得到自身旋转的串不是整数循环（无条件；数值部分用内核计算 + `Logs23` 两对数下界）。**已写入 Lean（待 CI 编译确认）** |
+| `CollatzLean/WindowCombo.lean` | G2.E″：组合判据的无条件闭合（\|z\|² < 3^k 即可，不用知道 D）；窗口定理：旋转只在长度 ≤ k/2 的窗口内与原串不同的串不是整数循环；窗口组合定理（Σλᵢ = 0 时窗口外全部抵消）。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/NearMechanicalUncond.lean` | 对 k ≤ qBr′ ≈ 6.34·10¹⁰⁰ 无条件证明 Rhin 下界 Λ ≥ k^{−14}/4096（log₂3 的渐近分数 16785921/10590737、17087915/10781274 + `Logs23` 的桥）；上游 `CycleMin`、`NearMechanicalCycle`、`NearMechanicalFinite`、`NearMechanicalDistance`、`RotationMismatches`、`ShortCycleWindows` 的所有 Rhin 依赖定理都有只要求 `RhinBoundUpTo C μ K` + `S ≤ K` 的 `*_upTo` 版本（原名定理保留为包装），由此这些定理全部有 S ≤ qBr′ 的无条件版 `*_uncond`（循环最小元素上界、近机械循环长度界/有限检验/1 次与 6 次交换只有平凡循环、交换距离下界、旋转失配下界与周期界、短窗口检验）。**已写入 Lean（待 CI 编译确认）** |
-| `CollatzLean/CycleMin.lean` | G6.F：循环最小元素上界 2ᵏmʲ ≤ (3m+1)ʲ（无条件）、k ≤ 2j、Λ ≤ j/(3m)；Rhin 下界作为假设 ⇒ 3C·m ≤ j·k^μ；**Rhin + G6.F ⇒ 非平凡循环的奇数步数有界** |
+| `CollatzLean/CycleMin.lean` | G2.F：循环最小元素上界 2ᵏmʲ ≤ (3m+1)ʲ（无条件）、k ≤ 2j、Λ ≤ j/(3m)；Rhin 下界作为假设 ⇒ 3C·m ≤ j·k^μ；**Rhin + G2.F ⇒ 非平凡循环的奇数步数有界** |
 | `CollatzLean/SignedSum.lean` | 伸缩和：令 uₜ = 3^{aₜ}·2ᵗ（aₜ = 第 t 步之后的奇数步数），N = 奇数位之和、P = 偶数位之和，则 c = N、D = P − N，整数循环 ⇔ D ∣ (P + N)；循环点的几何级数 c/D = Σ (c/2ᵏ)(3ʲ/2ᵏ)ⁱ |
 | `CollatzLean/Completed.lean` | 以 −1（奇数步的不动点）为基点：x = −1 + P/D，x + 1 = 正项几何级数；变形映射族（2、3 换成任意 A、B，A = 2ˢ、B = 3ˢ）的伸缩恒等式 Aᵏ − Bʲ = (A−1)P + (A−B)N；完备化函数 g_w 的函数方程 g_w(−s) = g_{w*}(s)，回文串为偶函数 |
 | `CollatzLean/Eulerian.lean` | 交替幂和生成函数 F(z) = −1 + Σ (−1)ⁿ nᵏ z^{n−1}（常数 k）：Euler 数与 Euler 多项式 A_k，F(z)·(1+z)^{k+1} = −A_k(−z)，A_k 的系数回文（函数方程）与次数 |
 | `CollatzLean/EulerMellin.lean` | 欧拉乘积对数的 Mellin 变换及变指数倒数幂 Dirichlet 级数的收敛；η(s) = (1 − 2^{1−s})ζ(s) 与 Fermi–Dirac 型 Mellin 积分 |
-| `CollatzLean/EvenDensity.lean` | G3.E（偶数步的统一正下密度）：拆成有界、发散两部分；有界部分已证（δ = 1 − log₃2），G3 ⇒ G3.E |
-| `CollatzLean/G3Split.lean` | G3 的拆分 G3.0–G3.3：G3.0（发散轨道互不重复、趋于无穷）与 G3.3（累积误差 Eₖ ≤ (1/6)ln k + O(1)，发散轨道 lim sup Hₖ/ln k ≥ 5/6）无条件证明；归约 **G3 ⇔ G3.2′**、**G3 ⇔ G3.1 ∧ G3.2**。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/AlgebraBridge.lean` | 代数桥梁：1 ≤ R < S、D = 2^S − 3^R > 0、gcd(S, R) = 1 ⇒ ℤ[X]/(X^R − 2, X^S − 3) ≃+* ℤ/Dℤ，θ ↦ t = 2^a·3^{−b}（aR = bS + 1）；万有性质：任何环中 x^R = 2、x^S = 3 ⇒ D = 0 且 x 是整数。把 2、3 统一成同一底数 θ 不丢失模 D 的信息。**已写入 Lean（待 CI 编译确认）**；𝒜 = ℤ[1/6, θ] ⊂ ℝ 与这个抽象环同构（Eisenstein）未形式化 |
+| `CollatzLean/BlockSum.lean` | 块分解 w = 0 1^{g₀} … 0 1^{g_{k−1}} 与 N_w = Σ 2^{j+G_j}3^{R−G_j}：N_w = 偶数位和 P = c + D，循环 ⇒ D·(n+1) = N_w；N_w 奇、3^R ≤ N_w ≤ 3^R(2^k−1)、块旋转 2^{g₀+1}N_{w′} = 3^{g₀}(N_w + D)、经代数桥梁 D ∣ N_w ⇔ Σ t^{RS+e_j} = 0。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/OddStepSeries.lean` | 合并映射到达 1 当且仅当奇数步级数的部分和趋于正无穷 |
-| `CollatzLean/Equivalents.lean` | 猜想的等价形式 G8（奇数步下密度 ≤ 0.55）、G9（Σ 2ⁱ/4^{Rᵢ} 发散）、G12（奇偶串最终交替）、G13（Lyapunov 函数）、G14（不变函数为常数）、G15（Collatz 无向图连通）；轨道三分法、非平凡循环的奇数步比例 > 0.56 |
 | `CollatzLean/CosProduct.lean` | 余弦的 Euler 乘积：\|u\| < π 时 ∏(1 − 4u²/((2j+1)²π²)) → cos u，由正弦乘积的奇偶拆分 S_{2N}(2x) = S_N(x)·C_N(x) 推出（ln cos 的 ζ(2k) 级数的准备） |
-| `CollatzLean/LogCos.lean` | ln cos 的 ζ(2k) 级数：\|u\| < π/2 时 ln cos u = −Σ_{k≥1} (2^{2k}−1)ζ(2k)/(kπ^{2k})·u^{2k}（`hasSum_log_cos_zeta`）；由余弦乘积取对数、ln(1−t) 展开、非负双重级数交换和奇数项和 Σ1/(2n+1)^s = (1−2^{−s})ζ(s) 得到（ln F_x(z) 展开的准备，不涉及 G9 的证明） |
-| `CollatzLean/SteinerBaker.lean` | Steiner 定理的大 a 部分：1-循环满足 0 < (a+b)log 2 − a log 3 < 1/(2ᵃ−1)（`one_cycle_log_bound`，无条件）；在 log 2、log 3 线性型下界 `LogMeasure c ν`（Baker 理论，作为假设）下得到 G6.A（`steiner_of_measure`），a < 100 由计算覆盖；`steiner_of_measure_big` 用只比较大小的内核检查（`sizeGo`）把计算覆盖扩大到 a < 20002，于是常数只需满足 a ≥ 20002 时 a^ν ≤ c·(2ᵃ−1)（c = 1/100 时 ν ≤ 1399 即可）；`steiner_of_lam_lower`：由 `LamLower`（与 E. Merle 仓库 one-obstruction-three-faces-lean 中的 `Logs23.lam_lower` 逐字相同）推出 G6.A |
+| `CollatzLean/LogCos.lean` | ln cos 的 ζ(2k) 级数：\|u\| < π/2 时 ln cos u = −Σ_{k≥1} (2^{2k}−1)ζ(2k)/(kπ^{2k})·u^{2k}（`hasSum_log_cos_zeta`）；由余弦乘积取对数、ln(1−t) 展开、非负双重级数交换和奇数项和 Σ1/(2n+1)^s = (1−2^{−s})ζ(s) 得到（ln F_x(z) 展开的准备） |
+| `CollatzLean/SteinerBaker.lean` | Steiner 定理的大 a 部分：1-循环满足 0 < (a+b)log 2 − a log 3 < 1/(2ᵃ−1)（`one_cycle_log_bound`，无条件）；在 log 2、log 3 线性型下界 `LogMeasure c ν`（Baker 理论，作为假设）下得到 G2.A（`steiner_of_measure`），a < 100 由计算覆盖；`steiner_of_measure_big` 用只比较大小的内核检查（`sizeGo`）把计算覆盖扩大到 a < 20002，于是常数只需满足 a ≥ 20002 时 a^ν ≤ c·(2ᵃ−1)（c = 1/100 时 ν ≤ 1399 即可）；`steiner_of_lam_lower`：由 `LamLower`（与 E. Merle 仓库 one-obstruction-three-faces-lean 中的 `Logs23.lam_lower` 逐字相同）推出 G2.A |
 | `CollatzLean/Logs23/*.lean` | 移植自 E. Merle, *one-obstruction-three-faces-lean* 的 `logs23/`（CC BY 4.0，DOI 10.5281/zenodo.23498095）：`lam_lower`（k > 20000 ⇒ 1/(2ᵏ−1) ≤ \|(k+l)log 2 − k log 3\|），无假设。20000 < k < 6.34·10¹⁰⁰ 用 log₂3 的两个相邻渐近分数（`Pont.lean`）；k ≥ 2³³⁴ 用 Laurent 型插值行列式、以正性论证代替零点引理（`CauchyBinet`、`GenVandermonde`、`ExpKernel`、`Confluence`、`Interpolation`、`Proposition`、`Constantes`、`TwoLog`）。改动：路径与导入、去掉对 steiner1978 的依赖、`Matrix.mul_apply` 限定名、一处 `maxRecDepth` |
-| `CollatzLean/SteinerFinal.lean` | **G6.A 无条件证明**：`steiner_one_cycle : SteinerOneCycle`、`steiner_reduced : SteinerReduced` |
-| `CollatzLean/MultiPeak.lean` | G6.B.1、G6.B.2、G6.B.3a–c、G6.B.3d.1–3、G6.B.3d.4a–d：多峰循环 `PeakCycle m` 的单峰关系、对数恒等式与界 0 < Λ < Σ 1/(2^{aᵢ}−1)；上升段足够长（R < qBr′ 时 aᵢ ≥ 673；一般 aᵢ ≥ 10¹³(⌊log₂ R⌋+1)⁵）的循环不存在 |
+| `CollatzLean/SteinerFinal.lean` | **G2.A 无条件证明**：`steiner_one_cycle : SteinerOneCycle`、`steiner_reduced : SteinerReduced` |
+| `CollatzLean/MultiPeak.lean` | G2.B.1、G2.B.2、G2.B.3a–c、G2.B.3d.1–3、G2.B.3d.4a–d：多峰循环 `PeakCycle m` 的单峰关系、对数恒等式与界 0 < Λ < Σ 1/(2^{aᵢ}−1)；上升段足够长（R < qBr′ 时 aᵢ ≥ 673；一般 aᵢ ≥ 10¹³(⌊log₂ R⌋+1)⁵）的循环不存在 |
 | `CollatzLean/TerrasDensity.lean` | Terras 定理：有限停时的自然密度为 1（`terras_density`）；权重和 Σ_{r<2ᵏ} 3^{jₖ}2^{k−jₖ} = 5ᵏ，坏余数比例 ≤ (3125/3456)^{k/5} |
 | `CollatzLean/MasonQ.lean` | 到达 1 的轨道的多项式 Qt、Dt：Qt = x + (3X−2)·Dt，Qt(2/3) = x；由 Mason–Stothers 得 deg Qt + 1 ≤ deg rad((3X−2)·Dt·Qt) |
 | `Check.lean` | 打印每个主要定理用到的公理 |
@@ -49,43 +47,11 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 
 | 目标 | 已证明的关系 | 目标本身 |
 |---|---|---|
-| G1 每个 n ≥ 2 停止时间有限 | `G1 ↔ 猜想` | 未证 |
-| G2 无非平凡循环 | `G2 ∧ G3 ↔ 猜想`、`G6 ↔ G2` | 未证 |
-| G3 无发散轨道（较弱：被 G4 推出） | `G2 ∧ G3 ↔ 猜想`、`G4 → G3`、`G3_iff_G32'`、`G3_iff_G31_G32`（见下面「G3 的小命题」） | 未证（开放问题） |
-| G4 M(x) ≤ K·x²（较强：推出 G3） | `G4 → G3` | 未证 |
-| G3.E 偶数步有统一正下密度：∃ δ > 0 ∀ n, liminf (k − jₖ)/k ≥ δ | `G3 → G3.E`、`G3E_divergent → G3.E` | 有界部分已证（`g3E_bounded`，δ = 1 − log₃2 ≈ 0.369）；发散部分未证 |
-| G5 反向树覆盖所有正整数 | `G5 ↔ 猜想` | 未证 |
-| G8 每个轨道的奇数步下密度 ≤ 0.55 | `G8_iff : G8 ↔ 猜想` | 未证 |
-| G9 每个轨道的 Σ 2ⁱ/4^{Rᵢ} 发散 | `G9_iff : G9 ↔ 猜想` | 未证 |
-| G12 每个轨道的奇偶串最终交替 | `G12_iff : G12 ↔ 猜想` | 未证 |
-| G13 存在 V : ℕ → ℕ，n > 1 时 V(T n) < V(n) | `G13_iff : G13 ↔ 猜想` | 未证 |
-| G14 满足 f∘T = f 的实值函数都是常数 | `G14_iff : G14 ↔ 猜想` | 未证 |
-| G15 正整数上的无向图 n — T(n) 连通 | `G15_iff : G15 ↔ 猜想` | 未证 |
-| G6 奇偶串形式：D ∣ c ⇒ c/D ≤ 2 | `G6 ↔ G2` | 未证 |
-G7（生成函数路线）是证明策略而不是具体命题，没有写成 Lean 命题。
+| G1 峰值上界 M(x) ≤ K·x² | `noDivergentOrbit_of_G1 : G1 → NoDivergentOrbit` | 未证 |
+| G2 奇偶串形式：D ∣ c ⇒ c/D ≤ 2 | `G2_iff_noNontrivialCycle : G2 ↔ NoNontrivialCycle` | 未证 |
 
-## G3 的小命题
-
-记号（T 映射）：xₖ = Tᵏ(n)，Rₖ = 前 k 步的奇数步个数（`oddCount k n`），ρ = ln2/ln3 = log₃2（`logRatio`），
-Hₖ = Rₖ·ln3 − k·ln2（`Hdev k n`）。恒等式 ln xₖ = ln n + Hₖ + Eₖ，其中 Eₖ = Σ_{i<k, xᵢ 奇} ln(1 + 1/(3xᵢ)) ≥ 0。
-Lean 里用的是不等式 ln xₖ ≤ ln n + Hₖ + Σ_{i<k, xᵢ 奇} 1/(3xᵢ)（`orbit_log_le`，对任何轨道成立）。
-
-| 编号 | 内容 | Lean 名称 | 状态 |
-|---|---|---|---|
-| G3.0 | 发散（无界）轨道上的值互不重复，且趋于无穷 | `orbit_injective_of_unbounded`、`orbit_tendsto_of_unbounded` | 已证（待 CI 编译确认） |
-| G3.1 | 对所有正整数轨道 lim sup Rₖ/k ≤ ρ | `G31` | 未证 |
-| G3.2 | 对 Rₖ/k → ρ 的轨道，lim sup Hₖ/ln k < 5/6 | `G32` | 未证 |
-| G3.2′ | 对所有正整数轨道，lim sup Hₖ/ln k < 5/6 | `G32'` | 未证 |
-| G3.3 | 累积误差的对数上界及发散轨道的偏差下界：发散轨道上奇数值互不相同，按重排不等式 Eₖ ≤ (1/3)Σ_{j<k} 1/(2j+1) ≤ (1/3)(1 + ½ln(2k+1))，即 Eₖ ≤ (1/6)ln k + O(1)；又有无穷多个记录下标 i 使 xᵢ > i，所以 lim sup Hₖ/ln k ≥ 1 − 1/6 = 5/6 | `G33_error`、`exists_record`、`G33_limsup` | 已证（待 CI 编译确认） |
-
-已证明的归约（待 CI 编译确认）：
-
-* **G3 ⇔ G3.2′**（`G3_iff_G32'`）：⇐ 由 G3.3 的偏差下界直接矛盾；⇒ 有界轨道 xₖ ≤ B 时 Hₖ ≤ ln B（`Hdev_le_of_bounded`）。
-* **G3 ⇔ G3.1 ∧ G3.2**（`G3_iff_G31_G32`）：发散轨道上 G3.3 给出 Hₖ ≥ −O(ln k)，即 Rₖ/k ≥ ρ − o(1)（`ratio_lower`）；
-  G3.1 补上界后 Rₖ/k → ρ，于是 G3.2 适用，与 G3.3 矛盾。
-* **G3.1 在逻辑上是多余的**：G3.2′ 单独就等价于 G3。G3.1 的作用只是把 G3.2 要处理的轨道缩小到 Rₖ/k → ρ 的那些；
-  它本身也是 G3 的推论（`G31_of_G3`），并不比 G3 容易。
-* 5/6 这个常数来自 G3.3：记录下标处 ln xᵢ ≥ ln i，误差最多吃掉 (1/6)ln i。
+`noCycle_and_noDiv_iff_conjecture : NoNontrivialCycle ∧ NoDivergentOrbit ↔ CollatzConjecture`，
+所以 `conjecture_of_G1_G2 : G1 → G2 → CollatzConjecture`。
 
 ## 代数桥梁（`AlgebraBridge.lean`）
 
@@ -107,59 +73,88 @@ Lean 里形式化的是不需要局部化的等价形式 B = ℤ[X]/(X^R − 2, 
 注意：这个同构说明「D ∣ c ⇔ c 在 B 中为 0」，两种语言等价，但它本身不提供新的整除信息；
 gcd(S, R) = 1 是真正的限制（本原串不保证它，例如 S = 4、R = 2 的 0011）。
 
-## G6 的小命题
+## N_w：块分解下的循环方程（`BlockSum.lean`）
 
-G6 ⇔ G2（无非平凡循环）已在 Lean 中证明，所以下面的小命题都可以用奇偶串 w 的语言来表述：
+从循环中某个偶数步出发，把奇偶串按偶数步分块 w = 0 1^{g₀} 0 1^{g₁} … 0 1^{g_{k−1}}，
+G_j = g₀ + … + g_{j−1}，R = G_k，S = k + R，z = y + 1（y 为块起点）。每块 z ↦ r(z + 1)，r = 3^g/2^{g+1}，
+展开 k 块并令 z_k = z₀ 得 **D·z₀ = N_w，N_w = Σ_{j<k} 2^{j+G_j}·3^{R−G_j}**。
+
+| 性质 | 内容 | Lean |
+|---|---|---|
+| 与已有量的关系 | 第 j 个偶数步在位置 j + G_j，其后有 R − G_j 个奇数步，所以 N_w 就是偶数位和 P（`evenSum`），**N_w = c + D**；D ∣ N_w ⇔ D ∣ c | `blockWord_sums`、`Nw_eq_wRem_add_wD` |
+| 循环方程 | 轨道按块串走且 T^S(n) = n ⇒ (2^S − 3^R)(n + 1) = N_w | `cycle_Nw` |
+| 递推 | N_{k+1} = 3^{g_k}(N_k + 2^{k+G_k}) | `Nw_succ` |
+| 奇偶 | N_w 奇（只有 j = 0 项 3^R 是奇数），所以 z₀ 奇、n 偶 | `Nw_odd` |
+| 上下界 | 3^R ≤ N_w ≤ 3^R(2^k − 1)，所以 n + 1 ≤ 3^R(2^k − 1)/D | `pow_le_Nw`、`Nw_add_le` |
+| 块旋转 | 把第一块移到末尾：2^{g₀+1}·N_{w′} = 3^{g₀}·(N_w + D)（即 z₁ = r₀(z₀ + 1)） | `Nw_rot`、`Nw_rot_int` |
+| 代数桥梁 | 环中 x^R = 2、x^S = 3 ⇒ N_w = Σ_j x^{RS + e_j}，e_j = R·j − k·G_j；gcd(S, R) = 1 时 D ∣ N_w ⇔ ℤ/D 中 Σ_j t^{RS+e_j} = 0 | `Nw_cast_theta`、`dvd_Nw_iff` |
+
+以上 Lean 结果**待 CI 编译确认**。下面几条只做了数学推导和数值验证（Python，随机 3000 组间隔序列，外加 −17 循环）：
+
+* **单调性**：把第 j+1 块的一个 1 挪到第 j 块末尾（g_j + 1，g_{j+1} − 1），N_w 恰好减少 2^{j+1+G_{j+1}}·3^{R−G_{j+1}−1}。
+  所以 N_w 关于前缀和 G_j 严格递减；固定 (S, R) 时最小值在 g = (R, 0, …, 0)：3^R + 2^S − 2^{R+1}，
+  最大值在 g = (0, …, 0, R)：3^R(2^k − 1)。
+* **归一化形式**：N_w = 3^R·Σ_j 2^j (2/3)^{G_j}；实数里 N_w = 3^R·Σ_j ρ^j θ^{e_j}，θ = (3/2)^{1/k}，ρ = 2/θ^R = (2^S/3^R)^{1/k}。
+  模 D 时 ρ ≡ 1，就是上表的 Σ t^{e_j}。e_j 是一条从 0 出发、步长 R − k·g_j、k 步后回到 0 的闭合游走，
+  衡量串偏离机械串的程度。
+* **乘积恒等式**：循环的 k 个块旋转 z₀, …, z_{k−1}（偶数元素加 1）满足 ∏ (1 + 1/z_m) = 2^S/3^R。
+* **2-adic 一致性**：N_w ≡ 3^R (mod 2^{g₀+1})，D ≡ −3^R (mod 2^S)，所以 y₀/2 ≡ −1 (mod 2^{g₀})，
+  正是「接下来 g₀ 步都是奇数步」。
+* **3-adic**：3^{g_{k−1}} ∣ N_w（每项的 3 的指数 R − G_j ≥ g_{k−1}），对应最后一块的 g_{k−1} 个奇数步。
+
+## G2 的小命题
+
+G2 ⇔ 无非平凡循环（`G2_iff_noNontrivialCycle`）已在 Lean 中证明，所以下面的小命题都可以用奇偶串 w 的语言来表述：
 k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循环 ⇔ D ∣ c。
 
 ### 路线图
 
 ```
 奇偶串 ⟶ 仿射半群 ⟶ 最大公约数不变量 ⟶ 整数性矛盾
- ✓ AffineGcd   ✓ AffineGcd     ✓ WordCycles（D∣c ⇔ 整数循环）   ✗ 待证（= G6 本身）
+ ✓ AffineGcd   ✓ AffineGcd     ✓ WordCycles（D∣c ⇔ 整数循环）   ✗ 待证（= G2 本身）
 ```
 
 ### 第一层：按串的类型划分
 
 | 小命题 | 内容 | 状态 | Lean |
 |---|---|---|---|
-| G6.1 | 结构化的串（偏差 W 小、重复多）不是循环 | 命题 9.1 与间距定理已在 Lean 中合成最小元素下界。循环最小元素的上界仍依赖 Rhin 型假设。最平衡的 Christoffel 串已由 Knight 2026 证明不是循环（见下方文献核查） | `Spacing.lean`：`spacing_two`、`spacing_three`、`cycle_spacing`、`periodic_of_shift_parity` |
-| G6.2 | 存在常数 C，使得 R·δ ≥ C 时所有**本原**串（不是更短串的幂次）满足 E(w) < D（δ = S − R·log₂3 > 0，即 D = 2^S − 3^R > 0；E(w) = 旋转余项两两之差去掉 2、3 因子后的最小值，只取**不相等**的两个旋转余项，与 `G_le_of_pair` 要求 z ≠ 0 一致）。等价形式：E(w)/D = min \|xᵢ−xⱼ\|·\|xᵢ−xⱼ\|₂·\|xᵢ−xⱼ\|₃，最小值取遍 xᵢ ≠ xⱼ 的有理循环点（D 与 6 互素）。**必须限定本原串**：若 w = uᵐ，则 w 与 u 的有理循环点相同，E(uᵐ)/D(uᵐ) = E(u)/D(u) 不随 m 变，而 R·δ 按 m² 增长。例如平凡循环串的幂次 (10)ᵐ：E = D，R·δ ≈ 0.415·m²（m = 3 时 S = 6、R = 3、D = E = 37、R·δ = 3.74），对任何 C 都是反例。限定本原串对 G6 没有损失：最小周期 S 的循环的奇偶串一定是本原的 | 数值：长度 S ≤ 24 的本原串（D > 0）全部穷举：E ≥ D 的只有平凡循环串 01（R·δ = 0.415），R·δ·E/D 最大 2.12（S = 24、R = 12，串 000000011101111110110001）。R ≤ 17 穷举、R = 30、40 爬山搜索，最坏情形都满足 R·δ·E/D ≤ 2.5，猜测 C ≈ 3。**「非连分数分母」不够**：R = 17（27/17 不是渐近分数，R·δ = 0.95）有本原串 E/D = 1.56（其幂次即上面那类反例）。平凡的抽屉原理只给出 E/D ≤ M/R，还差约 R·2^W 倍。加强版：用整数组合 Σλᵢcᵢ 代替两两之差（g 整除它，只要 0 < 去掉 2、3 后 < D 就排除），R = 17 的全部 428 个 E 存活者、R = 41 抽样的 3 个存活者都被「系数 ≤ 3 的两项」或「±1 的三项」组合排除。难点在于证明这样的组合不为 0；未证 | — |
-| G6.3 | 设 G6.2 对常数 C 成立。记 α = log₂3 的渐近分数为 pₙ/qₙ，对非平凡循环的参数 (S,R) 取 n 使 qₙ ≤ R < qₙ₊₁，则 \|pₙR − qₙS\| < C + 1。等价地，(S,R) = a(pₙ,qₙ) + b(pₙ₊₁,qₙ₊₁)，a, b ∈ ℤ，\|b\| ≤ ⌈C⌉（C = 3 时 b ∈ {−3,…,3}）。也就是说 S/R 是渐近分数，或是 pₙ₊₁/qₙ₊₁ 方向系数有界的中间分数。**注意**：必须指定 n，因为相邻渐近分数向量是 ℤ² 的幺模基，任何 (S,R) 对每个 n 都能这样表示，只有系数界有内容；第一个系数 a 没有绝对上界（约 ≤ (C+1)(aₙ₊₁+1)，aₙ₊₁ 为部分商）。**不能**归约到「R 是渐近分数的分母」：那需要 Legendre 判据 R·δ < 1/2，而 G6.2 只给 R·δ < C；R = 17、S = 27（R·δ = 0.95）就是反例，(27,17) = −2·(19,12) + 1·(65,41) | G6.2 成立即得（初等推导，未写入 Lean）：循环有 δ > 0（`cycle_pow_lt`），G ≤ E（`G_le_of_pair`），循环要求 G = D，故 G6.2 ⇒ R·δ < C。由克拉默法则 b = ±(pₙR − qₙS) = ±(R·εₙ − qₙ·δ)，εₙ = pₙ − qₙα，其中 \|R·εₙ\| < R/qₙ₊₁ < 1、0 < qₙ·δ < C·qₙ/R ≤ C | — |
-| G6.4 | G6.3 剩下的 (S,R)（渐近分数及有界系数的中间分数）处，随机型串满足 D ∤ c。**精确版**（`G64 C`）：R·δ < C 的所有本原串，D ∣ c ⇒ c/D ≤ 2；不区分结构化 / 随机型（否则还要加上 G6.1，并给出两类的精确二分） | **核心难点**，未证。**已写入 Lean（待 CI 编译确认）的条件归约**：G6.2(C) ∧ G6.4(C) ⇒ G6；反过来 G6 ⇒ G6.4(C)，所以在 G6.2 之下 G6 ⇔ G6.4。证明：取循环的最小周期 S 和奇偶串 u；u 本原（否则周期更小）；R·δ ≥ C 时 G6.2 给出 E(u) < D，与 D ∣ c 矛盾；R·δ < C 时 G6.4 给出 n = c/D ≤ 2。G6.3 在逻辑上用不到 | `G6Reduction.lean`：`WordPrimitive`、`G62`、`G64`、`G2_of_G62_G64`、`G6_of_G62_G64`、`G64_of_G6`、`G6_iff_G64_of_G62` |
+| G2.1 | 结构化的串（偏差 W 小、重复多）不是循环 | 命题 9.1 与间距定理已在 Lean 中合成最小元素下界。循环最小元素的上界仍依赖 Rhin 型假设。最平衡的 Christoffel 串已由 Knight 2026 证明不是循环（见下方文献核查） | `Spacing.lean`：`spacing_two`、`spacing_three`、`cycle_spacing`、`periodic_of_shift_parity` |
+| G2.2 | 存在常数 C，使得 R·δ ≥ C 时所有**本原**串（不是更短串的幂次）满足 E(w) < D（δ = S − R·log₂3 > 0，即 D = 2^S − 3^R > 0；E(w) = 旋转余项两两之差去掉 2、3 因子后的最小值，只取**不相等**的两个旋转余项，与 `G_le_of_pair` 要求 z ≠ 0 一致）。等价形式：E(w)/D = min \|xᵢ−xⱼ\|·\|xᵢ−xⱼ\|₂·\|xᵢ−xⱼ\|₃，最小值取遍 xᵢ ≠ xⱼ 的有理循环点（D 与 6 互素）。**必须限定本原串**：若 w = uᵐ，则 w 与 u 的有理循环点相同，E(uᵐ)/D(uᵐ) = E(u)/D(u) 不随 m 变，而 R·δ 按 m² 增长。例如平凡循环串的幂次 (10)ᵐ：E = D，R·δ ≈ 0.415·m²（m = 3 时 S = 6、R = 3、D = E = 37、R·δ = 3.74），对任何 C 都是反例。限定本原串对 G2 没有损失：最小周期 S 的循环的奇偶串一定是本原的 | 数值：长度 S ≤ 24 的本原串（D > 0）全部穷举：E ≥ D 的只有平凡循环串 01（R·δ = 0.415），R·δ·E/D 最大 2.12（S = 24、R = 12，串 000000011101111110110001）。R ≤ 17 穷举、R = 30、40 爬山搜索，最坏情形都满足 R·δ·E/D ≤ 2.5，猜测 C ≈ 3。**「非连分数分母」不够**：R = 17（27/17 不是渐近分数，R·δ = 0.95）有本原串 E/D = 1.56（其幂次即上面那类反例）。平凡的抽屉原理只给出 E/D ≤ M/R，还差约 R·2^W 倍。加强版：用整数组合 Σλᵢcᵢ 代替两两之差（g 整除它，只要 0 < 去掉 2、3 后 < D 就排除），R = 17 的全部 428 个 E 存活者、R = 41 抽样的 3 个存活者都被「系数 ≤ 3 的两项」或「±1 的三项」组合排除。难点在于证明这样的组合不为 0；未证 | — |
+| G2.3 | 设 G2.2 对常数 C 成立。记 α = log₂3 的渐近分数为 pₙ/qₙ，对非平凡循环的参数 (S,R) 取 n 使 qₙ ≤ R < qₙ₊₁，则 \|pₙR − qₙS\| < C + 1。等价地，(S,R) = a(pₙ,qₙ) + b(pₙ₊₁,qₙ₊₁)，a, b ∈ ℤ，\|b\| ≤ ⌈C⌉（C = 3 时 b ∈ {−3,…,3}）。也就是说 S/R 是渐近分数，或是 pₙ₊₁/qₙ₊₁ 方向系数有界的中间分数。**注意**：必须指定 n，因为相邻渐近分数向量是 ℤ² 的幺模基，任何 (S,R) 对每个 n 都能这样表示，只有系数界有内容；第一个系数 a 没有绝对上界（约 ≤ (C+1)(aₙ₊₁+1)，aₙ₊₁ 为部分商）。**不能**归约到「R 是渐近分数的分母」：那需要 Legendre 判据 R·δ < 1/2，而 G2.2 只给 R·δ < C；R = 17、S = 27（R·δ = 0.95）就是反例，(27,17) = −2·(19,12) + 1·(65,41) | G2.2 成立即得（初等推导，未写入 Lean）：循环有 δ > 0（`cycle_pow_lt`），G ≤ E（`G_le_of_pair`），循环要求 G = D，故 G2.2 ⇒ R·δ < C。由克拉默法则 b = ±(pₙR − qₙS) = ±(R·εₙ − qₙ·δ)，εₙ = pₙ − qₙα，其中 \|R·εₙ\| < R/qₙ₊₁ < 1、0 < qₙ·δ < C·qₙ/R ≤ C | — |
+| G2.4 | G2.3 剩下的 (S,R)（渐近分数及有界系数的中间分数）处，随机型串满足 D ∤ c。**精确版**（`G24 C`）：R·δ < C 的所有本原串，D ∣ c ⇒ c/D ≤ 2；不区分结构化 / 随机型（否则还要加上 G2.1，并给出两类的精确二分） | **核心难点**，未证。**已写入 Lean（待 CI 编译确认）的条件归约**：G2.2(C) ∧ G2.4(C) ⇒ G2；反过来 G2 ⇒ G2.4(C)，所以在 G2.2 之下 G2 ⇔ G2.4。证明：取循环的最小周期 S 和奇偶串 u；u 本原（否则周期更小）；R·δ ≥ C 时 G2.2 给出 E(u) < D，与 D ∣ c 矛盾；R·δ < C 时 G2.4 给出 n = c/D ≤ 2。G2.3 在逻辑上用不到 | `G2Reduction.lean`：`WordPrimitive`、`G22`、`G24`、`noNontrivialCycle_of_G22_G24`、`G2_of_G22_G24`、`G24_of_G2`、`G2_iff_G24_of_G22` |
 
 ### 第二层：更小的检验命题
 
 | 小命题 | 内容 | 状态 | Lean |
 |---|---|---|---|
-| G6.A | **1-循环**（串 1ᵃ0ᵇ）：D ∣ 3ᵃ − 2ᵃ ⇒ a = b = 1。等价的约化形式：a ≥ 2 时 (2^{a+b} − 3ᵃ) ∤ (2ᵇ − 1) | **已在 Lean 中无条件证明**（`SteinerFinal.lean`）。文献：Steiner 1977（Baker 型对数线性型下界）。Lean 证明：a < 20002 用内核计算（`steiner_small`、`steiner_size_small`），a > 20000 用移植的 `Logs23.lam_lower`（两对数线性型的粗糙有效下界，插值行列式 + 正性论证，仍属 Baker/Laurent 一类方法） | `Steiner.lean`、`SteinerBaker.lean`、`SteinerFinal.lean`：`steiner_one_cycle`、`steiner_reduced` |
-| G6.B | **m-循环**（m 组上升 + 下降段，2m 个参数）的整数性证明 | 拆成 B.1–B.3。文献已证 m ≤ 91（Hercher 2023，大小估计）；纯整数性证明未知 | `MultiPeak.lean` |
-| G6.B.1 | 多峰循环的对数恒等式：每段 3^{aᵢ}(nᵢ+1) = 2^{aᵢ}(2^{bᵢ}nᵢ₊₁+1)，2^{aᵢ} ∣ nᵢ+1；Λ = S log 2 − R log 3 = Σ log((nᵢ₊₁+1)/(nᵢ₊₁+2^{−bᵢ}))，0 < Λ < Σ 1/(2^{aᵢ}−1) | **已在 Lean 中证明** | `MultiPeak.lean`：`peak_relation`、`peak_two_pow_dvd`、`peak_log_identity`、`peak_lam_pos`、`peak_lam_lt` |
-| G6.B.2 | 排除所有上升段足够长的循环：R < qBr′ 且 Σ 1/(2^{aᵢ}−1) ≤ 10⁻¹⁰¹（特别地，所有 aᵢ ≥ 673）；R ≥ qBr′ 且 Σ ≤ exp(−10¹²ν⁵)；统一形式：所有 aᵢ ≥ 10¹³(⌊log₂ R⌋+1)⁵ 时不存在循环 | **已在 Lean 中无条件证明**（用 `Logs23` 的两对数下界） | `MultiPeak.lean`：`no_peak_cycle_of_sum_le`、`no_peak_cycle_of_sum_le_large`、`no_peak_cycle_long_ascents_bridge`、`no_peak_cycle_long_ascents` |
-| G6.B.3 | 排除含大量短上升段或高度不均匀的循环 | 拆成 3a–3e；Σ 1/(2^{aᵢ}−1) 可能远大于 Λ 的下界，B.2 的方法失效 | `MultiPeak.lean` |
-| G6.B.3a | 精确二进赋值 v₂(nᵢ+1) = aᵢ；对偶地 v₂(3^{aᵢ}uᵢ − 1) = bᵢ | **已写入 Lean**（待 CI 编译确认） | `v2_exact`、`v2_descent` |
-| G6.B.3b | 奇数因子 uᵢ = (nᵢ+1)/2^{aᵢ}，加强上界 Λ < Σ 1/(2^{aᵢ}uᵢ − 1) | **已写入 Lean**（待 CI 编译确认） | `u_odd`、`lam_lt_u`、`u_bound_le` |
-| G6.B.3c | 循环耦合方程组 3^{aᵢ}uᵢ + 2^{bᵢ} = 2^{a_{i+1}+bᵢ}u_{i+1} + 1 | **已写入 Lean**（待 CI 编译确认） | `coupled`、`coupled_int` |
-| G6.B.3d.1 | 3 ∣ u_{i+1} ⇔ 2 ∣ bᵢ | **已写入 Lean**（待 CI 编译确认） | `three_dvd_u_iff` |
-| G6.B.3d.2 | 精确三进赋值：v₃(u_{i+1}) = v₃(3^{aᵢ}uᵢ + 2^{bᵢ} − 1)；v₃(2ᵇ − 1) = 0（b 奇）或 1 + v₃(b)（b 偶）；aᵢ + v₃(uᵢ) ≠ v₃(2^{bᵢ} − 1) 时 v₃(u_{i+1}) 的精确值 | **已写入 Lean**（待 CI 编译确认） | `v3_u_succ`、`v3_two_pow_sub_one_odd/even`、`v3_u_succ_of_lt/gt` |
-| G6.B.3d.3 | 保留下降段信息的上界 Λ < U₃ = Σ (2^{bᵢ} − 1)/(3^{aᵢ}uᵢ)，逐项严格小于 3b 的上界 | **已写入 Lean**（待 CI 编译确认） | `lam_lt_U3`、`U3_lt_U2` |
-| G6.B.3d.4 | 二进与三进赋值的循环相容性 | 拆成 4a–4f | — |
-| G6.B.3d.4a | 一般化三进赋值递推：v₃(u_{i+1}) ≥ min(aᵢ + v₃(uᵢ), v₃(2^{bᵢ} − 1))，两者不等时取等 | **已写入 Lean**（待 CI 编译确认） | `v3_u_succ_ge_min`、`v3_u_succ_eq_min` |
-| G6.B.3d.4b | 全局最小赋值恒等式：minᵢ v₃(uᵢ) = minᵢ v₃(2^{bᵢ} − 1) | **已写入 Lean**（待 CI 编译确认） | `v3_global_min` |
-| G6.B.3d.4c | 全局整除等价：∀i 3ᵏ ∣ uᵢ ⇔ ∀i 3ᵏ ∣ 2^{bᵢ} − 1 ⇔（k ≥ 1）∀i 2·3^{k−1} 整除 bᵢ | **已写入 Lean**（待 CI 编译确认） | `global_dvd_iff`、`global_dvd_iff_b` |
-| G6.B.3d.4d | 引入三进赋值的对数上界：Λ < Σ (2^{bᵢ}−1)/3^{aᵢ+v₃(uᵢ)}，Λ < Σ 1/(2^{aᵢ}3^{v₃(uᵢ)} − 1)，Λ < 3^{−min v₃}·Σ (2^{bᵢ}−1)/3^{aᵢ} | **已写入 Lean**（待 CI 编译确认） | `lam_lt_U3_v3`、`lam_lt_u_v3`、`lam_lt_wmin` |
-| G6.B.3d.4e | 相等情形下的单位抵消 | 待研究 | — |
-| G6.B.3d.4f | 二进、三进单位的整体相容性 | 未解决 | — |
-| G6.B.3d.5 | 奇数因子的整体分布估计 | 未解决 | — |
-| G6.B.3e | 构造最终矛盾 | 未解决 | — |
-| G6.C | 按长度 k 逐个检验：每个 G6(k) 是有限可判定的 | 小的 k 可直接计算；永远只覆盖有限个 k | — |
-| G6.D | c mod D 在所有长度 k 的串上等分布，且误差项小于主项 | 未证；误差项需要突破平方根屏障（约 0.6√N） | — |
-| G6.E | G(w) = gcd(c, D) 的上界：先证弱化版（如「含两种以上段长的串 G(w) < D」） | 完整版等价于 G6，未证。**已证的部分**：G(w) ≤ E(w)，以及判据「某个旋转余项的整数组合 Σλᵢcᵢ = 2ᵃ3ᵇz，0 < \|z\| < D ⇒ 不是循环」（数值上排除了所有测试过的串，见 G6.2） | `GcdBound.lean`：`G_le_of_pair`、`not_cycle_of_pair`、`not_cycle_of_combo`、`den_rotN`、`den_eq_one_iff` |
-| G6.E′ | 两次不重叠相邻交换后得到自身旋转的串（间隔 l ≤ m + n，k ≥ 5）不是整数循环：G ≤ \|±3^{a+1} ± 2^{l+2}\| ≤ 3^{l+1} + 2^{l+2}，而 3^k < D² 除 (k,R) = (5,3)、(8,5)、(16,10) 外对一切 3^R < 2^k 成立 | **已写入 Lean（待 CI 编译确认）**：k ≤ 17 与 11 ≤ R ≤ 1110 用内核计算；R ≥ 1111 用 `bridge_gap_thm`/`bridge_value_thm`（Λ ≥ 10⁻¹⁰¹）和 `two_log_lower_thm`；三个特例单独处理 | `DoubleSwapFinal.lean`：`main_ineq`、`big_R_ineq`、`sq_lt_of_lam`、`exc_small`、`not_dvd_of_swap_bound`、`no_cycle_double_swap_rot` |
-| G6.E″ | 组合判据的无条件闭合与窗口排除：Σλᵢcᵢ = 2ᵃ3ᵇz，0 < \|z\|，\|z\|² < 3^k ⇒ D ∤ c（k ≥ 5，(16,10) 另需 \|z\| < 6487）；若 w = pre·A·suf 的某个旋转是 pre·B·suf（A ≠ B，窗口长 L，2L ≤ k），则 w 不是整数循环；若多个旋转都只在同一窗口内不同、Σλᵢ = 0，则 z = Σλᵢ c(Bᵢ) | **已写入 Lean（待 CI 编译确认）**；k ≤ 16 的穷举核对：17234 个窗口串，无反例 | `WindowCombo.lean`：`not_dvd_of_G_sq`、`not_cycle_of_pair_sq`、`not_cycle_of_combo_sq`、`wRem_add_two_pow_le`、`no_cycle_window_rot`、`no_cycle_window_combo` |
-| G6.F′ | 去掉 Rhin 假设（周期 S ≤ qBr′）：Λ = k log 2 − j log 3 ≥ k^{−14}/4096 对 1 ≤ k ≤ qBr′ 成立；于是周期 S ≤ qBr′ 的循环最小元素 log₂ n ≤ 15 log₂ S + log₂(4096/3)，接近机械串的循环满足 min(n/4, √S/4, S/(120 log₂ S + 112)) < d + 1；至多 6 次相邻交换的近机械循环只有平凡循环；旋转失配数 ≤ B 时 S < (3B(2W₀+28))²；低偏差候选必须通过短窗口整数检查（均限 S ≤ qBr′，无 Rhin 假设） | **已写入 Lean（待 CI 编译确认）**；j ≥ qBr′ 时 Logs23 只给出 exp(−10¹²ν⁵)，仍需 Rhin | `CycleMin.lean`：`RhinBoundUpTo`、`RhinBound.upTo`；各文件的 `*_upTo`；`NearMechanicalUncond.lean`：`rhin14_upTo_qBr`、`cycle_log_min_le_uncond`、`near_mechanical_swap_distance_lower_uncond`、`near_mechanical_swap_distance_sqrt_uncond`、`near_mechanical_cycle_length_bounded_uncond`、`near_mechanical_finite_verification_uncond`、`near_mechanical_one_swap_only_trivial_uncond`、`near_mechanical_six_swaps_only_trivial_uncond`、`cycle_period_bounded_of_rotation_mismatches_uncond`、`cycle_check_short_windows_of_nat_width_uncond` 等 |
+| G2.A | **1-循环**（串 1ᵃ0ᵇ）：D ∣ 3ᵃ − 2ᵃ ⇒ a = b = 1。等价的约化形式：a ≥ 2 时 (2^{a+b} − 3ᵃ) ∤ (2ᵇ − 1) | **已在 Lean 中无条件证明**（`SteinerFinal.lean`）。文献：Steiner 1977（Baker 型对数线性型下界）。Lean 证明：a < 20002 用内核计算（`steiner_small`、`steiner_size_small`），a > 20000 用移植的 `Logs23.lam_lower`（两对数线性型的粗糙有效下界，插值行列式 + 正性论证，仍属 Baker/Laurent 一类方法） | `Steiner.lean`、`SteinerBaker.lean`、`SteinerFinal.lean`：`steiner_one_cycle`、`steiner_reduced` |
+| G2.B | **m-循环**（m 组上升 + 下降段，2m 个参数）的整数性证明 | 拆成 B.1–B.3。文献已证 m ≤ 91（Hercher 2023，大小估计）；纯整数性证明未知 | `MultiPeak.lean` |
+| G2.B.1 | 多峰循环的对数恒等式：每段 3^{aᵢ}(nᵢ+1) = 2^{aᵢ}(2^{bᵢ}nᵢ₊₁+1)，2^{aᵢ} ∣ nᵢ+1；Λ = S log 2 − R log 3 = Σ log((nᵢ₊₁+1)/(nᵢ₊₁+2^{−bᵢ}))，0 < Λ < Σ 1/(2^{aᵢ}−1) | **已在 Lean 中证明** | `MultiPeak.lean`：`peak_relation`、`peak_two_pow_dvd`、`peak_log_identity`、`peak_lam_pos`、`peak_lam_lt` |
+| G2.B.2 | 排除所有上升段足够长的循环：R < qBr′ 且 Σ 1/(2^{aᵢ}−1) ≤ 10⁻¹⁰¹（特别地，所有 aᵢ ≥ 673）；R ≥ qBr′ 且 Σ ≤ exp(−10¹²ν⁵)；统一形式：所有 aᵢ ≥ 10¹³(⌊log₂ R⌋+1)⁵ 时不存在循环 | **已在 Lean 中无条件证明**（用 `Logs23` 的两对数下界） | `MultiPeak.lean`：`no_peak_cycle_of_sum_le`、`no_peak_cycle_of_sum_le_large`、`no_peak_cycle_long_ascents_bridge`、`no_peak_cycle_long_ascents` |
+| G2.B.3 | 排除含大量短上升段或高度不均匀的循环 | 拆成 3a–3e；Σ 1/(2^{aᵢ}−1) 可能远大于 Λ 的下界，B.2 的方法失效 | `MultiPeak.lean` |
+| G2.B.3a | 精确二进赋值 v₂(nᵢ+1) = aᵢ；对偶地 v₂(3^{aᵢ}uᵢ − 1) = bᵢ | **已写入 Lean**（待 CI 编译确认） | `v2_exact`、`v2_descent` |
+| G2.B.3b | 奇数因子 uᵢ = (nᵢ+1)/2^{aᵢ}，加强上界 Λ < Σ 1/(2^{aᵢ}uᵢ − 1) | **已写入 Lean**（待 CI 编译确认） | `u_odd`、`lam_lt_u`、`u_bound_le` |
+| G2.B.3c | 循环耦合方程组 3^{aᵢ}uᵢ + 2^{bᵢ} = 2^{a_{i+1}+bᵢ}u_{i+1} + 1 | **已写入 Lean**（待 CI 编译确认） | `coupled`、`coupled_int` |
+| G2.B.3d.1 | 3 ∣ u_{i+1} ⇔ 2 ∣ bᵢ | **已写入 Lean**（待 CI 编译确认） | `three_dvd_u_iff` |
+| G2.B.3d.2 | 精确三进赋值：v₃(u_{i+1}) = v₃(3^{aᵢ}uᵢ + 2^{bᵢ} − 1)；v₃(2ᵇ − 1) = 0（b 奇）或 1 + v₃(b)（b 偶）；aᵢ + v₃(uᵢ) ≠ v₃(2^{bᵢ} − 1) 时 v₃(u_{i+1}) 的精确值 | **已写入 Lean**（待 CI 编译确认） | `v3_u_succ`、`v3_two_pow_sub_one_odd/even`、`v3_u_succ_of_lt/gt` |
+| G2.B.3d.3 | 保留下降段信息的上界 Λ < U₃ = Σ (2^{bᵢ} − 1)/(3^{aᵢ}uᵢ)，逐项严格小于 3b 的上界 | **已写入 Lean**（待 CI 编译确认） | `lam_lt_U3`、`U3_lt_U2` |
+| G2.B.3d.4 | 二进与三进赋值的循环相容性 | 拆成 4a–4f | — |
+| G2.B.3d.4a | 一般化三进赋值递推：v₃(u_{i+1}) ≥ min(aᵢ + v₃(uᵢ), v₃(2^{bᵢ} − 1))，两者不等时取等 | **已写入 Lean**（待 CI 编译确认） | `v3_u_succ_ge_min`、`v3_u_succ_eq_min` |
+| G2.B.3d.4b | 全局最小赋值恒等式：minᵢ v₃(uᵢ) = minᵢ v₃(2^{bᵢ} − 1) | **已写入 Lean**（待 CI 编译确认） | `v3_global_min` |
+| G2.B.3d.4c | 全局整除等价：∀i 3ᵏ ∣ uᵢ ⇔ ∀i 3ᵏ ∣ 2^{bᵢ} − 1 ⇔（k ≥ 1）∀i 2·3^{k−1} 整除 bᵢ | **已写入 Lean**（待 CI 编译确认） | `global_dvd_iff`、`global_dvd_iff_b` |
+| G2.B.3d.4d | 引入三进赋值的对数上界：Λ < Σ (2^{bᵢ}−1)/3^{aᵢ+v₃(uᵢ)}，Λ < Σ 1/(2^{aᵢ}3^{v₃(uᵢ)} − 1)，Λ < 3^{−min v₃}·Σ (2^{bᵢ}−1)/3^{aᵢ} | **已写入 Lean**（待 CI 编译确认） | `lam_lt_U3_v3`、`lam_lt_u_v3`、`lam_lt_wmin` |
+| G2.B.3d.4e | 相等情形下的单位抵消 | 待研究 | — |
+| G2.B.3d.4f | 二进、三进单位的整体相容性 | 未解决 | — |
+| G2.B.3d.5 | 奇数因子的整体分布估计 | 未解决 | — |
+| G2.B.3e | 构造最终矛盾 | 未解决 | — |
+| G2.C | 按长度 k 逐个检验：每个 G2(k) 是有限可判定的 | 小的 k 可直接计算；永远只覆盖有限个 k | — |
+| G2.D | c mod D 在所有长度 k 的串上等分布，且误差项小于主项 | 未证；误差项需要突破平方根屏障（约 0.6√N） | — |
+| G2.E | G(w) = gcd(c, D) 的上界：先证弱化版（如「含两种以上段长的串 G(w) < D」） | 完整版等价于 G2，未证。**已证的部分**：G(w) ≤ E(w)，以及判据「某个旋转余项的整数组合 Σλᵢcᵢ = 2ᵃ3ᵇz，0 < \|z\| < D ⇒ 不是循环」（数值上排除了所有测试过的串，见 G2.2） | `GcdBound.lean`：`G_le_of_pair`、`not_cycle_of_pair`、`not_cycle_of_combo`、`den_rotN`、`den_eq_one_iff` |
+| G2.E′ | 两次不重叠相邻交换后得到自身旋转的串（间隔 l ≤ m + n，k ≥ 5）不是整数循环：G ≤ \|±3^{a+1} ± 2^{l+2}\| ≤ 3^{l+1} + 2^{l+2}，而 3^k < D² 除 (k,R) = (5,3)、(8,5)、(16,10) 外对一切 3^R < 2^k 成立 | **已写入 Lean（待 CI 编译确认）**：k ≤ 17 与 11 ≤ R ≤ 1110 用内核计算；R ≥ 1111 用 `bridge_gap_thm`/`bridge_value_thm`（Λ ≥ 10⁻¹⁰¹）和 `two_log_lower_thm`；三个特例单独处理 | `DoubleSwapFinal.lean`：`main_ineq`、`big_R_ineq`、`sq_lt_of_lam`、`exc_small`、`not_dvd_of_swap_bound`、`no_cycle_double_swap_rot` |
+| G2.E″ | 组合判据的无条件闭合与窗口排除：Σλᵢcᵢ = 2ᵃ3ᵇz，0 < \|z\|，\|z\|² < 3^k ⇒ D ∤ c（k ≥ 5，(16,10) 另需 \|z\| < 6487）；若 w = pre·A·suf 的某个旋转是 pre·B·suf（A ≠ B，窗口长 L，2L ≤ k），则 w 不是整数循环；若多个旋转都只在同一窗口内不同、Σλᵢ = 0，则 z = Σλᵢ c(Bᵢ) | **已写入 Lean（待 CI 编译确认）**；k ≤ 16 的穷举核对：17234 个窗口串，无反例 | `WindowCombo.lean`：`not_dvd_of_G_sq`、`not_cycle_of_pair_sq`、`not_cycle_of_combo_sq`、`wRem_add_two_pow_le`、`no_cycle_window_rot`、`no_cycle_window_combo` |
+| G2.F′ | 去掉 Rhin 假设（周期 S ≤ qBr′）：Λ = k log 2 − j log 3 ≥ k^{−14}/4096 对 1 ≤ k ≤ qBr′ 成立；于是周期 S ≤ qBr′ 的循环最小元素 log₂ n ≤ 15 log₂ S + log₂(4096/3)，接近机械串的循环满足 min(n/4, √S/4, S/(120 log₂ S + 112)) < d + 1；至多 6 次相邻交换的近机械循环只有平凡循环；旋转失配数 ≤ B 时 S < (3B(2W₀+28))²；低偏差候选必须通过短窗口整数检查（均限 S ≤ qBr′，无 Rhin 假设） | **已写入 Lean（待 CI 编译确认）**；j ≥ qBr′ 时 Logs23 只给出 exp(−10¹²ν⁵)，仍需 Rhin | `CycleMin.lean`：`RhinBoundUpTo`、`RhinBound.upTo`；各文件的 `*_upTo`；`NearMechanicalUncond.lean`：`rhin14_upTo_qBr`、`cycle_log_min_le_uncond`、`near_mechanical_swap_distance_lower_uncond`、`near_mechanical_swap_distance_sqrt_uncond`、`near_mechanical_cycle_length_bounded_uncond`、`near_mechanical_finite_verification_uncond`、`near_mechanical_one_swap_only_trivial_uncond`、`near_mechanical_six_swaps_only_trivial_uncond`、`cycle_period_bounded_of_rotation_mismatches_uncond`、`cycle_check_short_windows_of_nat_width_uncond` 等 |
 
-### G6.1a 的有限检验
+### G2.1a 的有限检验
 
 从最小旋转分子的位置开始编号，并使用最小周期。对两个不同位置，记 L 为共享的未来步数，P 为共享过去窗口里的奇数步数，W₀ᵢⱼ 为第 0、i、j 位的前缀偏差振幅。Lean 已证明，每个正整数循环的局部得分 L + P·log₂3 − W₀ᵢⱼ 必须严格小于 δ + log₂(R/(3δ·ln 2))。同一串的有限个见证取最大值后，仍满足该上界。
 
@@ -167,7 +162,7 @@ k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循�
 
 算术得分用 ν₂(cᵢ − cⱼ) 和 ν₃(cᵢ − cⱼ) 代替 L 和 P。对整数循环，cᵢ − cⱼ = D(xᵢ − xⱼ)，且 D 与 6 互素，因此得分仍满足同一严格上界，并且至少等于窗口得分。例如 11011100 的第 3、7 位（从 0 开始）有 c₇ − c₃ = 243，算术得分恰为 7，超过约 5.074 的阈值。同一斜率下的 11101100 的最大算术得分约为 3，仍通过这一必要条件。
 
-有限命题 `G61SingleSwap65` 取 S = 65、R = 41。对任意截距的机械词交换一对不同的循环相邻位，再从最小旋转分子处编号，证明存在一对位置同时满足 L ≥ 12、P ≥ 1、W₀ᵢⱼ ≤ 3。这三个界已足够超过该斜率约 10.236 的阈值。枚举时只需取截距 0，再做所有相邻交换并按最小旋转分子去重，因为互素斜率的各截距给出同一旋转类。计算去重得到 46 个旋转类。Lean 定理 g61_single_swap65 逐项核查截距 0 的有效交换，沿旋转恒等式验证最小分子，并用 3/2 ≤ log₂3 ≤ 8/5 的有理区间验证偏差界。证书由 Lean 内核检查。
+有限命题 `G21SingleSwap65` 取 S = 65、R = 41。对任意截距的机械词交换一对不同的循环相邻位，再从最小旋转分子处编号，证明存在一对位置同时满足 L ≥ 12、P ≥ 1、W₀ᵢⱼ ≤ 3。这三个界已足够超过该斜率约 10.236 的阈值。枚举时只需取截距 0，再做所有相邻交换并按最小旋转分子去重，因为互素斜率的各截距给出同一旋转类。计算去重得到 46 个旋转类。Lean 定理 g21_single_swap65 逐项核查截距 0 的有效交换，沿旋转恒等式验证最小分子，并用 3/2 ≤ log₂3 ≤ 8/5 的有理区间验证偏差界。证书由 Lean 内核检查。
 
 ### 任意长度的机械词相邻交换
 
@@ -205,54 +200,54 @@ k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循�
 
 扣除名义密度 R/S 后，还有精确阈值。令 C(i) 为前 i 位的奇步数，i 从 0 到 S。若 C(i)−iR/S 的最大值与最小值之差严格小于 1，该串恰好是同斜率某个截距的机械词。Lean 定理 `small_scaled_discrepancy_iff_mechanical` 使用整数尺度 S·C(i)−R·i。
 
-### G6.1.1 最小旋转失配数的必要下界
+### G2.1.1 最小旋转失配数的必要下界
 
 `minRotationMismatchCount S w` 在 1 ≤ q < S 上取失配位数的最小值 Hₘᵢₙ。最小周期的奇偶串对每个非零位移均有失配。固定一个失配数为 H 的位移时，只要 H·L < S，就存在长度为 L 的公共未来窗口。取 L = ⌊(S−1)/Hₘᵢₙ⌋ 得到 S/Hₘᵢₙ < W+δ+log₂ m+1，其中 m 是循环最小元素。
 
 由于 δ ≤ W，在 `RhinBound (1 / 4096) 14` 下还有 Hₘᵢₙ > S/(2W+15·log₂ S+log₂(4096/3)+1)。若 W ≤ W₀，则 Hₘᵢₙ > S/((2W₀+28)·log₂ S)；若再给出 Hₘᵢₙ ≤ B，则只能有 S < [3B(2W₀+28)]²。以上条件适用于任意奇偶串，长度 S 是轨道的最小周期。
 
-### G6.1.3 低偏差候选的短窗口整数约束
+### G2.1.3 低偏差候选的短窗口整数约束
 
 `cyclicWindowResidue` 从每个循环奇偶窗口恢复唯一的模 2^L 代表元 aᵢ。若整个轨道在 [1,2^L) 内，候选串实现正整数周期的充要条件是所有 aᵢ > 0 且 T(aᵢ)=a[(i+1) mod S]。`checkCyclicWindowOrbit` 可直接计算。若 Hₘᵢₙ > 0，通过检查恢复出的周期就是最小周期 S。
 
-在同一 Rhin 型假设下，若宽度上界 B 是自然数，取 L = 2B+15(⌊log₂ S⌋+1)+12 即可覆盖候选轨道的所有元素。`cycle_check_short_windows_of_nat_width` 证明此时任何低偏差循环候选都必须通过整数检查。也可由候选串自身的 δ 选窗，此版本使用 L > W+δ+log₂(R/(3δ·ln 2))，无需 Rhin 型下界。这个约束已经适用于高失配候选，整个低偏差、高失配类的排除仍待证明。G6.1.2 的固定块替换 gcd 上界与 G6.1.4 的统一结构分类也仍待证明。
+在同一 Rhin 型假设下，若宽度上界 B 是自然数，取 L = 2B+15(⌊log₂ S⌋+1)+12 即可覆盖候选轨道的所有元素。`cycle_check_short_windows_of_nat_width` 证明此时任何低偏差循环候选都必须通过整数检查。也可由候选串自身的 δ 选窗，此版本使用 L > W+δ+log₂(R/(3δ·ln 2))，无需 Rhin 型下界。这个约束已经适用于高失配候选，整个低偏差、高失配类的排除仍待证明。G2.1.2 的固定块替换 gcd 上界与 G2.1.4 的统一结构分类也仍待证明。
 
 `highMismatch65Word_no_cycle` 给出一个具体算例。这个 65 位串的宽度至多为 3，最小旋转失配数为 24。候选自身的对数差允许取 L=15。前两个窗口恢复出的状态为 9922 和 21345，由于 T(9922)=4961，整数约束直接排除了这条边。该例的排除无需 Rhin 型下界。
 
-### G6 的窗口误差整除形式
+### G2 的窗口误差整除形式
 
-令 aᵢ 是长度 L 的窗口解码状态，bᵢ 是第 i 位，定义有符号误差 eᵢ = (3^bᵢ·aᵢ+bᵢ−2aᵢ₊₁)/2^L。相邻的窗口重叠使这个除法整除。对前缀按 Eₖ₊₁ = 3^bₖ·Eₖ+2^k·eₖ 累积，初值为 0。整圈累积量记为 E_L，满足 c = Da₀+2^L·E_L。因为 D 是奇数，D ∣ c 当且仅当 D ∣ E_L。`g6_iff_windowError` 证明了对任意固定 L，改写整除前提后的命题与 G6 等价。
+令 aᵢ 是长度 L 的窗口解码状态，bᵢ 是第 i 位，定义有符号误差 eᵢ = (3^bᵢ·aᵢ+bᵢ−2aᵢ₊₁)/2^L。相邻的窗口重叠使这个除法整除。对前缀按 Eₖ₊₁ = 3^bₖ·Eₖ+2^k·eₖ 累积，初值为 0。整圈累积量记为 E_L，满足 c = Da₀+2^L·E_L。因为 D 是奇数，D ∣ c 当且仅当 D ∣ E_L。`g2_iff_windowError` 证明了对任意固定 L，改写整除前提后的命题与 G2 等价。
 
 ### 随窗口长度变化的误差序列
 
 `windowError_gcd_eq` 给出 gcd(E_L,D) = gcd(c,D)，而 `windowError_zero_length` 给出 E₀ = c。按窗口长度每延伸一位，新的解码位就是 E_L mod 2，因此
 `E_{L+1} = (E_L - D * (E_L mod 2)) / 2`。`windowError_eq_iterate` 证明从 c 直接迭代 `windowErrorNext` 即可恢复所有误差。
 
-当 D > 0 时，c − D(2^L−1) ≤ 2^L·E_L ≤ c。特别地，2^L > c 后，序列落在有限整数区间 −D < E_L ≤ 0。一旦 E_L = 0，后续误差也都为零。当 c < D·2^L 时，E_L = 0 当且仅当 D ∣ c。于是 `g6_iff_windowError_zero` 将 G6 刻画为：对任意满足 G6 分母条件的奇偶串，若误差序列在第 L 步归零，那么此时解码出的整数 a₀ 至多为 2。
+当 D > 0 时，c − D(2^L−1) ≤ 2^L·E_L ≤ c。特别地，2^L > c 后，序列落在有限整数区间 −D < E_L ≤ 0。一旦 E_L = 0，后续误差也都为零。当 c < D·2^L 时，E_L = 0 当且仅当 D ∣ c。于是 `g2_iff_windowError_zero` 将 G2 刻画为：对任意满足 G2 分母条件的奇偶串，若误差序列在第 L 步归零，那么此时解码出的整数 a₀ 至多为 2。
 
-### G6 的局部进位形式
+### G2 的局部进位形式
 
 令 $x_i$ 为有理周期轨道，取 $\kappa\le1$，把 $\kappa x_i$ 向上取整到窗口同余类，得到 $n_i$。以 $H=2^L$ 除相邻状态的仿射误差，得到整数进位 $d_i=(2n_{i+1}-3^{b_i}n_i-b_i)/H$。从 $u_0=0$ 出发，在有理数上递推 $u_{i+1}=(3^{b_i}u_i-d_i)/2$。若整数候选的起点误差小于 $H$，则 `scaledCarryFails_iff_not_dvd` 证明，出现负数或非整数，或整圈未归零，等价于 $D\nmid c$。
 
-当 $0\le\kappa\le1$ 时，首个非零进位若不等于 $-2$，候选立即被排除。首个进位为 $-2$ 时，下一进位若为偶数，候选仍被排除。`g6_iff_carryExclusion` 证明全称排除命题 `G6CarryExclusion` 等价于 G6。`carryExclusion_and_G3_iff` 进一步证明，它与 G3（正整数轨道有界）合起来等价于完整的 Collatz 猜想。
+当 $0\le\kappa\le1$ 时，首个非零进位若不等于 $-2$，候选立即被排除。首个进位为 $-2$ 时，下一进位若为偶数，候选仍被排除。`g2_iff_carryExclusion` 证明全称排除命题 `G2CarryExclusion` 等价于 G2。`carryExclusion_and_noDiv_iff` 进一步证明，它与「无发散轨道」（正整数轨道有界）合起来等价于完整的 Collatz 猜想。
 
 ### 关系
 
 ```
-G6 ⇔ G2（Lean 已证）
-├── 小的 k：G6.C 计算
-├── 结构化的串：G6.1（整数部分 ✓）
-├── 远离 log₂3 的 (S,R)（R·δ ≥ C）：G6.2 ──┐
-│                                          ├── 都可以用 G6.D 的等分布来攻（误差项是障碍）
-└── G6.3 剩下的 (S,R) 处的随机型串：G6.4 ┘
-    检验台阶：G6.A（m = 1）→ G6.B（m ≤ 91）→ 一般的 m
+G2 ⇔ 无非平凡循环（Lean 已证）
+├── 小的 k：G2.C 计算
+├── 结构化的串：G2.1（整数部分 ✓）
+├── 远离 log₂3 的 (S,R)（R·δ ≥ C）：G2.2 ──┐
+│                                          ├── 都可以用 G2.D 的等分布来攻（误差项是障碍）
+└── G2.3 剩下的 (S,R) 处的随机型串：G2.4 ┘
+    检验台阶：G2.A（m = 1）→ G2.B（m ≤ 91）→ 一般的 m
 ```
 
 ### 任何证明都必须通过的检验
 
 | 检验 | 结构 | 结果 |
 |---|---|---|
-| 3n−1（等价于 3n+1 在负整数上） | 与 3n+1 相同，只是 D 的符号相反 | 有循环（5 → 7 → 10 → 5 等）；G6.A 的对应条件有解 a = 2, b = 1 |
+| 3n−1（等价于 3n+1 在负整数上） | 与 3n+1 相同，只是 D 的符号相反 | 有循环（5 → 7 → 10 → 5 等）；G2.A 的对应条件有解 a = 2, b = 1 |
 | 3n+q，q = D | 前三个箭头完全相同，不动点变为 q·c/D | 每个串都给出整数循环 |
 | 2-adic 整数 / 有理数 | 同上 | 每个串都有循环点 |
 
@@ -264,18 +259,18 @@ G6 ⇔ G2（Lean 已证）
 
 | 小命题 | 文献状态 | 来源 | 对本项目的意义 |
 |---|---|---|---|
-| G6.1 的极端情形（Christoffel 串 = 最平衡的串） | **已证（同行评审）**：「高循环」（给定长度和奇数步数时元素最大的有理循环，奇偶串是上 Christoffel 串）都不是整数循环 | Knight, *Collatz high cycles do not exist*, Discrete Math. 349(3) 114812 (2026), doi:10.1016/j.disc.2025.114812 | 本项目已在 Lean 中独立证明了更强的结论：`MechanicalWord.lean` 的 `mechanical_word_no_cycle`、`mechanical_word_only_trivial`（机械串只有平凡循环） |
-| G6.1 的一般情形（偏差 W 小但不是 Christoffel） | 有预印本声称，但**有错**：Fernández arXiv:2607.24844 的定理 7.3 已被找到反例（N = 3, r = 1）；第 8 节依赖它 | arXiv:2607.24844；Pith 审稿意见 | 仍是开放问题，值得做 |
-| G6.2 / G6.3（E(w) < D） | 没有找到 | — | 用的是本框架自己的记号，可能是新问题 |
-| G6.4（G6.3 剩下的 (S,R) 处的随机型串） | 开放（就是 G6 的核心） | — | — |
-| G6.A（1-循环） | **已证（同行评审）**：Steiner 1977（用 Baker） | Steiner 1977；Rukhin arXiv:1805.10496 | 只有「不用 Baker」的证明还是新的 |
-| G6.B（m-循环） | **已证 m ≤ 91（同行评审）**：Hercher 2023，2026 年 6 月有勘误。m ≤ 101、m ≤ 110 等是未审稿的 Lean 项目（依赖验证到 2⁷¹ + Rhin） | Hercher, J. Integer Seq. 26 (2023) 23.3.5；arXiv:2201.00406；GitHub justinalick/collatz-m-cycles-101-lean、LeeMarshall1113/collatz-m-cycles | 继续推 m 主要靠计算，不建议投入 |
-| G6.C（逐个 k 计算） | 已做到很远：非平凡循环至少有 1.375·10¹¹ 个奇数元素，长度至少 10439860591 | Eliahou 1993；Sinisalo 2003；GitHub seanbreeden/collatz-cycle-bounds | 不必再做 |
-| G6.D（c mod D 的分布） | 部分结果（未审稿）：固定的 d ∣ D（d ≥ 5，与 6 互素）时，d ∣ c 的串约占 1/d，误差指数小。**d = D 本身（随 k 增长）的情形没有结果** | GitHub konan108/collatz-numerator-equidistribution（Lean，AI 辅助，未审稿） | 固定模数已有人做；「模数 = D」仍开放 |
-| G6.E（gcd(c, D) 的上界） | 没有找到；G(w) 的旋转不变性有其他 Lean 项目也做了 | — | 弱化版可能是新的 |
-| G6.F（循环最小元素的超多项式下界） | 没有找到。已知的都是上界（Rhin ⇒ m ≲ R^{14.3}）或长度下界 | — | 开放。`CycleMin.lean` 已证：Rhin（作为假设）+ G6.F ⇒ 非平凡循环的奇数步数 j 有界，G2 只剩有限检查 |
+| G2.1 的极端情形（Christoffel 串 = 最平衡的串） | **已证（同行评审）**：「高循环」（给定长度和奇数步数时元素最大的有理循环，奇偶串是上 Christoffel 串）都不是整数循环 | Knight, *Collatz high cycles do not exist*, Discrete Math. 349(3) 114812 (2026), doi:10.1016/j.disc.2025.114812 | 本项目已在 Lean 中独立证明了更强的结论：`MechanicalWord.lean` 的 `mechanical_word_no_cycle`、`mechanical_word_only_trivial`（机械串只有平凡循环） |
+| G2.1 的一般情形（偏差 W 小但不是 Christoffel） | 有预印本声称，但**有错**：Fernández arXiv:2607.24844 的定理 7.3 已被找到反例（N = 3, r = 1）；第 8 节依赖它 | arXiv:2607.24844；Pith 审稿意见 | 仍是开放问题，值得做 |
+| G2.2 / G2.3（E(w) < D） | 没有找到 | — | 用的是本框架自己的记号，可能是新问题 |
+| G2.4（G2.3 剩下的 (S,R) 处的随机型串） | 开放（就是 G2 的核心） | — | — |
+| G2.A（1-循环） | **已证（同行评审）**：Steiner 1977（用 Baker） | Steiner 1977；Rukhin arXiv:1805.10496 | 只有「不用 Baker」的证明还是新的 |
+| G2.B（m-循环） | **已证 m ≤ 91（同行评审）**：Hercher 2023，2026 年 6 月有勘误。m ≤ 101、m ≤ 110 等是未审稿的 Lean 项目（依赖验证到 2⁷¹ + Rhin） | Hercher, J. Integer Seq. 26 (2023) 23.3.5；arXiv:2201.00406；GitHub justinalick/collatz-m-cycles-101-lean、LeeMarshall1113/collatz-m-cycles | 继续推 m 主要靠计算，不建议投入 |
+| G2.C（逐个 k 计算） | 已做到很远：非平凡循环至少有 1.375·10¹¹ 个奇数元素，长度至少 10439860591 | Eliahou 1993；Sinisalo 2003；GitHub seanbreeden/collatz-cycle-bounds | 不必再做 |
+| G2.D（c mod D 的分布） | 部分结果（未审稿）：固定的 d ∣ D（d ≥ 5，与 6 互素）时，d ∣ c 的串约占 1/d，误差指数小。**d = D 本身（随 k 增长）的情形没有结果** | GitHub konan108/collatz-numerator-equidistribution（Lean，AI 辅助，未审稿） | 固定模数已有人做；「模数 = D」仍开放 |
+| G2.E（gcd(c, D) 的上界） | 没有找到；G(w) 的旋转不变性有其他 Lean 项目也做了 | — | 弱化版可能是新的 |
+| G2.F（循环最小元素的超多项式下界） | 没有找到。已知的都是上界（Rhin ⇒ m ≲ R^{14.3}）或长度下界 | — | 开放。`CycleMin.lean` 已证：Rhin（作为假设）+ G2.F ⇒ 非平凡循环的奇数步数 j 有界，G2 只剩有限检查 |
 
-结论：G6.A、G6.B、G6.C 以及 G6.1 的 Christoffel 端点都已有人证明；还开放、值得投入的是 **G6.1 的一般情形、G6.2、G6.E 的弱化版和 G6.F**（G6.4 是核心，最难）。
+结论：G2.A、G2.B、G2.C 以及 G2.1 的 Christoffel 端点都已有人证明；还开放、值得投入的是 **G2.1 的一般情形、G2.2、G2.E 的弱化版和 G2.F**（G2.4 是核心，最难）。
 
 ## 研究方向：像 ζ 函数那样研究循环点
 

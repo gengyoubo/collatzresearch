@@ -1,7 +1,7 @@
 import CollatzLean.DoubleSwapFinal
 
 /-!
-# G6.E″：整数组合判据的无条件闭合与「窗口」排除
+# G2.E″：整数组合判据的无条件闭合与「窗口」排除
 
 `GcdBound.lean` 的组合判据要求 0 < |z| < D。`DoubleSwapFinal.lean` 的数值主命题
 （`main_ineq`：除 (5,3)、(8,5)、(16,10) 外 3^k < D²）把这个条件换成**只依赖 k 的**条件：

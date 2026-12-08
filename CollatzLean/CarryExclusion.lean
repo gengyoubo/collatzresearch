@@ -325,15 +325,15 @@ theorem scaledWindowCarry_bounds {S L i : ℕ} {w : ℕ → Bool} {κ : ℝ}
     omega
 
 /-- 非平凡候选的进位排除命题。 -/
-def G6CarryExclusion : Prop :=
+def G2CarryExclusion : Prop :=
   ∀ (w : ℕ → Bool) (S L : ℕ) (κ : ℝ), 1 ≤ S → 3 ^ wOdd w S < 2 ^ S →
     2 < wRem w S / (2 ^ S - 3 ^ wOdd w S) → κ ≤ 1 →
     (1 - κ) * (carryWordPoint S w 0 : ℝ) < (2 : ℝ) ^ L →
     CarryFails S w (windowCarry S L w
       (carryWindowLift S L w (fun i => κ * (carryWordPoint S w i : ℝ))))
 
-/-- 全称的进位排除与原 G6 等价。 -/
-theorem g6_iff_carryExclusion : G6 ↔ G6CarryExclusion := by
+/-- 全称的进位排除与原 G2 等价。 -/
+theorem g2_iff_carryExclusion : G2 ↔ G2CarryExclusion := by
   have hcast {S : ℕ} {w : ℕ → Bool} (h : 3 ^ wOdd w S < 2 ^ S) :
       wD w S = ((2 ^ S - 3 ^ wOdd w S : ℕ) : ℤ) := by
     rw [Int.natCast_sub h.le]
@@ -356,8 +356,10 @@ theorem g6_iff_carryExclusion : G6 ↔ G6CarryExclusion := by
     exact hdvd
 
 /-- 进位排除加上轨道有界性，等价于完整的 Collatz 猜想。 -/
-theorem carryExclusion_and_G3_iff : G6CarryExclusion ∧ G3 ↔ CollatzConjecture := by
-  rw [← g6_iff_carryExclusion, G6_iff_G2, G2_and_G3_iff]
+theorem carryExclusion_and_noDiv_iff :
+    G2CarryExclusion ∧ NoDivergentOrbit ↔ CollatzConjecture := by
+  rw [← g2_iff_carryExclusion, G2_iff_noNontrivialCycle]
+  exact noCycle_and_noDiv_iff_conjecture
 
 private theorem carryCorrection_zero_of_prefix {w : ℕ → Bool} {d : ℕ → ℤ} {i : ℕ}
     (hprev : ∀ j < i, d j = 0) : carryCorrection w d i = 0 := by

@@ -44,7 +44,7 @@ theorem stopsBelow_of_reach {n : ℕ} (hn : 2 ≤ n) (h : TReachesOne n) : Stops
   · subst h0; simp at hk; omega
   · exact h0
 
-/-- 猜想 ⇔ 每个 n ≥ 2 都有 σ(n) < ∞（即待证 G1 等价于猜想）。 -/
+/-- 猜想 ⇔ 每个 n ≥ 2 都有 σ(n) < ∞。 -/
 theorem conjecture_iff_stopsBelow :
     CollatzConjecture ↔ ∀ n, 2 ≤ n → StopsBelow n := by
   constructor

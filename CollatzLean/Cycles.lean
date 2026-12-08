@@ -11,11 +11,11 @@ import CollatzLean.Structure
 
 namespace Collatz
 
-/-- 「不存在非平凡循环」：T 的周期点只有 1、2。（框架文档 G2） -/
+/-- 「不存在非平凡循环」：T 的周期点只有 1、2。 -/
 def NoNontrivialCycle : Prop :=
   ∀ n k, 1 ≤ n → 1 ≤ k → T^[k] n = n → n = 1 ∨ n = 2
 
-/-- 「不存在发散轨道」：每个正整数的 T-轨道有界。（框架文档 G3） -/
+/-- 「不存在发散轨道」：每个正整数的 T-轨道有界。 -/
 def NoDivergentOrbit : Prop :=
   ∀ n, 1 ≤ n → ∃ B, ∀ k, T^[k] n ≤ B
 
@@ -33,7 +33,7 @@ theorem bounded_has_periodic {n B : ℕ} (hB : ∀ k, T^[k] n ≤ B) :
   · refine ⟨y, x - y, by omega, ?_⟩
     rw [← Function.iterate_add_apply, Nat.sub_add_cancel h.le, hf']
 
-/-- G2 ∧ G3 ⇔ 猜想（T 版本）。 -/
+/-- 无非平凡循环 ∧ 无发散轨道 ⇔ 猜想（T 版本）。 -/
 theorem noCycle_and_noDiv_iff :
     NoNontrivialCycle ∧ NoDivergentOrbit ↔ ∀ n, 1 ≤ n → TReachesOne n := by
   constructor
@@ -62,7 +62,7 @@ theorem noCycle_and_noDiv_iff :
         omega
       · rcases T_iter_of_reach hk' k hgt.le with h1 | h1 <;> omega
 
-/-- G2 ∧ G3 ⇔ 考拉兹猜想。 -/
+/-- 无非平凡循环 ∧ 无发散轨道 ⇔ 考拉兹猜想。 -/
 theorem noCycle_and_noDiv_iff_conjecture :
     NoNontrivialCycle ∧ NoDivergentOrbit ↔ CollatzConjecture := by
   rw [noCycle_and_noDiv_iff]
@@ -99,6 +99,15 @@ theorem cycle_pow_lt {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) (h : T^[k] n = n)
   have : ¬ 2 ∣ 3 ^ oddCount k n := by
     rw [Nat.two_dvd_ne_zero, Nat.pow_mod]; norm_num
   exact this h2
+
+/-- 任何长度 k ≥ 1 的正整数循环都至少有一步从偶数出发，即 j < k。 -/
+theorem cycle_oddCount_lt {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) (h : T^[k] n = n) :
+    oddCount k n < k := by
+  have hpow := cycle_pow_lt hn hk h
+  refine lt_of_le_of_ne (oddCount_le n k) ?_
+  intro hcount
+  rw [hcount] at hpow
+  exact (not_lt_of_ge (Nat.pow_le_pow_left (by decide : 2 ≤ 3) k)) hpow
 
 /-! ## 命题 5.1：有限步上界 -/
 

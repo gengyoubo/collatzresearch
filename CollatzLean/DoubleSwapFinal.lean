@@ -2,7 +2,7 @@ import CollatzLean.DoubleSwap
 import CollatzLean.Logs23.TwoLog
 
 /-!
-# G6.E′：两次相邻交换的旋转串没有整数循环（DoubleSwap + Logs23，无条件）
+# G2.E′：两次相邻交换的旋转串没有整数循环（DoubleSwap + Logs23，无条件）
 
 `DoubleSwap.lean` 证明了：若长度 k = m + 2 + l + 2 + n 的串 w 做两次不重叠的相邻交换后
 得到自己的一个旋转，则

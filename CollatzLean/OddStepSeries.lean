@@ -1,4 +1,3 @@
-import CollatzLean.EvenDensity
 import CollatzLean.CycleMin
 
 /-! # 奇数步级数的发散刻画 -/
@@ -7,6 +6,25 @@ namespace Collatz
 
 open Filter
 open scoped Topology
+
+/-- jₐ₊ᵦ(n) = jₐ(n) + jᵦ(Tᵃ(n))。 -/
+theorem oddCount_add (a b n : ℕ) : oddCount (a + b) n = oddCount a n + oddCount b (T^[a] n) := by
+  induction b with
+  | zero => simp [oddCount]
+  | succ b ih =>
+    rw [← add_assoc, oddCount, ih, oddCount, add_assoc, ← Function.iterate_add_apply,
+      add_comm b a]
+
+/-- 周期点：j_{q·p}(m) = q·jₚ(m)。 -/
+theorem oddCount_mul_of_periodic {m p : ℕ} (hper : T^[p] m = m) (q : ℕ) :
+    oddCount (q * p) m = q * oddCount p m := by
+  induction q with
+  | zero => simp [oddCount]
+  | succ q ih =>
+    have hq : T^[q * p] m = m := by
+      have h : Function.IsPeriodicPt T p m := hper
+      simpa [mul_comm] using (h.mul_const q).eq
+    rw [Nat.succ_mul, oddCount_add, ih, hq, Nat.succ_mul]
 
 /-- 合并映射前 `i` 步对应的级数通项。 -/
 noncomputable def oddStepSeriesTerm (n i : ℕ) : ℝ := (2 : ℝ) ^ i / (4 : ℝ) ^ oddCount i n

@@ -1,6 +1,6 @@
 import CollatzLean.ShortCycleWindows
 
-/-! # G6 的窗口误差整除形式 -/
+/-! # G2 的窗口误差整除形式 -/
 
 namespace Collatz
 
@@ -150,7 +150,7 @@ private theorem wD_eq_natCast_sub {S : ℕ} {w : ℕ → Bool} (hD : 3 ^ wOdd w 
   rw [Int.natCast_sub hD.le]
   simp [wD]
 
-/-- 将有符号误差的整除条件接回 G6 的自然数分母和分子。 -/
+/-- 将有符号误差的整除条件接回 G2 的自然数分母和分子。 -/
 theorem windowError_dvd_iff {S L : ℕ} {w : ℕ → Bool} (hS : 1 ≤ S)
     (hD : 3 ^ wOdd w S < 2 ^ S) :
     wD w S ∣ windowError S L w ↔ (2 ^ S - 3 ^ wOdd w S) ∣ wRem w S := by
@@ -158,13 +158,13 @@ theorem windowError_dvd_iff {S L : ℕ} {w : ℕ → Bool} (hS : 1 ≤ S)
   rw [wD_eq_natCast_sub hD]
   exact Int.natCast_dvd_natCast
 
-/-- 将 G6 的整除前提改为 D ∣ E_L，保留原结论。 -/
-def G6WindowError (L : ℕ) : Prop :=
+/-- 将 G2 的整除前提改为 D ∣ E_L，保留原结论。 -/
+def G2WindowError (L : ℕ) : Prop :=
   ∀ (w : ℕ → Bool) (S : ℕ), 1 ≤ S → 3 ^ wOdd w S < 2 ^ S →
     wD w S ∣ windowError S L w → wRem w S / (2 ^ S - 3 ^ wOdd w S) ≤ 2
 
-/-- 对任意固定 L，误差整除形式与 G6 等价。 -/
-theorem g6_iff_windowError (L : ℕ) : G6 ↔ G6WindowError L := by
+/-- 对任意固定 L，误差整除形式与 G2 等价。 -/
+theorem g2_iff_windowError (L : ℕ) : G2 ↔ G2WindowError L := by
   constructor
   · intro h w S hS hD he
     exact h w S hS hD ((windowError_dvd_iff hS hD).mp he)
@@ -325,13 +325,13 @@ theorem windowResidue_eq_quotient_of_windowError_eq_zero {S L : ℕ} {w : ℕ �
     exact_mod_cast h
   rw [hn, Nat.mul_div_cancel_left _ (Nat.sub_pos_of_lt hD)]
 
-/-- G6 的零误差形式。 -/
-def G6WindowErrorZero : Prop :=
+/-- G2 的零误差形式。 -/
+def G2WindowErrorZero : Prop :=
   ∀ (w : ℕ → Bool) (S L : ℕ), 1 ≤ S → 3 ^ wOdd w S < 2 ^ S →
     windowError S L w = 0 → cyclicWindowResidue S w 0 L ≤ 2
 
-/-- 原 G6 等价于误差递推一旦到达零，解出的整数至多为 2。 -/
-theorem g6_iff_windowError_zero : G6 ↔ G6WindowErrorZero := by
+/-- 原 G2 等价于误差递推一旦到达零，解出的整数至多为 2。 -/
+theorem g2_iff_windowError_zero : G2 ↔ G2WindowErrorZero := by
   constructor
   · intro h w S L hS hD hz
     rw [windowResidue_eq_quotient_of_windowError_eq_zero hD hz]

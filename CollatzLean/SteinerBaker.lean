@@ -2,7 +2,7 @@ import CollatzLean.Steiner
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# G6.A（Steiner）：用 log₂3 的无理性测度完成
+# G2.A（Steiner）：用 log₂3 的无理性测度完成
 
 `Steiner.lean` 已经把 1-循环化成 D = 2^{a+b} − 3ᵃ ∣ 2ᵇ − 1，并用计算验证了 a < 100。
 这里补上 a 很大的情形：
@@ -14,7 +14,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
   这是 Baker 理论（及 Rhin 等人的有效常数）给出的结论，**这里不证明，只作为假设**。
 * `one_cycle_of_measure`：在 `LogMeasure c ν` 下，a ≥ 2 的 1-循环满足 c·(2ᵃ − 1) < a^ν。
 * `steiner_of_measure`：若 `LogMeasure c ν` 成立，且常数满足 a^ν ≤ c·(2ᵃ − 1)（对所有 a ≥ 100），
-  则 G6.A 成立。a < 100 的部分由 `steiner_small` 的计算验证覆盖。
+  则 G2.A 成立。a < 100 的部分由 `steiner_small` 的计算验证覆盖。
 
 所以 Steiner 定理在 Lean 里只差一个外部输入：log₂3 的一个具体的有效无理性测度。
 
@@ -195,7 +195,7 @@ theorem steiner_of_measure_big {c ν : ℝ} (hm : LogMeasure c ν)
   · exact (steiner_size_small h2 hsmall hlt h').elim
   · exact absurd (hbig a hlarge) (not_le.mpr (one_cycle_of_measure hm h2 hlt h'))
 
-/-! ## 从 `LamLower` 直接得到 G6.A
+/-! ## 从 `LamLower` 直接得到 G2.A
 
 `LamLower` 与 E. Merle 的仓库 *one-obstruction-three-faces-lean*（CC BY 4.0，
 https://github.com/ericmerle3789/one-obstruction-three-faces-lean ，文件夹 `logs23/`）中的冻结命题
@@ -208,7 +208,7 @@ def LamLower : Prop :=
   ∀ k l : ℕ, 20000 < k →
     1 / ((2 : ℝ) ^ k - 1) ≤ |((k + l : ℕ) : ℝ) * Real.log 2 - (k : ℝ) * Real.log 3|
 
-/-- **G6.A（Steiner 定理）由 `LamLower` 推出**：a < 20002 用计算（`steiner_small`、`steiner_size_small`），
+/-- **G2.A（Steiner 定理）由 `LamLower` 推出**：a < 20002 用计算（`steiner_small`、`steiner_size_small`），
 a > 20000 时 `one_cycle_log_bound` 给出 0 < Λ < 1/(2ᵃ − 1)，与 `LamLower` 矛盾。 -/
 theorem steiner_of_lam_lower (hL : LamLower) : SteinerOneCycle := by
   intro a b ha hlt h

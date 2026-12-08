@@ -5,7 +5,7 @@ import CollatzLean.Tree
 /-!
 # 第 7 节：待证清单
 
-这里把待证目标 G1、G2 写成 Lean 命题（`def … : Prop`）。
+这里把待证目标 G1、G2、G3 写成 Lean 命题（`def … : Prop`）。
 **这些命题本身没有被证明**：文件里没有 `sorry`，也没有把它们当作公理。
 已经证明的只是它们和「无发散轨道」「无非平凡循环」之间的关系：
 
@@ -13,6 +13,7 @@ import CollatzLean.Tree
 |---|---|---|
 | G1 | `G1` | `G1 → NoDivergentOrbit`（`noDivergentOrbit_of_G1`） |
 | G2 | `G2` | `G2 → NoNontrivialCycle`；反方向 `G2_of_noNontrivialCycle` 与 `G2_iff_noNontrivialCycle` 在 `WordCycles.lean` |
+| G3 | `G3` | `G2 → G3`（`G3_of_G2`，G3 较弱） |
 
 `NoNontrivialCycle ∧ NoDivergentOrbit ↔ CollatzConjecture` 见 `Cycles.lean`（`noCycle_and_noDiv_iff_conjecture`），
 所以 G1 ∧ G2 ⇒ 猜想。
@@ -94,6 +95,26 @@ theorem noNontrivialCycle_of_G2 : G2 → NoNontrivialCycle := by
   have h2 := this hlt (dvd_mul_right _ _)
   -- n ≤ 2 且 n ≥ 1；n = 2 时也是平凡循环
   omega
+
+/-! ## G3：非平凡循环的奇数步数有整数上界
+
+G3 等价于「非平凡循环只有有限个」（R·log₂3 < S ≤ 2R，R 有界则串只有有限种）；这个等价没有写进 Lean。
+**必须用最小周期**：否则把一个非平凡循环绕 t 圈，奇数步数 t·R 无界，命题会退化成「无非平凡循环」。
+G3 对分母为奇数的有理循环不成立（每个满足 3^R < 2^S 的奇偶串 w 都给出有理循环 c/D），
+所以它的证明必须用到整数性 D ∣ c。
+-/
+
+/-- G3：存在整数 R₀，使每个非平凡循环（以最小周期 k 计）的奇数步数 R ≤ R₀。 -/
+def G3 : Prop :=
+  ∃ R₀ : ℕ, ∀ n k : ℕ, 1 ≤ n → n ≠ 1 → n ≠ 2 → 1 ≤ k → T^[k] n = n →
+    (∀ q, 0 < q → q < k → T^[q] n ≠ n) → oddCount k n ≤ R₀
+
+/-- G2 ⇒ G3：没有非平凡循环时 R₀ = 0 即可（空洞成立）。 -/
+theorem G3_of_G2 (h : G2) : G3 :=
+  ⟨0, fun n k hn h1 h2 hk hper _ => by
+    rcases noNontrivialCycle_of_G2 h n k hn hk hper with h' | h'
+    · exact absurd h' h1
+    · exact absurd h' h2⟩
 
 /-- G1 ∧ G2 ⇒ 考拉兹猜想。 -/
 theorem conjecture_of_G1_G2 (h1 : G1) (h2 : G2) : CollatzConjecture :=

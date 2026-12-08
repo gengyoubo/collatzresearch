@@ -29,6 +29,7 @@ open Collatz
 #print axioms noDivergentOrbit_of_G1
 #print axioms noNontrivialCycle_of_G2
 #print axioms conjecture_of_G1_G2
+#print axioms G3_of_G2
 #print axioms boehm_sontacchi
 #print axioms periodic_iff_word
 #print axioms G2_iff_noNontrivialCycle

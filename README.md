@@ -1,7 +1,7 @@
 # CollatzLean：《考拉兹猜想：证明框架》的 Lean 4 形式化
 
 Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结论都已形式化并编译通过，
-没有 `sorry`，也没有自加公理（见 `Check.lean`）。待证目标 G1（峰值上界）、G2（奇偶串形式的无整数循环）、G3（非平凡循环奇数步数有整数上界）写成命题，**未证明**。
+没有 `sorry`，也没有自加公理（见 `Check.lean`）。待证目标 G1（峰值上界）、G2（奇偶串形式的无整数循环）、G3（非平凡循环奇数步数有整数上界）、G4（ABC 猜想的 Collatz 特殊形式）写成命题，**未证明**。
 
 ## 文件
 
@@ -14,7 +14,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/MinimalCounterexample.lean` | 第 3 节：命题 3.1–3.4 |
 | `CollatzLean/Cycles.lean` | 第 4、5 节：有界 ⇒ 循环、无非平凡循环 ∧ 无发散轨道 ⇔ 猜想、循环方程 4.2、3ʲ < 2ᵏ、命题 5.1 |
 | `CollatzLean/Tree.lean` | 第 6 节：引理 6.1、反向树 ⇔ 到达 1 |
-| `CollatzLean/OpenGoals.lean` | 第 7 节：G1、G2、G3 命题及其已证明的关系（G1 ⇒ 无发散轨道、G2 ⇒ 无非平凡循环、G1 ∧ G2 ⇒ 猜想、G2 ⇒ G3） |
+| `CollatzLean/OpenGoals.lean` | 第 7 节：G1–G4 命题及其已证明的关系（G1 ⇒ 无发散轨道、G2 ⇒ 无非平凡循环、G1 ∧ G2 ⇒ 猜想、G2 ⇒ G3） |
 | `CollatzLean/WordCycles.lean` | 第 8 节：Böhm–Sontacchi 逆方向（D ∣ c ⇒ c/D 是整数循环，奇偶序列就是 w）、G2 ⇔ 无非平凡循环 |
 | `CollatzLean/AffineGcd.lean` | 路线图前两步：仿射半群（拼接 ↦ 复合、自由性）、旋转恒等式 2c′ = 3^{b₀}c + b₀D、G(w) = gcd(c, D) 旋转不变 |
 | `CollatzLean/Steiner.lean` | G2.A（1-循环）：命题陈述、G2 ⇒ G2.A、约化形式 D ∣ 2ᵇ − 1、a < 100 的计算验证 |
@@ -50,6 +50,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | G1 峰值上界 M(x) ≤ K·x² | `noDivergentOrbit_of_G1 : G1 → NoDivergentOrbit` | 未证 |
 | G2 奇偶串形式：D ∣ c ⇒ c/D ≤ 2 | `G2_iff_noNontrivialCycle : G2 ↔ NoNontrivialCycle` | 未证 |
 | G3 存在整数 R₀，每个非平凡循环（最小周期）的奇数步数 R ≤ R₀ | `G3_of_G2 : G2 → G3`；数学上 G3 ⇔ 非平凡循环只有有限个（未形式化） | 未证（开放问题）。对有理循环不成立，证明必须用整数性 D ∣ c |
+| G4 ABC 的 Collatz 特殊形式：∀ ε > 0 ∃ K_ε > 0，3^R < 2^S ≤ (16/5)^R ⇒ 2^S ≤ K_ε·(6·rad(2^S − 3^R))^{1+ε} | 无；数学上 ABC 猜想 ⇒ G4（D 与 6 互素，rad(3^R·D·2^S) = 6·rad(D)），未形式化 | 未证 |
 
 `noCycle_and_noDiv_iff_conjecture : NoNontrivialCycle ∧ NoDivergentOrbit ↔ CollatzConjecture`，
 所以 `conjecture_of_G1_G2 : G1 → G2 → CollatzConjecture`。

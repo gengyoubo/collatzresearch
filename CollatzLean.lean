@@ -48,3 +48,7 @@ import CollatzLean.SteinerFinal
 import CollatzLean.MultiPeak
 import CollatzLean.G4Small
 import CollatzLean.G4Large
+import CollatzLean.G5Fixed2S
+import CollatzLean.G5Fixed3R
+import CollatzLean.G5Glue
+import CollatzLean.G5UT

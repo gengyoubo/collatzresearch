@@ -42,6 +42,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/TerrasDensity.lean` | Terras 定理：有限停时的自然密度为 1（`terras_density`）；权重和 Σ_{r<2ᵏ} 3^{jₖ}2^{k−jₖ} = 5ᵏ，坏余数比例 ≤ (3125/3456)^{k/5} |
 | `CollatzLean/MasonQ.lean` | 到达 1 的轨道的多项式 Qt、Dt：Qt = x + (3X−2)·Dt，Qt(2/3) = x；由 Mason–Stothers 得 deg Qt + 1 ≤ deg rad((3X−2)·Dt·Qt) |
 | `CollatzLean/G4Small.lean` | G4 的拆分：重复质因数贡献 E(D) = Σ (v_p(D)−1) ln p 分成小质数部分 E_small（p ≤ P）与大质数部分 E_large；`YuBound C`（Yu / Bugeaud–Laurent 型 p 进界 v_p(2^S−3^R) ≤ C·p·(1+ln²S)，**作为假设**）⇒ 显式界 E_small ≤ C·P²·ln P·(1+ln²S)（`excessSmall_le`）⇒ **G4.A**：P ≤ R^θ（θ < 1/2）时 E_small = o(R)（`g4A_of_yu`）；G4.A ∧ G4.B ⇒ E = o(R)（`excess_le_of_G4A_G4B`）；平方部分：D = b²·a（a 无平方因子）时 ln D − 2 ln b ≤ ln rad D ≤ ln D（`log_rad_sandwich`、`log_rad_sandwich_div`）、E = ln D − ln rad D（`excess_eq`）、E ≤ 2 ln b ≤ 2E（`excess_le_two_log_b`），所以 E = o(R) ⇔ ln b = o(R)。**已写入 Lean（待 CI 编译确认）** |
+| `CollatzLean/G4Large.lean` | G4 的无条件中间引理与一个归约。**无条件**：Σ_{p≤P} p/ln p ≤ 16P²/ln²P（`sum_prime_div_log_le`）；divisor packing：q_L = ∏_{p>P, p²∣D} p^{v_p(D)−1} 满足 q_L·rad(q_L) ∣ D（`packM_dvd`）、ln q_L = E_large（`log_qL`）；Λ_M = ker(ℤ² → (ℤ/M)^×, (r,s) ↦ 3^{−r}2^s)，(r,s) ∈ Λ_M ⇔ M ∣ 2^{s⁺}3^{r⁻} − 3^{r⁺}2^{s⁻}（`mem_LambdaM_iff`），[ℤ²:Λ_M] = \|⟨2,3⟩ mod M\|（`index_LambdaM_eq`、`mem_range_phiM_iff`）；格基引理：u 在其射线上本原 ⇒ 存在 w 使 {u,w} 为基且 \|w\| ≤ \|u\|/2 + [ℤ²:Λ]/\|u\|（`lattice_basis`，鸽笼 + 欧几里得，不用 Smith 标准形）。**外部假设**（`def … : Prop`，同 SSP）：`EvertseGyory`（v_p(2^S−3^R) ln p ≤ C·p/ln p·ln(pR)）⇒ P = √R·(ln R)^{1/2−η} 时 E_small = o(R)（`excessSmall_sqrt_of_EG`）；`CorvajaZannier23`（S = {2,3} 的 gcd 界）⇒ 沿 E_large ≥ cR 的序列 \|⟨2,3⟩ mod q_L·rad q_L\|/R² → ∞（`index_large_of_CZ`、`tendsto_index_packM_of_CZ`）。这只是潜在反例的必要条件，不是 G4 的等价重述，也不足以证明 G4。**已写入 Lean（待 CI 编译确认）** |
 | `Check.lean` | 打印每个主要定理用到的公理 |
 
 ## 待证目标的状态
@@ -53,7 +54,9 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | G3 存在整数 R₀，每个非平凡循环（最小周期）的奇数步数 R ≤ R₀ | `G3_of_G2 : G2 → G3`；数学上 G3 ⇔ 非平凡循环只有有限个（未形式化） | 未证（开放问题）。对有理循环不成立，证明必须用整数性 D ∣ c |
 | G4 ABC 的 Collatz 特殊形式：∀ ε > 0 ∃ K_ε > 0，3^R < 2^S ≤ (16/5)^R ⇒ 2^S ≤ K_ε·(6·rad(2^S − 3^R))^{1+ε} | 无；数学上 ABC 猜想 ⇒ G4（D 与 6 互素，rad(3^R·D·2^S) = 6·rad(D)），未形式化 | 未证 |
 | G4.A 小质数部分：P ≤ R^θ（θ < 1/2）时 E_small = o(R) | `g4A_of_yu : YuBound C → θ < 1/2 → G4A θ`（Yu 型界作为假设） | 条件已证（待 CI 编译确认） |
+| G4.A′ 小质数部分（√R 截断）：P = √R·(ln R)^{1/2−η} 时 E_small = o(R) | `excessSmall_sqrt_of_EG : EvertseGyory → 0 < η ≤ 1/2 → …`（Evertse–Győry 型界作为假设） | 条件已证（待 CI 编译确认） |
 | G4.B 大质数部分：P = ⌊R^θ⌋ 时 E_large = o(R) | `excess_le_of_G4A_G4B : G4A θ → G4B θ → E = o(R)`；G4 ⇔ E = o(R) 还需阿基米德 Baker 下界，未形式化 | 未证（对这一族数与 abc 同样困难） |
+| G4.B 的必要条件：E_large ≥ cR ⇒ \|⟨2,3⟩ mod q_L·rad q_L\| / R² → ∞ | `tendsto_index_packM_of_CZ : CorvajaZannier23 → …`（Corvaja–Zannier 作为假设）；不排除这种超二次联合阶，所以不推出 G4.B | 条件已证（待 CI 编译确认） |
 
 `noCycle_and_noDiv_iff_conjecture : NoNontrivialCycle ∧ NoDivergentOrbit ↔ CollatzConjecture`，
 所以 `conjecture_of_G1_G2 : G1 → G2 → CollatzConjecture`。

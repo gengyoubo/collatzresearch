@@ -47,3 +47,4 @@ import CollatzLean.MasonQ
 import CollatzLean.SteinerFinal
 import CollatzLean.MultiPeak
 import CollatzLean.G4Small
+import CollatzLean.G4Large

@@ -161,7 +161,7 @@ theorem lt_iff_mul_lt {x c k m : ℝ} (hk : 0 < k) (hc : c * k = m) : x < c ↔ 
     linarith
   · intro h
     by_contra h'
-    push_neg at h'
+    push Not at h'
     have := mul_le_mul_of_nonneg_right h' hk.le
     linarith
 
@@ -182,7 +182,7 @@ theorem r0_lt_iff (r x : ℝ) : r0 r < x ↔ r * Real.log 3 - x * Real.log 2 < 0
     linarith
   · intro h
     by_contra h'
-    push_neg at h'
+    push Not at h'
     have := mul_le_mul_of_nonneg_right h' log2_pos.le
     rw [r0_mul] at this
     linarith
@@ -196,7 +196,7 @@ theorem rc_lt_iff (r ε x : ℝ) :
     linarith
   · intro h
     by_contra h'
-    push_neg at h'
+    push Not at h'
     have := mul_le_mul_of_nonneg_right h' log2_pos.le
     rw [rc_mul] at this
     linarith
@@ -290,7 +290,7 @@ theorem s0_le_r0_iff (s r : ℝ) :
     linarith
   · intro h
     by_contra h'
-    push_neg at h'
+    push Not at h'
     have := mul_lt_mul_of_pos_right h' hk
     linarith
 

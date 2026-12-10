@@ -80,7 +80,7 @@ theorem noNontrivialCycle_of_G22_G24 {C : ℝ} (h2 : G22 C) (h4 : G24 C) : NoNon
   have hprim : WordPrimitive (trajWord n) (N + 1) := by
     intro q hq0 hqS
     by_contra hall
-    push_neg at hall
+    push Not at hall
     have hrot : ∀ t < N + 1, trajWord (T^[q] n) t = trajWord n t := by
       intro t ht
       rw [← hall t ht]

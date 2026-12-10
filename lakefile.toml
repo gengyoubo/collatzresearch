@@ -9,6 +9,12 @@ pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = false
 maxSynthPendingDepth = 3
+# 只影响提示、不影响构建的警告，统一关掉：
+linter.deprecated = false          # `if_pos` / `Real.exp_nat_mul` 等改名提示
+linter.unusedTactic = false        # “this tactic does nothing / try can be removed”
+linter.unreachableTactic = false   # “this tactic is never executed”
+linter.unusedSimpArgs = false      # “This simp argument is unused”
+linter.unusedVariables = false     # “Variable name `p` is not explicitly referenced”
 
 [[require]]
 name = "mathlib"

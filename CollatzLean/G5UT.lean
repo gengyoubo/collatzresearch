@@ -82,12 +82,12 @@ theorem D_nonpos_iff (S R : ℕ) : (2 : ℝ) ^ S - 3 ^ R ≤ 0 ↔ lamSR S R ≤
   constructor
   · intro hD
     by_contra hl
-    push_neg at hl
+    push Not at hl
     have := h.mpr hl
     linarith
   · intro hl
     by_contra hD
-    push_neg at hD
+    push Not at hD
     have := h.mp hD
     linarith
 
@@ -179,7 +179,7 @@ theorem region4_iff {ε t : ℝ} (hε : 0 < ε) (ht : 0 < t) (u : ℝ) :
     linarith
   · intro h
     by_contra hc
-    push_neg at hc
+    push Not at hc
     rcases hc.lt_or_eq with hlt | heq
     · have := (region3_iff hε ht u).mp hlt
       linarith

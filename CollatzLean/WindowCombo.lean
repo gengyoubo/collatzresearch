@@ -108,7 +108,7 @@ theorem not_dvd_of_G_sq (w : ℕ → Bool) (k : ℕ) (z : ℤ)
       rw [sq] at h
       exact h
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h1 : ((2 : ℤ) ^ k - 3 ^ wOdd w k) * (2 ^ k - 3 ^ wOdd w k) ≤ |z| * |z| :=
       mul_le_mul hcon hcon hD'.le (abs_nonneg z)
     linarith
@@ -178,7 +178,7 @@ theorem no_cycle_window_rot (pre A B suf : ℕ → Bool) (m L n i : ℕ)
   have hj : 1 ≤ wOdd (appendW (m + L) (appendW m pre A) suf) (m + L + n) := by
     rw [wOdd_window]
     by_contra h
-    push_neg at h
+    push Not at h
     have hA0 : wOdd A L = 0 := by omega
     apply hz0
     rw [hz, wRem_eq_zero_of_wOdd_eq_zero A L hA0,
@@ -240,7 +240,7 @@ theorem no_cycle_window_combo (pre A suf : ℕ → Bool) (B : ℕ → ℕ → Bo
   have hj : 1 ≤ wOdd (appendW (m + L) (appendW m pre A) suf) (m + L + n) := by
     rw [wOdd_window]
     by_contra h
-    push_neg at h
+    push Not at h
     have hA0 : wOdd A L = 0 := by omega
     apply hz0
     rw [hz]

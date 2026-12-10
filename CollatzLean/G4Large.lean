@@ -103,7 +103,7 @@ theorem lg_five_le {R S p : ℕ} (hR : 1 ≤ R) (hlt : 3 ^ R < 2 ^ S) (hp : p.Pr
     (hpD : p ∣ 2 ^ S - 3 ^ R) : 5 ≤ p := by
   have hS := lg_one_le_S hlt
   by_contra h
-  push_neg at h
+  push Not at h
   have h2 := hp.two_le
   interval_cases p
   · exact lg_not_two_dvd hS hlt hpD
@@ -562,7 +562,7 @@ theorem exists_small_cross (Λ : AddSubgroup (ℤ × ℤ)) (hN : Λ.index ≠ 0)
   have hlt : Λ.index < d * (q + 1) := by rw [hq]; exact Nat.lt_mul_div_succ _ hd
   have hdq' : (d : ℤ) * (q : ℤ) ≤ (Λ.index : ℤ) := by exact_mod_cast hdq
   by_contra H
-  push_neg at H
+  push Not at H
   let f : Fin d × Fin (q + 1) → (ℤ × ℤ) ⧸ Λ := fun x =>
     QuotientAddGroup.mk ((((x.1 : ℕ) : ℤ)) • u₀ + (((x.2 : ℕ) : ℤ)) • e)
   have hf : Function.Injective f := by
@@ -695,7 +695,7 @@ theorem lattice_basis (Λ : AddSubgroup (ℤ × ℤ)) (hN : Λ.index ≠ 0) {u�
   have hcross_u : ∀ v, cross ((d : ℤ) • u₀) v = d * cross u₀ v := fun v => smul_cross u₀ v d
   have hu0 : u₀.1 ≠ 0 ∨ u₀.2 ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     rw [h.1, h.2] at hu₀
     simp at hu₀
   set u := (d : ℤ) • u₀ with hu_def
@@ -923,7 +923,7 @@ theorem index_large_of_CZ (hCZ : CorvajaZannier23) {c K : ℝ} (hc : 0 < c) (hK 
   obtain ⟨C, hC⟩ := hCZ (c / (2 * B)) hη
   refine ⟨⌈2 * |C| / c⌉₊ + 1, fun R S M hR hlt hS hMD hlog => ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   -- R 的大小
   have hR1 : 1 ≤ R := by omega
   have hRr : (1 : ℝ) ≤ R := by exact_mod_cast hR1
@@ -964,13 +964,13 @@ theorem index_large_of_CZ (hCZ : CorvajaZannier23) {c K : ℝ} (hc : 0 < c) (hK 
   have hgz : (0 : ℤ) < g := by exact_mod_cast hg
   have ha₀ : 0 ≤ a₀ := by
     by_contra h
-    push_neg at h
+    push Not at h
     have h1 : a₀ * (g : ℤ) < 0 := mul_neg_of_neg_of_pos h hgz
     have h2 : (0 : ℤ) ≤ R := Nat.cast_nonneg R
     linarith
   have hb₀ : 0 ≤ b₀ := by
     by_contra h
-    push_neg at h
+    push Not at h
     have h1 : b₀ * (g : ℤ) < 0 := mul_neg_of_neg_of_pos h hgz
     have h2 : (0 : ℤ) ≤ S := Nat.cast_nonneg S
     linarith

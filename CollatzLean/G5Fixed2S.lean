@@ -177,7 +177,7 @@ theorem lt_xc_iff {S : ℕ} {ε x : ℝ} (hε : 0 < ε) (hx : x < x0 S) :
       linarith
     · intro h
       by_contra hc
-      push_neg at hc
+      push Not at hc
       have := mul_le_mul_of_nonneg_right hc log3_pos.le
       linarith
   rw [key3, key1, key2]
@@ -201,7 +201,7 @@ theorem distS_lt_of_lt_xc {S : ℕ} {ε x : ℝ} (hε : 0 < ε) (hx : x < xc S �
 theorem le_distS_of_xc_le {S : ℕ} {M x : ℝ} (hM : 0 < M) (h1 : xc S M ≤ x) (h2 : x < x0 S) :
     M ≤ distS S x := by
   by_contra h
-  push_neg at h
+  push Not at h
   exact absurd ((lt_xc_iff hM h2).mpr h) (not_lt.mpr h1)
 
 /-- **唯一性**：dist_S(x) = ε（x < x₀）⇔ x = x_c(S, ε)。 -/
@@ -306,7 +306,7 @@ theorem linear_approx_poly {S : ℕ} (hS : 1 ≤ S) {k : ℝ} (hk : 0 < k) {R : 
     rw [sub_mul, div_mul_cancel₀ _ log3_pos.ne']
   have hRx : (R : ℝ) < xc S ((S : ℝ) ^ (-k)) := by
     by_contra h
-    push_neg at h
+    push Not at h
     have := mul_le_mul_of_nonneg_right h log3_pos.le
     linarith
   exact int_approx hε hRx

@@ -43,7 +43,7 @@ theorem wOdd_le_len (w : ℕ → Bool) : ∀ l, wOdd w l ≤ l
 
 theorem R_lt_k_of_pow {k R : ℕ} (h : 3 ^ R < 2 ^ k) : R < k := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have h1 : 2 ^ k ≤ 2 ^ R := Nat.pow_le_pow_right (by norm_num) hc
   have h2 : 2 ^ R ≤ 3 ^ R := Nat.pow_le_pow_left (by norm_num) R
   omega
@@ -217,7 +217,7 @@ theorem big_R_ineq {k R : ℕ} (hR : 1111 ≤ R) (hlt : 3 ^ R < 2 ^ k) :
     3 ^ k < (2 ^ k - 3 ^ R) ^ 2 := by
   have hk : 1761 ≤ k := by
     by_contra h
-    push_neg at h
+    push Not at h
     have h1 : 2 ^ k ≤ 2 ^ 1760 := Nat.pow_le_pow_right (by norm_num) (by omega)
     have h2 : 3 ^ 1111 ≤ 3 ^ R := Nat.pow_le_pow_right (by norm_num) hR
     have h3 : (2 : ℕ) ^ 1760 < 3 ^ 1111 := by decide +kernel
@@ -334,7 +334,7 @@ theorem main_ineq {k R : ℕ} (hlt : 3 ^ R < 2 ^ k) (h5 : 5 ≤ k)
     · rcases lt_or_ge R 1111 with hR | hR
       · have hR11 : 11 ≤ R := by
           by_contra h
-          push_neg at h
+          push Not at h
           have h1 : 3 ^ R ≤ 59049 := by
             calc 3 ^ R ≤ 3 ^ 10 := Nat.pow_le_pow_right (by norm_num) (by omega)
               _ = 59049 := by norm_num
@@ -348,13 +348,13 @@ theorem main_ineq {k R : ℕ} (hlt : 3 ^ R < 2 ^ k) (h5 : 5 ≤ k)
         have hs : s = k := by
           have a1 : k < s + 1 := by
             by_contra hc
-            push_neg at hc
+            push Not at hc
             have : 2 ^ (s + 1) ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) hc
             rw [pow_succ] at this
             omega
           have a2 : s < k + 1 := by
             by_contra hc
-            push_neg at hc
+            push Not at hc
             have : 2 ^ (k + 1) ≤ 2 ^ s := Nat.pow_le_pow_right (by norm_num) hc
             rw [pow_succ] at this
             omega
@@ -456,7 +456,7 @@ theorem not_dvd_of_swap_bound (w : ℕ → Bool) (k l : ℕ) (z : ℤ)
       rw [← pow_add]
       exact pow_le_pow_right₀ (by norm_num) (by omega)
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h1 : ((2 : ℤ) ^ k - 3 ^ wOdd w k) * (2 ^ k - 3 ^ wOdd w k) ≤ |z| * |z| :=
       mul_le_mul hcon hcon hD'.le (abs_nonneg z)
     have h2 : |z| * |z| < 3 ^ (l + 2) * 3 ^ (l + 2) := mul_self_lt_mul_self (abs_nonneg z) hzl

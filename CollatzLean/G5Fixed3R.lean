@@ -164,7 +164,7 @@ theorem yc_lt_iff {R : ℕ} {ε y : ℝ} (hε : 0 < ε) (hy : y0 R < y) :
       linarith
     · intro h
       by_contra hc
-      push_neg at hc
+      push Not at hc
       have := mul_le_mul_of_nonneg_right hc log2_pos.le
       linarith
   rw [key3, key1, key2]
@@ -188,7 +188,7 @@ theorem distR_lt_of_yc_lt {R : ℕ} {ε y : ℝ} (hε : 0 < ε) (hy : yc R ε < 
 theorem le_distR_of_le_yc {R : ℕ} {M y : ℝ} (hM : 0 < M) (h1 : y0 R < y) (h2 : y ≤ yc R M) :
     M ≤ distR R y := by
   by_contra h
-  push_neg at h
+  push Not at h
   exact absurd ((yc_lt_iff hM h1).mpr h) (not_lt.mpr h2)
 
 /-- **唯一性**：dist_R(y) = ε（y > y₀）⇔ y = y_c(R, ε)。 -/
@@ -270,13 +270,13 @@ theorem lt_xc_iff_yc_lt (R S : ℕ) (ε : ℝ) : (R : ℝ) < xc S ε ↔ yc R ε
   · intro h
     have := mul_lt_mul_of_pos_right h log3_pos
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have := mul_le_mul_of_nonneg_right hc log2_pos.le
     linarith
   · intro h
     have := mul_lt_mul_of_pos_right h log2_pos
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have := mul_le_mul_of_nonneg_right hc log3_pos.le
     linarith
 
@@ -303,7 +303,7 @@ theorem linear_approx_poly_3R {R : ℕ} (hR : 1 ≤ R) {k : ℝ} (hk : 0 < k) {S
     rw [add_mul, div_mul_cancel₀ _ log2_pos.ne']
   have hSy : yc R ((R : ℝ) ^ (-k)) < (S : ℝ) := by
     by_contra h
-    push_neg at h
+    push Not at h
     have := mul_le_mul_of_nonneg_right h log2_pos.le
     linarith
   exact int_approx_3R hε hSy

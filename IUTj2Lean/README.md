@@ -55,4 +55,4 @@ Kummer 理论、log-link 的竖直方向、Frobenioid、全局部分和阿基米
 本文件夹已接入上层 CollatzLean 项目：根目录 `lakefile.toml` 里加了
 `[[lean_lib]] name = "IUTj2Lean", srcDir = "IUTj2Lean"`，并加入 `defaultTargets`，
 所以 CollatzLean 的 GitHub Actions 会一起编译。本文件夹里自带的 `lakefile.toml`、
-`lake-manifest.json`、`.github/` 现在用不到。本地没有编译，以 CI 结果为准。
+`lake-manifest.json`、`.github/` 现在用不到。5 个文件已在 CI（run 48500732002）里全部编译通过。

@@ -371,3 +371,7 @@ open Collatz
 #print axioms Collatz.G3_1.G3_iff_localGlobal
 #print axioms Collatz.G3_1.card_sols_ge
 #print axioms Collatz.G3_1.cycle_cone
+#print axioms Collatz.CycleLength.cycle_R_ge
+#print axioms Collatz.CycleLength.cycle_length_ge_2pow20
+#print axioms Collatz.dvd_iff_theta_sum
+#print axioms Collatz.cycle_theta_zero_sum

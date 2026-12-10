@@ -369,3 +369,5 @@ open Collatz
 #print axioms Collatz.G3_1.G3_of_localGlobal
 #print axioms Collatz.G3_1.localGlobal_of_G3
 #print axioms Collatz.G3_1.G3_iff_localGlobal
+#print axioms Collatz.G3_1.card_sols_ge
+#print axioms Collatz.G3_1.cycle_cone

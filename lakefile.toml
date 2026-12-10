@@ -2,6 +2,7 @@ name = "CollatzLean"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["CollatzLean", "IUTj2Lean"]
+allowNonModules = true  # 关掉 “imports `Mathlib` ... consider adding `module`” 警告
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`

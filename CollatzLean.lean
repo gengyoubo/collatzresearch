@@ -53,3 +53,4 @@ import CollatzLean.G5Fixed3R
 import CollatzLean.G5Glue
 import CollatzLean.G5UT
 import CollatzLean.G4ABC
+import CollatzLean.G3_1

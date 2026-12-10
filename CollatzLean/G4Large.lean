@@ -271,9 +271,9 @@ theorem excessSmall_le_of_EG {C : ℝ} (hC0 : 0 < C)
   have hlogPR : 0 ≤ Real.log (P * R) := Real.log_nonneg (by nlinarith)
   have hK0 : 0 ≤ C * Real.log (P * R) := mul_nonneg hC0.le hlogPR
   unfold excessSmall
-  calc ∑ p ∈ (2 ^ S - 3 ^ R).primeFactors.filter (fun p => p ≤ P),
+  calc ∑ p ∈ (2 ^ S - 3 ^ R : ℕ).primeFactors.filter (fun p => p ≤ P),
         (((2 ^ S - 3 ^ R).factorization p : ℝ) - 1) * Real.log p
-      ≤ ∑ p ∈ (2 ^ S - 3 ^ R).primeFactors.filter (fun p => p ≤ P),
+      ≤ ∑ p ∈ (2 ^ S - 3 ^ R : ℕ).primeFactors.filter (fun p => p ≤ P),
           C * Real.log (P * R) * ((p : ℝ) / Real.log p) := by
         refine Finset.sum_le_sum fun p hp => ?_
         rw [Finset.mem_filter] at hp
@@ -435,7 +435,7 @@ def bigSqSet (P D : ℕ) : Finset ℕ :=
 def qL (P D : ℕ) : ℕ := ∏ p ∈ bigSqSet P D, p ^ (D.factorization p - 1)
 
 /-- 打包模数 M = q_L·rad(q_L)。 -/
-def packM (P D : ℕ) : ℕ := qL P D * UniqueFactorizationMonoid.radical (qL P D)
+noncomputable def packM (P D : ℕ) : ℕ := qL P D * UniqueFactorizationMonoid.radical (qL P D)
 
 theorem mem_bigSqSet {P D p : ℕ} :
     p ∈ bigSqSet P D ↔ (p ∈ D.primeFactors ∧ ¬ p ≤ P) ∧ 2 ≤ D.factorization p := by
@@ -588,7 +588,10 @@ theorem exists_small_cross (Λ : AddSubgroup (ℤ × ℤ)) (hN : Λ.index ≠ 0)
     · have hjeq : (j : ℕ) = (j' : ℕ) := by exact_mod_cast hjj
       rw [hjj, sub_self, zero_smul, add_zero] at hmem
       have h0 := hmin _ hmem (by omega) (by omega)
-      exact Prod.ext (Fin.ext (by omega)) (Fin.ext hjeq)
+      -- 先在 t、t' 上用 omega；直接对 Prod.ext 的目标用 omega 时，目标里是未化简的
+      -- `(t, j).1`，omega 把它当成和 t 无关的原子。
+      have ht0 : (t : ℕ) = (t' : ℕ) := by omega
+      exact Prod.ext (Fin.ext ht0) (Fin.ext hjeq)
     · exfalso
       have hmem' := Λ.neg_mem hmem
       have hc' : cross u₀ (-((((t' : ℕ) : ℤ) - ((t : ℕ) : ℤ)) • u₀ +
@@ -859,7 +862,7 @@ theorem numer_ne_zero {v : ℤ × ℤ} (hv : v ≠ 0) : numer v ≠ 0 := by
   have hr : v.1 = 0 := by
     have e1 : v.2.toNat = 0 := by omega
     have e2 : (-v.2).toNat = 0 := by omega
-    rw [e1, e2, pow_zero, pow_zero, one_mul, mul_one] at h'
+    rw [e1, e2, pow_zero, one_mul, mul_one] at h'
     have h3 : (-v.1).toNat = v.1.toNat := Nat.pow_right_injective (by norm_num : 2 ≤ 3) h'
     omega
   ext <;> simp [hr, hs]
@@ -907,6 +910,8 @@ def CorvajaZannier23 : Prop :=
   ∀ η : ℝ, 0 < η → ∃ C : ℝ, ∀ u w : ℤ × ℤ, cross u w ≠ 0 →
     Real.log (Int.gcd (numer u) (numer w)) ≤ η * ((max (l1 u) (l1 w) : ℕ) : ℝ) + C
 
+-- 证明很长、nlinarith 较多，整条定理共用一份心跳预算，默认的 200000 不够。
+set_option maxHeartbeats 1000000 in
 /-- **归约（一致形式）**：在 `CorvajaZannier23` 下，对任意 c > 0、K ≥ 0，存在 R₀，使得
 R ≥ R₀、3^R < 2^S、S ≤ 2R、M ∣ 2^S − 3^R、ln M ≥ cR 时，[ℤ² : Λ_M] > K·R²。 -/
 theorem index_large_of_CZ (hCZ : CorvajaZannier23) {c K : ℝ} (hc : 0 < c) (hK : 0 ≤ K) :
@@ -1060,16 +1065,23 @@ theorem index_large_of_CZ (hCZ : CorvajaZannier23) {c K : ℝ} (hc : 0 < c) (hK 
       nlinarith
     have h2 : 4 * ((sqn u : ℤ) : ℝ) * ((sqn w : ℤ) : ℝ) ≤
         4 * ((sqn u : ℤ) : ℝ) * ((9 / 4 + 8 * κ ^ 2) * R ^ 2) := by
-      nlinarith [hnormR, h1, p1, p2]
+      -- hnormR + p1 + 4·h1 + p2 的线性组合（单项式当原子），不需要 nlinarith。
+      linarith [hnormR, h1, p1, p2]
     exact le_of_mul_le_mul_left h2 (by linarith)
   have hlw : ((l1 w : ℕ) : ℝ) ≤ B * R := by
-    have h1 : ((l1 w : ℕ) : ℝ) ^ 2 ≤ (B * R) ^ 2 := by
-      have h3 : (9 / 2 + 16 * κ ^ 2) * R ^ 2 ≤ (B * R) ^ 2 := by
-        rw [hB]
-        nlinarith [mul_nonneg (sq_nonneg (R : ℝ)) (by linarith : (0 : ℝ) ≤ 9 / 2 + 24 * κ)]
-      nlinarith [hQw2, hQw]
-    have h0 : 0 ≤ B * R := by positivity
-    nlinarith [Nat.cast_nonneg (α := ℝ) (l1 w)]
+    have h3 : (9 / 2 + 16 * κ ^ 2) * R ^ 2 ≤ (B * R) ^ 2 := by
+      have hR2 : 0 ≤ (9 / 2 + 24 * κ) * (R : ℝ) ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
+      have e : (B * R) ^ 2 =
+          (9 / 2 + 16 * κ ^ 2) * R ^ 2 + (9 / 2 + 24 * κ) * (R : ℝ) ^ 2 := by
+        rw [hB]; ring
+      rw [e]; linarith
+    -- (l1 w)² ≤ 2·sqn w ≤ (9/2 + 16κ²)R² ≤ (BR)²
+    have h1 : ((l1 w : ℕ) : ℝ) ^ 2 ≤ (B * R) ^ 2 := by linarith [hQw2, hQw, h3]
+    have h0 : 0 ≤ B * R := mul_nonneg hB0.le (Nat.cast_nonneg R)
+    first
+      | exact (pow_le_pow_iff_left₀ (Nat.cast_nonneg _) h0 two_ne_zero).mp h1
+      | exact le_of_sq_le_sq h1 h0
+      | nlinarith [Nat.cast_nonneg (α := ℝ) (l1 w)]
   -- 代入 Corvaja–Zannier
   have hmax : ((max (l1 u) (l1 w) : ℕ) : ℝ) ≤ B * R := by
     rw [Nat.cast_max]

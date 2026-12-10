@@ -241,16 +241,26 @@ theorem big_R_ineq {k R : ℕ} (hR : 1111 ≤ R) (hlt : 3 ^ R < 2 ^ k) :
         rwa [abs_of_pos hpos] at this
       refine sq_lt_of_lam (by positivity) (by norm_num) hL ?_
       have hN := four_pow_big (k := k) (by omega)
-      -- 不用 exact_mod_cast：10 ^ 202 低于 exponentiation.threshold，
-      -- simp 会把它展开成 203 位的字面量，随后的定义等价检查会爆递归深度。
-      have hR' : (4 : ℝ) * 10 ^ 202 * 3 ^ k < 4 ^ k := by
-        have h := (Nat.cast_lt (α := ℝ)).mpr hN
-        rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, Nat.cast_pow,
-          Nat.cast_ofNat, Nat.cast_ofNat, Nat.cast_ofNat] at h
-        exact h
-      have e : (4 : ℝ) ^ k * (1 / 10 ^ 101) ^ 2 = 4 ^ k / 10 ^ 202 := by ring
-      rw [e, lt_div_iff₀ (by positivity)]
-      linarith only [hR']
+      -- 10 ^ 101、10 ^ 202 低于 exponentiation.threshold：simp/norm_cast 会把 ℕ 里的它们
+      -- 化成字面量，而 ℝ 里的不会，两者的定义等价检查会逐层展开幂、爆递归深度。
+      -- 所以先对一般的 M 证明，再代入 M = 10 ^ 101，全程不让策略看到这个大数。
+      have key : ∀ M : ℕ, 0 < M → 4 * M ^ 2 * 3 ^ k < 4 ^ k →
+          4 * (3 : ℝ) ^ k < 4 ^ k * (1 / (M : ℝ)) ^ 2 := by
+        intro M hM0 hM
+        have hMR : (0 : ℝ) < M := by exact_mod_cast hM0
+        have hM' : 4 * (M : ℝ) ^ 2 * 3 ^ k < 4 ^ k := by exact_mod_cast hM
+        rw [div_pow, one_pow, mul_one_div, lt_div_iff₀ (pow_pos hMR 2)]
+        calc 4 * (3 : ℝ) ^ k * (M : ℝ) ^ 2 = 4 * (M : ℝ) ^ 2 * 3 ^ k := by ring
+          _ < 4 ^ k := hM'
+      have hN' : 4 * (10 ^ 101) ^ 2 * 3 ^ k < 4 ^ k := by
+        rw [← pow_mul]; exact hN
+      have hc : ((10 ^ 101 : ℕ) : ℝ) = (10 : ℝ) ^ 101 := by
+        first
+          | exact (Nat.cast_pow 10 101).trans (congrArg (· ^ 101) Nat.cast_ofNat)
+          | rw [Nat.cast_pow, Nat.cast_ofNat]
+      have h := key (10 ^ 101) (by positivity) hN'
+      rw [hc] at h
+      exact h
     · -- R ≥ qBr′ ≥ 2³³⁴：|Λ| ≥ exp(−10¹²ν⁵)
       have hq334 : 2 ^ 334 ≤ Logs23.qBr' := by unfold Logs23.qBr'; decide +kernel
       have hR334 : 2 ^ 334 ≤ R := hq334.trans hq

@@ -365,3 +365,7 @@ open Collatz
 #print axioms Collatz.G4_iff_G4E
 #print axioms Collatz.G4E_of_G4A_G4B
 #print axioms Collatz.G4_of_G4A_G4B
+#print axioms Collatz.G3_1.localDensity_eq
+#print axioms Collatz.G3_1.G3_of_localGlobal
+#print axioms Collatz.G3_1.localGlobal_of_G3
+#print axioms Collatz.G3_1.G3_iff_localGlobal

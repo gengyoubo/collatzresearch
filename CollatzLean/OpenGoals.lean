@@ -14,7 +14,7 @@ import CollatzLean.Tree
 | G1 | `G1` | `G1 → NoDivergentOrbit`（`noDivergentOrbit_of_G1`） |
 | G2 | `G2` | `G2 → NoNontrivialCycle`；反方向 `G2_of_noNontrivialCycle` 与 `G2_iff_noNontrivialCycle` 在 `WordCycles.lean` |
 | G3 | `G3` | `G2 → G3`（`G3_of_G2`，G3 较弱） |
-| G4 | `G4` | 无（ABC 猜想 ⇒ G4，未形式化）；拆分 G4.A（Yu 型界 ⇒ 已证）、G4.B（未证）见 `G4Small.lean` |
+| G4 | `G4` | 无（ABC 猜想 ⇒ G4 见 `G4ABC.lean` 的 `G4_of_ABC`；Rhin 型下界下 G4 ⇔ 平方满部分 o(S)，`G4_iff_G4E`）；拆分 G4.A（Yu 型界 ⇒ 已证）、G4.B（未证）见 `G4Small.lean` |
 
 `NoNontrivialCycle ∧ NoDivergentOrbit ↔ CollatzConjecture` 见 `Cycles.lean`（`noCycle_and_noDiv_iff_conjecture`），
 所以 G1 ∧ G2 ⇒ 猜想。
@@ -120,7 +120,7 @@ theorem G3_of_G2 (h : G2) : G3 :=
 /-! ## G4：ABC 猜想的 Collatz 特殊形式
 
 取 a = 3^R、b = D = 2^S − 3^R、c = 2^S。R, S ≥ 1 时 D 是奇数且 3 ∤ D，所以
-rad(abc) = 6·rad(D)，ABC 猜想直接给出 G4（这一推导没有写进 Lean）。
+rad(abc) = 6·rad(D)，ABC 猜想直接给出 G4（`G4ABC.lean` 的 `G4_of_ABC`）。
 -/
 
 /-- G4：对任意 ε > 0，存在 K_ε > 0，使所有满足 3^R < 2^S ≤ (16/5)^R 的正整数 R、S 都有

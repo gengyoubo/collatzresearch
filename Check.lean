@@ -358,3 +358,10 @@ open Collatz
 #print axioms Collatz.G5.log_D_expansion
 #print axioms Collatz.G5.log_D_ge_of_rhin
 #print axioms Collatz.G5.log_D_ge_uncond
+#print axioms Collatz.rad_abc_dvd
+#print axioms Collatz.G4_of_ABC
+#print axioms Collatz.G4E_of_G4
+#print axioms Collatz.G4_of_G4E
+#print axioms Collatz.G4_iff_G4E
+#print axioms Collatz.G4E_of_G4A_G4B
+#print axioms Collatz.G4_of_G4A_G4B

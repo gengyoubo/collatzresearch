@@ -315,7 +315,7 @@ theorem T1_eq_none_iff (s r x : ℝ) : T1 s r x = none ↔ s0 s ≤ x ∧ x ≤ 
   by_cases h1 : x < s0 s
   · rw [if_pos h1]
     constructor
-    · intro h; exact Option.noConfusion h
+    · intro h; cases h
     · intro h; exact absurd h.1 (not_le.mpr h1)
   · rw [if_neg h1]
     by_cases h2 : x ≤ r0 r
@@ -323,7 +323,7 @@ theorem T1_eq_none_iff (s r x : ℝ) : T1 s r x = none ↔ s0 s ≤ x ∧ x ≤ 
       exact ⟨fun _ => ⟨not_lt.mp h1, h2⟩, fun _ => rfl⟩
     · rw [if_neg h2]
       constructor
-      · intro h; exact Option.noConfusion h
+      · intro h; cases h
       · intro h; exact absurd h.2 h2
 
 /-- **F₁ 恰好在 [S₀, R₀] 上未定义**（与 T₁ 相同）。 -/
@@ -335,13 +335,13 @@ theorem F1_eq_none_iff {s r ε : ℝ} (hε : 0 < ε) (x : ℝ) :
   by_cases h1 : x < sc s ε
   · rw [if_pos h1]
     constructor
-    · intro h; exact Option.noConfusion h
+    · intro h; cases h
     · intro h; exact absurd (h1.trans hsc) (not_lt.mpr h.1)
   · rw [if_neg h1]
     by_cases h2 : x < s0 s
     · rw [if_pos h2]
       constructor
-      · intro h; exact Option.noConfusion h
+      · intro h; cases h
       · intro h; exact absurd h2 (not_lt.mpr h.1)
     · rw [if_neg h2]
       by_cases h3 : x ≤ r0 r
@@ -351,11 +351,11 @@ theorem F1_eq_none_iff {s r ε : ℝ} (hε : 0 < ε) (x : ℝ) :
         by_cases h4 : x ≤ rc r ε
         · rw [if_pos h4]
           constructor
-          · intro h; exact Option.noConfusion h
+          · intro h; cases h
           · intro h; exact absurd h.2 h3
         · rw [if_neg h4]
           constructor
-          · intro h; exact Option.noConfusion h
+          · intro h; cases h
           · intro h; exact absurd h.2 h3
 
 /-- **F₁ 是 T₁ 的 ε–近似**：两者都有定义时 0 ≤ F₁ − T₁ < ε。 -/
@@ -379,7 +379,7 @@ theorem F1_approx {s r ε : ℝ} (hε : 0 < ε) {x v w : ℝ}
       exact ⟨le_refl 0, hε⟩
     · by_cases h3 : x ≤ r0 r
       · rw [F1, if_neg h1, if_neg h2, if_pos h3] at hv
-        exact Option.noConfusion hv
+        cases hv
       · rw [T1, if_neg h2, if_neg h3] at hw
         by_cases h4 : x ≤ rc r ε
         · rw [F1, if_neg h1, if_neg h2, if_neg h3, if_pos h4] at hv

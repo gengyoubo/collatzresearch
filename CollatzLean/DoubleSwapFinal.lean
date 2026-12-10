@@ -241,11 +241,16 @@ theorem big_R_ineq {k R : ℕ} (hR : 1111 ≤ R) (hlt : 3 ^ R < 2 ^ k) :
         rwa [abs_of_pos hpos] at this
       refine sq_lt_of_lam (by positivity) (by norm_num) hL ?_
       have hN := four_pow_big (k := k) (by omega)
-      have hR' : (4 : ℝ) * 10 ^ 202 * 3 ^ k < 4 ^ k := by exact_mod_cast hN
+      -- 不用 exact_mod_cast：10 ^ 202 低于 exponentiation.threshold，
+      -- simp 会把它展开成 203 位的字面量，随后的定义等价检查会爆递归深度。
+      have hR' : (4 : ℝ) * 10 ^ 202 * 3 ^ k < 4 ^ k := by
+        have h := (Nat.cast_lt (α := ℝ)).mpr hN
+        rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, Nat.cast_pow,
+          Nat.cast_ofNat, Nat.cast_ofNat, Nat.cast_ofNat] at h
+        exact h
       have e : (4 : ℝ) ^ k * (1 / 10 ^ 101) ^ 2 = 4 ^ k / 10 ^ 202 := by ring
       rw [e, lt_div_iff₀ (by positivity)]
-      calc (4 : ℝ) * 3 ^ k * 10 ^ 202 = 4 * 10 ^ 202 * 3 ^ k := by ring
-        _ < 4 ^ k := hR'
+      linarith only [hR']
     · -- R ≥ qBr′ ≥ 2³³⁴：|Λ| ≥ exp(−10¹²ν⁵)
       have hq334 : 2 ^ 334 ≤ Logs23.qBr' := by unfold Logs23.qBr'; decide +kernel
       have hR334 : 2 ^ 334 ≤ R := hq334.trans hq
@@ -279,7 +284,7 @@ theorem big_R_ineq {k R : ℕ} (hR : 1111 ≤ R) (hlt : 3 ^ R < 2 ^ k) :
       have e4' : Real.exp (Real.log 4) = 4 := Real.exp_log (by norm_num)
       have esq : Real.exp (-M) ^ 2 = Real.exp (-M + -M) := by rw [sq, Real.exp_add]
       have hl4 : Real.log 4 = 2 * Real.log 2 := by
-        have h := Real.log_pow 2 (2 : ℝ)
+        have h := Real.log_pow (2 : ℝ) 2
         have e : ((2 : ℝ) ^ 2) = 4 := by norm_num
         rw [e] at h
         exact_mod_cast h

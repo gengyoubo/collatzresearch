@@ -153,14 +153,14 @@ theorem bridge_zmod {R S a b : ℕ} (hR : 1 ≤ R) (hD : 3 ^ R < 2 ^ S) (hab : a
 /-! ## 商环 B = ℤ[X]/(X^R − 2, X^S − 3) 与同构 B ≃ ℤ/D -/
 
 /-- 理想 (X^R − 2, X^S − 3)。 -/
-def bridgeIdeal (R S : ℕ) : Ideal (Polynomial ℤ) :=
+noncomputable def bridgeIdeal (R S : ℕ) : Ideal (Polynomial ℤ) :=
   Ideal.span {Polynomial.X ^ R - 2, Polynomial.X ^ S - 3}
 
 /-- B = ℤ[X]/(X^R − 2, X^S − 3)。 -/
 abbrev BridgeRing (R S : ℕ) := Polynomial ℤ ⧸ bridgeIdeal R S
 
 /-- θ = X 在 B 中的像。 -/
-def bridgeTheta (R S : ℕ) : BridgeRing R S := Ideal.Quotient.mk (bridgeIdeal R S) Polynomial.X
+noncomputable def bridgeTheta (R S : ℕ) : BridgeRing R S := Ideal.Quotient.mk (bridgeIdeal R S) Polynomial.X
 
 theorem bridgeTheta_pow_R (R S : ℕ) : bridgeTheta R S ^ R = 2 := by
   have h : (Polynomial.X ^ R - 2 : Polynomial ℤ) ∈ bridgeIdeal R S :=
@@ -168,7 +168,8 @@ theorem bridgeTheta_pow_R (R S : ℕ) : bridgeTheta R S ^ R = 2 := by
   have h' : Ideal.Quotient.mk (bridgeIdeal R S) (Polynomial.X ^ R) =
       Ideal.Quotient.mk (bridgeIdeal R S) 2 := Ideal.Quotient.eq.mpr h
   unfold bridgeTheta
-  simpa using h'
+  -- simp 不会把 mk 2 化成 2，手动用 map_pow / map_ofNat。
+  rw [← map_pow, h', map_ofNat]
 
 theorem bridgeTheta_pow_S (R S : ℕ) : bridgeTheta R S ^ S = 3 := by
   have h : (Polynomial.X ^ S - 3 : Polynomial ℤ) ∈ bridgeIdeal R S :=
@@ -176,7 +177,8 @@ theorem bridgeTheta_pow_S (R S : ℕ) : bridgeTheta R S ^ S = 3 := by
   have h' : Ideal.Quotient.mk (bridgeIdeal R S) (Polynomial.X ^ S) =
       Ideal.Quotient.mk (bridgeIdeal R S) 3 := Ideal.Quotient.eq.mpr h
   unfold bridgeTheta
-  simpa using h'
+  -- simp 不会把 mk 3 化成 3，手动用 map_pow / map_ofNat。
+  rw [← map_pow, h', map_ofNat]
 
 /-- 第一步在 B 中：D = 0。 -/
 theorem bridgeD_cast_zero {R S : ℕ} (hD : 3 ^ R < 2 ^ S) :

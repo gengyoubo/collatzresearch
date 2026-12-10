@@ -24,7 +24,7 @@ theorem six_mul_sum_sq (m : ℕ) :
   | zero => simp
   | succ n ih =>
     rw [sum_range_succ]
-    first | linarith [ih] | nlinarith [ih]
+    linarith [ih]
 
 /-- 12 · Σ_{j=1}^{m} j² = m · ℓ · (ℓ + 1)，其中 ℓ = 2m + 1。 -/
 theorem twelve_mul_sum_sq (m : ℕ) :

@@ -16,7 +16,7 @@ G4 在数学上等价于 E(D) = o(R)（还要用阿基米德的 Baker 下界 Λ 
   比这里的形式更强。Mathlib 没有 p 进对数线性型理论，所以只能作为假设，处理方式同 `RhinBound`。）
 * `excessSmall_le`：Yu 型界 ⇒ E_small ≤ C·P²·ln P·(1 + ln²S)（显式，无渐近）。
 * `G4A θ`：截断 P ≤ R^θ 时 E_small = o(R)，对 S ≤ 2R 一致。
-* `g4A_of_yu`：**Yu 型界 ∧ θ < 1/2 ⇒ G4A θ**。
+* `g4A_of_yu`：**Yu 型界 ∧ 0 ≤ θ < 1/2 ⇒ G4A θ**。
   证明：取 s = (1 − 2θ)/4，用 ln x ≤ x^s/s 得 E_small ≤ (5C/s³)·R^{1−s}。
 * `G4B θ`：大质数部分 E_large = o(R)。**未证**：对这一族数，它和 abc 同样困难。
 * `excessSmall_add_excessLarge`：两部分之和是 E(D)；`excess_le_of_G4A_G4B`：G4.A ∧ G4.B ⇒ E(D) = o(R)。
@@ -125,7 +125,7 @@ theorem excess_le_of_G4A_G4B {θ : ℝ} (hA : G4A θ) (hB : G4B θ) :
 
 /-- **Yu 型界 ⇒ G4.A**（θ < 1/2）。取 s = (1 − 2θ)/4：
 ln P ≤ ln R ≤ R^s/s，ln S ≤ ln 2R ≤ 2R^s/s，P² ≤ R^{2θ}，于是 E_small ≤ (5C/s³)·R^{1−s}。 -/
-theorem g4A_of_yu {C θ : ℝ} (hC : YuBound C) (hθ : θ < 1 / 2) : G4A θ := by
+theorem g4A_of_yu {C θ : ℝ} (hC : YuBound C) (hθ0 : 0 ≤ θ) (hθ : θ < 1 / 2) : G4A θ := by
   have hC0 : 0 ≤ C := hC.1
   obtain ⟨s, hs⟩ : ∃ s : ℝ, s = (1 - 2 * θ) / 4 := ⟨_, rfl⟩
   have hs0 : 0 < s := by rw [hs]; linarith

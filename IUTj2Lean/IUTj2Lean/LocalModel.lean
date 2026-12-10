@@ -96,9 +96,7 @@ def qRegion (C : Column) : Lvl := C.Q
 theorem thetaRegion_eq (C : Column) (j : ℕ) :
     thetaRegion C j = (j : ℤ) ^ 2 * C.Q + j * C.s := by
   unfold thetaRegion scale tensor packet
-  first
-    | rw [List.sum_replicate_int]; ring
-    | rw [List.sum_replicate, nsmul_eq_mul]; ring
+  rw [List.sum_replicate_int]; ring
 
 /-! ## Ind1、Ind2 -/
 
@@ -119,7 +117,7 @@ def IndOp.act (g : IndOp) (l : List Lvl) : List Lvl :=
 theorem IndOp.tensor_act (g : IndOp) (l : List Lvl) : tensor (g.act l) = tensor l := by
   unfold IndOp.act tensor scale
   rw [g.unit_spec]
-  simp only [add_zero, List.map_id', List.map_id_fun', id_eq, List.map_id]
+  simp only [add_zero, List.map_id']
   exact (g.perm_spec l).sum_eq
 
 /-- 恒等操作。 -/
@@ -203,7 +201,7 @@ theorem needed_fails (s : ℤ) (j : ℕ) (hj : 2 ≤ j) :
   refine ⟨⟨s * s + 1, s, hQ⟩, rfl, ?_⟩
   rw [needed_iff_bound]
   show ¬ (((j : ℤ) ^ 2 - 1) * (s * s + 1) ≤ j * (-s))
-  push_neg
+  push Not
   have hJ : (2 : ℤ) ≤ j := by exact_mod_cast hj
   have h1 : (0 : ℤ) < s * s + s + 1 := by nlinarith [mul_self_nonneg (2 * s + 1)]
   have h2 : (j : ℤ) ≤ (j : ℤ) ^ 2 - 1 := by nlinarith

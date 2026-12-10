@@ -15,6 +15,7 @@
 | `ScholzeStix.lean` | 保留 j² 得到非平凡界；去掉 j² 不等式对任意 Q 成立 | SS (1.4)–(1.6) |
 | `Link.lean` | 保持赋值的映射不能把 q^(j²) 送到 q；ℕ 生成元对应唯一；只依赖链接数据的度数函数看不见 j²；SS 交换图 | 望月 Rpt2018 (LbΘ)；SS §2.1.6–2.2；望月 (C11)(C12)(C14) |
 | `Multiradial.lean` | 望月 (Smm) 模型；争议归结为一个系数 c；共有数据迫使 c = 1；望月主张写成假设；LVEx | 望月 Rpt2018 (Smm)、§12 (LVEx)；(C17)(C18) |
+| `LocalModel.lean` | 单个坏素数上的“层级模型”：log-shell、张量包、Θ-pilot / q-pilot 区域；Ind1（重排因子）、Ind2（乘单位）、Ind3（上半相容）；定理 3.11 的局部版本；推论 3.12 所需包含 | IUT III 定理 3.11、推论 3.12 Step (xi)；SS §2.2 |
 
 ## 主要结论
 
@@ -33,12 +34,25 @@
 8. **`Multiradial.MochizukiClaim`**：望月的主张（额外数据经 Kummer 理论给出 c = W）
    被写成一个**未证明的假设**。`bound_from_claim` 说明：接受它，就得到非平凡的界。
 
+9. **`LocalModel.thm311_local`**：局部层级模型里定理 3.11 成立：Θ-pilot 的多径表示在
+   Ind1、Ind2 下层级不变，对数体积为 −(j²Q + j·s)。
+10. **`LocalModel.needed_iff_bound`**：推论 3.12 需要“经 Θ-link 送来的对象落在多径表示的
+    全纯包里”，这恰好等价于 (j² − 1)·Q ≤ j·(−s)，即高度上界本身。
+11. **`LocalModel.needed_fails`**：对任意 log-shell 层级，都有一列满足定理 3.11 的全部结构，
+    但所需包含不成立。**在这个模型里，定理 3.11 加 Ind1–Ind3 推不出推论 3.12。**
+12. **`LocalModel.ind3OnLink_iff`**：把 Ind3 也用到经 Θ-link 送来的对象上（望月的读法），
+    这条公理恰好等价于高度上界，不是独立的原理。
+
 ## 没有做到的
 
-`MochizukiClaim` 是否对 IUT 的实际构造成立，需要形式化定理 3.11 的多径表示和三种不确定性
-Ind1–Ind3。这需要远阿贝尔几何、tempered 基本群、Frobenioid 等，目前 Mathlib 里没有。
+`LocalModel` 是层级模型，不是 IUT 的真正形式化：没有 étale theta 函数的重建、
+Kummer 理论、log-link 的竖直方向、Frobenioid、全局部分和阿基米德位。
+望月会说模型把两列放到同一种层级上比较，等于混同了两边的环结构。
+真正形式化定理 3.11 需要远阿贝尔几何、tempered 基本群、Frobenioid 等，目前 Mathlib 里没有。
 
 ## 编译
 
-和 CollatzLean 一样，用 GitHub Actions（`.github/workflows/lean_action_ci.yml`）编译，
-Mathlib 版本 `v4.37.0-rc1`。本地没有编译，以 CI 结果为准。
+本文件夹已接入上层 CollatzLean 项目：根目录 `lakefile.toml` 里加了
+`[[lean_lib]] name = "IUTj2Lean", srcDir = "IUTj2Lean"`，并加入 `defaultTargets`，
+所以 CollatzLean 的 GitHub Actions 会一起编译。本文件夹里自带的 `lakefile.toml`、
+`lake-manifest.json`、`.github/` 现在用不到。本地没有编译，以 CI 结果为准。

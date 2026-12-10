@@ -1,0 +1,21 @@
+# 独立的 Lake 项目，钉在 lana-agents/iut 用的 Lean 4.32 / Mathlib v4.32.0 上。
+# 一个 Lake 工作区只能有一套 Lean + Mathlib 版本，所以它不能并进根目录（4.37-rc1）的项目，
+# 也不能 import CollatzLean / IUTj2Lean。CI 里由单独的 job 编译。
+name = "IUTLana"
+version = "0.1.0"
+defaultTargets = ["IUTLana"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# lana-agents/iut 的 main（2026-12-06）。它的其余依赖（mathlib 等十几个包）按它自己的
+# lake-manifest.json 解析，见本目录的 lake-manifest.json。
+[[require]]
+name = "iut"
+git = "https://github.com/lana-agents/iut"
+rev = "a6f2bedbcec772a606d3d902039cd6e7cba76b15"
+
+[[lean_lib]]
+name = "IUTLana"

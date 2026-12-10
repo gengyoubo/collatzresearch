@@ -50,6 +50,29 @@ Kummer 理论、log-link 的竖直方向、Frobenioid、全局部分和阿基米
 望月会说模型把两列放到同一种层级上比较，等于混同了两边的环结构。
 真正形式化定理 3.11 需要远阿贝尔几何、tempered 基本群、Frobenioid 等，目前 Mathlib 里没有。
 
+## 与 lana-agents/iut 的对照
+
+[lana-agents/iut](https://github.com/lana-agents/iut)（Lean 4.32，约 765 个文件，Apache-2.0）
+从 Mathlib 搭出数域、位、Tate 参数、log-shell、hull、procession 等对象，比这里忠实得多，
+但在推论 3.12 这一步上得到的是同一个结构性结论：
+
+| 内容 | lana-agents/iut | 本文件夹 |
+|---|---|---|
+| 推论 3.12 | `Corollary312Variant`：`lhs ≤ rhs`（−abs(log q) ≤ Θ-pilot hull 的 log-volume） | `Cor312` / `NeededContainment` |
+| j² 因子 | `qroot ^ (i+1)^2`，平均值 `sFactor = Σj²/n` | `thetaRegion`（j²·Q），`avg_sq` |
+| SS 不等式 | `SSIneq`：`(sFactor − 1)·abs(log q) ≤ logVol(hull(vcI))` | `needed_iff_bound`：`(j²−1)·Q ≤ j·(−s)`；`cor312_iff` |
+| step (xi) ⇔ SS 不等式 | `xi_iff_ss`、`Thm311Package.xi_iff` | `ind3OnLink_iff` |
+| 定理 3.11 成立而 step (xi) 不成立 | `exists_package_not_xi`（ℓ=7, log q=14, V=1） | `needed_fails`（Q = s²+1） |
+| 推论 3.12 ⇒ 经典 abc | 已证（条件定理 `classicalABC_of_variant`） | 只到高度界形状（`with_j2_bound`） |
+
+主要差别：
+- 他们的 step (xi) 是"在不确定性轨道里存在一个选择 S，使 q-pilot 的体积被取到"（LANA 报告的 (9-1)），
+  这里是直接包含关系；在 Ind3 能取遍所有体积的假设下两者等价。
+- 他们区分"指定标签 j"（variant）和"所有标签"（literal）两种读法，这里没区分。
+- 这里另有望月玩具模型（`smm`）、"只看共享数据 ⇒ c = 1"（`shared_forces_c_eq_one`）和 LVEx，他们没有对应部分。
+
+两边都没有推翻 IUT：真实的 IUT 数据是否满足 SS 不等式（即 (9-1)）仍未解决。
+
 ## 编译
 
 本文件夹已接入上层 CollatzLean 项目：根目录 `lakefile.toml` 里加了

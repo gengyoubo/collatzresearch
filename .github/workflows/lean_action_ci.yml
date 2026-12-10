@@ -15,3 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+
+  # IUTLana/ 是独立的 Lake 项目（Lean 4.32，依赖 lana-agents/iut），版本和上面的不同，单独编译。
+  iutlana:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: IUTLana

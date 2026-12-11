@@ -57,3 +57,4 @@ import CollatzLean.G3_1
 import CollatzLean.CycleLength
 import CollatzLean.ThetaZeroSum
 import CollatzLean.BlockCycles
+import CollatzLean.LatticeGcd

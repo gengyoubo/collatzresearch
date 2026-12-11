@@ -378,3 +378,6 @@ open Collatz
 #print axioms Collatz.BlockCycles.cycle_block_bound
 #print axioms Collatz.BlockCycles.mcycle_R_ge
 #print axioms Collatz.BlockCycles.no_one_cycle
+#print axioms Collatz.LatticeGcd.pow_det_eq_one
+#print axioms Collatz.LatticeGcd.gcd_dvd_pow_sub_one
+#print axioms Collatz.LatticeGcd.gcd_eq_one_of_det_one

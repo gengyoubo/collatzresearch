@@ -184,3 +184,39 @@ for m in range(80, 93):
 say(f"  第一个不够的 m：{first_bad}")
 with open("mcycle91_summary.txt", "w", encoding="utf-8") as fh:
     fh.write("\n".join(out) + "\n")
+
+
+# ===== 勘误后的 Theorem 21（Hercher 2026 勘误补上了窗口内的界）=====
+# 一般情形用 (97(m−m₂)+73)/(54X0)，m₂ = m−1 用 3/X0，m₂ = m 没有 X0 项。
+def eps_corrigendum(K, m):
+    best = mp.mpf(97 * m + 73) / (54 * X0) / (3 * LN2)
+    for m2 in range(1, m + 1):
+        if (delta ** m2 - 1) / (delta - 1) * mp.log(mp.mpf(162) / 97 * X0) / LN2 > mp.mpf(m2) / m * K:
+            break
+        v = mp.mpf(m2) / m * K * (delta - 1) / (delta ** m2 - 1)
+        A = mp.mpf(2) ** v - 1
+        if m2 == m:
+            outside = 0
+        elif m2 == m - 1:
+            outside = 3 / X0
+        else:
+            outside = mp.mpf(97 * (m - m2) + 73) / (54 * X0)
+        inner = outside + 3 / A + 3 * (m2 - 1) / A ** delta
+        best = min(best, inner / (3 * LN2))
+    return best
+
+
+say("== 勘误后的 Theorem 21（含 m₂ = m−1、m 的特殊情形）==")
+first_bad = None
+for m in range(1, 93):
+    K, hist = bootstrap(m, eps_corrigendum)
+    U = 1.4784 * m * float(delta) ** m
+    if K <= U and first_bad is None:
+        first_bad = m
+    if m >= 85 or K <= U:
+        say(f"  m = {m:2d}: K ≥ {float(K):.3e}，上界 {U:.3e}，{'矛盾 ✓' if K > U else '不够 ✗'}")
+say(f"  第一个不够的 m：{first_bad}")
+K, hist = bootstrap(91, eps_corrigendum)
+say("  m = 91 的自举过程：" + " → ".join(f"{float(k):.3g}" for k, _, _ in hist) + f" → {float(K):.3g}")
+with open("mcycle91_summary.txt", "w", encoding="utf-8") as fh:
+    fh.write("\n".join(out) + "\n")

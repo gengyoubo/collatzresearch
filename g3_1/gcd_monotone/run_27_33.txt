@@ -1,0 +1,133 @@
+monotone-lattice gcd experiment, threads = 16
+S=27 R=17 N=    8436285 (aperiodic 8436285) D=      5077565 = 5·71·14303
+   cycles(G=D): mono 0 (N/D=1.661e0)   ctrl 2 / 8436288 (exp 1.661e0)
+   max G: mono 1015513 (log_D 0.896)   ctrl 5077565 (log_D 1.000)   model≈5077565 (log_D 1.000)
+   P(G≥√D): mono 7.361e-5   ctrl 7.361e-5   model 6.992e-5
+   p | c, ratio·p (mono/ctrl): 5:0.982/1.000  71:0.968/1.000  14303:1.053/1.053
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 527259 sampled (min log_D Δ' = 0.000)   [279.0ms]
+S=27 R=16 N=   13037895 (aperiodic 13037895) D=     91171007 = 257·354751
+   cycles(G=D): mono 0 (N/D=1.430e-1)   ctrl 0 / 13037904 (exp 1.430e-1)
+   max G: mono 354751 (log_D 0.697)   ctrl 354751 (log_D 0.697)   model≈354751 (log_D 0.697)
+   P(G≥√D): mono 4.142e-6   ctrl 1.994e-6   model 2.819e-6
+   p | c, ratio·p (mono/ctrl): 257:0.998/0.995  354751:1.469/0.707
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 814860 sampled (min log_D Δ' = 0.000)   [442.3ms]
+S=27 R=15 N=   17383860 (aperiodic 17383734) D=    119868821 = 43^2·241·269
+   cycles(G=D): mono 0 (N/D=1.450e-1)   ctrl 0 / 17383872 (exp 1.450e-1)
+   max G: mono 445609 (log_D 0.699)   ctrl 2787647 (log_D 0.798)   model≈2787647 (log_D 0.798)
+   P(G≥√D): mono 1.072e-4   ctrl 1.019e-4   model 1.038e-4
+   p | c, ratio·p (mono/ctrl): 43:0.987/1.002  241:0.996/0.997  269:0.992/1.001
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 1086474 sampled (min log_D Δ' = 0.000)   [605.6ms]
+S=28 R=17 N=   21474180 (aperiodic 21474180) D=    139295293 = 419·332447
+   cycles(G=D): mono 0 (N/D=1.542e-1)   ctrl 0 / 20000016 (exp 1.436e-1)
+   max G: mono 332447 (log_D 0.678)   ctrl 332447 (log_D 0.678)   model≈332447 (log_D 0.678)
+   P(G≥√D): mono 1.304e-6   ctrl 3.300e-6   model 3.008e-6
+   p | c, ratio·p (mono/ctrl): 419:0.992/1.000  332447:0.433/1.097
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 1342128 sampled (min log_D Δ' = 0.000)   [705.2ms]
+S=28 R=16 N=   30421755 (aperiodic 30418752) D=    225388735 = 5·11·13·19·47·353
+   cycles(G=D): mono 0 (N/D=1.350e-1)   ctrl 0 / 20000016 (exp 8.874e-2)
+   max G: mono 4795505 (log_D 0.800)   ctrl 17337595 (log_D 0.867)   model≈20489885 (log_D 0.875)
+   P(G≥√D): mono 2.679e-4   ctrl 2.807e-4   model 2.777e-4
+   p | c, ratio·p (mono/ctrl): 5:1.010/1.000  11:1.000/1.002  13:0.998/0.998  19:1.000/1.000  47:0.999/0.997  353:0.987/1.007
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 1901165 sampled (min log_D Δ' = 0.000)   [953.6ms]
+S=28 R=15 N=   37442160 (aperiodic 37442160) D=    254086549 = 3323·76463
+   cycles(G=D): mono 0 (N/D=1.474e-1)   ctrl 0 / 20000016 (exp 7.871e-2)
+   max G: mono 76463 (log_D 0.581)   ctrl 76463 (log_D 0.581)   model≈76463 (log_D 0.581)
+   P(G≥√D): mono 1.421e-5   ctrl 1.255e-5   model 1.308e-5
+   p | c, ratio·p (mono/ctrl): 3323:0.974/1.015  76463:1.086/0.960
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 2340127 sampled (min log_D Δ' = 0.000)   [970.4ms]
+S=29 R=18 N=   34597290 (aperiodic 34597290) D=    149450423 = 137·1090879
+   cycles(G=D): mono 0 (N/D=2.315e-1)   ctrl 0 / 20000016 (exp 1.338e-1)
+   max G: mono 1090879 (log_D 0.739)   ctrl 1090879 (log_D 0.739)   model≈1090879 (log_D 0.739)
+   P(G≥√D): mono 2.515e-6   ctrl 7.000e-7   model 9.167e-7
+   p | c, ratio·p (mono/ctrl): 137:0.996/1.002  1090879:2.743/0.764
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 2162323 sampled (min log_D Δ' = 0.000)   [958.2ms]
+S=29 R=17 N=   51895935 (aperiodic 51895935) D=    407730749 = 29·53·265277
+   cycles(G=D): mono 0 (N/D=1.273e-1)   ctrl 0 / 20000016 (exp 4.905e-2)
+   max G: mono 7693033 (log_D 0.800)   ctrl 14059681 (log_D 0.830)   model≈14059681 (log_D 0.830)
+   P(G≥√D): mono 6.147e-6   ctrl 3.400e-6   model 3.770e-6
+   p | c, ratio·p (mono/ctrl): 29:0.999/1.001  53:0.999/0.999  265277:1.631/0.902
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 3243488 sampled (min log_D Δ' = 0.000)   [1.4s]
+S=29 R=16 N=   67863915 (aperiodic 67863915) D=    493824191 = 7·23·3067231
+   cycles(G=D): mono 0 (N/D=1.374e-1)   ctrl 0 / 20000016 (exp 4.050e-2)
+   max G: mono 3067231 (log_D 0.746)   ctrl 21470617 (log_D 0.843)   model≈21470617 (log_D 0.843)
+   P(G≥√D): mono 4.273e-7   ctrl 3.500e-7   model 3.260e-7
+   p | c, ratio·p (mono/ctrl): 7:1.000/1.000  23:1.000/1.001  3067231:1.311/1.074
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 4241486 sampled (min log_D Δ' = 0.000)   [1.6s]
+S=30 R=18 N=   86493225 (aperiodic 86488020) D=    686321335 = 5·7·59·127·2617
+   cycles(G=D): mono 0 (N/D=1.260e-1)   ctrl 0 / 20000016 (exp 2.914e-2)
+   max G: mono 2326513 (log_D 0.720)   ctrl 137264267 (log_D 0.921)   model≈19609181 (log_D 0.825)
+   P(G≥√D): mono 4.787e-5   ctrl 6.335e-5   model 6.201e-5
+   p | c, ratio·p (mono/ctrl): 5:1.008/1.000  7:1.000/1.001  59:0.997/0.998  127:0.995/1.004  2617:1.014/1.021
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 5405495 sampled (min log_D Δ' = 0.000)   [2.1s]
+S=30 R=17 N=  119759850 (aperiodic 119759850) D=    944601661 = 944601661
+   cycles(G=D): mono 0 (N/D=1.268e-1)   ctrl 0 / 20000016 (exp 2.117e-2)
+   max G: mono 1 (log_D 0.000)   ctrl 1 (log_D 0.000)   model≈1 (log_D 0.000)
+   P(G≥√D): mono 0.000e0   ctrl 0.000e0   model 1.059e-9
+   p | c, ratio·p (mono/ctrl): 944601661:0.000/0.000
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 7484982 sampled (min log_D Δ' = 0.000)   [2.6s]
+S=30 R=16 N=  145422675 (aperiodic 145416240) D=   1030695103 = 67·73·359·587
+   cycles(G=D): mono 0 (N/D=1.411e-1)   ctrl 0 / 20000016 (exp 1.940e-2)
+   max G: mono 15383509 (log_D 0.797)   ctrl 15383509 (log_D 0.797)   model≈15383509 (log_D 0.797)
+   P(G≥√D): mono 4.497e-5   ctrl 5.725e-5   model 5.359e-5
+   p | c, ratio·p (mono/ctrl): 67:0.997/0.999  73:1.009/1.002  359:1.001/1.007  587:0.985/0.997
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 9088509 sampled (min log_D Δ' = 0.000)   [3.3s]
+S=31 R=19 N=  141120525 (aperiodic 141120525) D=    985222181 = 19·23·2254513
+   cycles(G=D): mono 0 (N/D=1.432e-1)   ctrl 0 / 20000016 (exp 2.030e-2)
+   max G: mono 2254513 (log_D 0.706)   ctrl 42835747 (log_D 0.849)   model≈51853799 (log_D 0.858)
+   P(G≥√D): mono 2.197e-7   ctrl 2.500e-7   model 4.436e-7
+   p | c, ratio·p (mono/ctrl): 19:1.000/0.999  23:1.001/1.000  2254513:0.495/0.564
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 8820025 sampled (min log_D Δ' = 0.000)   [3.3s]
+S=31 R=18 N=  206253075 (aperiodic 206253075) D=   1760063159 = 17·239·433193
+   cycles(G=D): mono 0 (N/D=1.172e-1)   ctrl 0 / 20000016 (exp 1.136e-2)
+   max G: mono 103533127 (log_D 0.867)   ctrl 7364281 (log_D 0.743)   model≈103533127 (log_D 0.867)
+   P(G≥√D): mono 1.804e-6   ctrl 2.650e-6   model 2.308e-6
+   p | c, ratio·p (mono/ctrl): 17:1.000/1.000  239:1.000/0.999  433193:0.781/1.148
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 12890809 sampled (min log_D Δ' = 0.000)   [4.4s]
+S=31 R=17 N=  265182525 (aperiodic 265182525) D=   2018343485 = 5·677·596261
+   cycles(G=D): mono 0 (N/D=1.314e-1)   ctrl 0 / 20000016 (exp 9.909e-3)
+   max G: mono 2981305 (log_D 0.696)   ctrl 2981305 (log_D 0.696)   model≈2981305 (log_D 0.696)
+   P(G≥√D): mono 1.403e-6   ctrl 1.600e-6   model 1.677e-6
+   p | c, ratio·p (mono/ctrl): 5:0.995/1.000  677:0.997/1.001  596261:0.836/0.954
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 16573899 sampled (min log_D Δ' = 0.000)   [5.5s]
+S=32 R=20 N=  225792840 (aperiodic 225784832) D=    808182895 = 5·13·499·24917
+   cycles(G=D): mono 0 (N/D=2.794e-1)   ctrl 0 / 20000016 (exp 2.475e-2)
+   max G: mono 1619605 (log_D 0.697)   ctrl 12433583 (log_D 0.796)   model≈161636579 (log_D 0.922)
+   P(G≥√D): mono 4.464e-5   ctrl 4.000e-5   model 4.139e-5
+   p | c, ratio·p (mono/ctrl): 5:1.007/1.000  13:1.000/0.999  499:1.035/0.999  24917:0.883/0.929
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 14111544 sampled (min log_D Δ' = 0.000)   [5.0s]
+S=32 R=19 N=  347373600 (aperiodic 347373600) D=   3132705829 = 11·431·660769
+   cycles(G=D): mono 0 (N/D=1.109e-1)   ctrl 0 / 20000016 (exp 6.384e-3)
+   max G: mono 7268459 (log_D 0.723)   ctrl 660769 (log_D 0.613)   model≈284791439 (log_D 0.890)
+   P(G≥√D): mono 2.027e-6   ctrl 1.450e-6   model 1.513e-6
+   p | c, ratio·p (mono/ctrl): 11:1.000/1.000  431:1.014/1.005  660769:1.339/0.958
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 21710843 sampled (min log_D Δ' = 0.000)   [7.4s]
+S=32 R=18 N=  471435600 (aperiodic 471424160) D=   3907546807 = 31·2749·45853
+   cycles(G=D): mono 0 (N/D=1.206e-1)   ctrl 0 / 20000016 (exp 5.118e-3)
+   max G: mono 1421443 (log_D 0.641)   ctrl 1421443 (log_D 0.641)   model≈126049897 (log_D 0.845)
+   P(G≥√D): mono 8.892e-6   ctrl 1.225e-5   model 1.245e-5
+   p | c, ratio·p (mono/ctrl): 31:0.999/1.001  2749:1.008/0.989  45853:0.853/0.988
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 29464002 sampled (min log_D Δ' = 0.000)   [10.1s]
+S=33 R=20 N=  573166440 (aperiodic 573166440) D=   5103150191 = 73·4057·17231
+   cycles(G=D): mono 0 (N/D=1.123e-1)   ctrl 0 / 20000016 (exp 3.919e-3)
+   max G: mono 1257863 (log_D 0.628)   ctrl 69906167 (log_D 0.808)   model≈69906167 (log_D 0.808)
+   P(G≥√D): mono 3.454e-6   ctrl 3.750e-6   model 4.185e-6
+   p | c, ratio·p (mono/ctrl): 73:1.004/1.000  4057:0.990/1.003  17231:0.988/0.992
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 35822894 sampled (min log_D Δ' = 0.000)   [14.7s]
+S=33 R=19 N=  818809200 (aperiodic 818809200) D=   7427673125 = 5^4·307·38711
+   cycles(G=D): mono 0 (N/D=1.102e-1)   ctrl 0 / 20000016 (exp 2.693e-3)
+   max G: mono 59421385 (log_D 0.788)   ctrl 4838875 (log_D 0.677)   model≈297106925 (log_D 0.858)
+   P(G≥√D): mono 9.955e-6   ctrl 1.060e-5   model 1.045e-5
+   p | c, ratio·p (mono/ctrl): 5:0.996/1.000  307:1.004/0.989  38711:0.975/1.012
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 51175568 sampled (min log_D Δ' = 0.000)   [20.7s]
+S=33 R=18 N= 1037158320 (aperiodic 1037157858) D=   8202514103 = 7^2·1319·126913
+   cycles(G=D): mono 0 (N/D=1.264e-1)   ctrl 0 / 20000016 (exp 2.438e-3)
+   max G: mono 6218737 (log_D 0.685)   ctrl 167398247 (log_D 0.830)   model≈167398247 (log_D 0.830)
+   P(G≥√D): mono 8.050e-6   ctrl 8.600e-6   model 7.879e-6
+   p | c, ratio·p (mono/ctrl): 7:1.000/1.001  1319:0.996/1.003  126913:1.022/1.091
+   rotation criterion: Δ'<D 1.0000, Δ'=G 1.0000 of 64822358 sampled (min log_D Δ' = 0.000)   [25.7s]
+
+===== 汇总（只计非周期串）=====
+G ≥ √D 的串数：单调 56592  随机模型期望 60682.4  非单调对照(按比例) 61591.2
+整数循环 G = D：单调 0  期望 Σ N/D = 4.53
+大质因子 p > √N 上 p | c 的命中：单调 48891  期望 51606.34
+max G 低于随机模型预测的 (S,R)：13 / 21

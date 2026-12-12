@@ -72,6 +72,8 @@ over [0,1] plus 1/(2*q), by monotonicity. The integral is bounded by
 and after that the integral is constant. The cycle product then gives
     m < R/(3*gap) * (1/(2*log(2)) + 1/(2*q)) + R/(6*log(2)),
 where gap = S*log(2) - R*log(3). We intersect this with m < R/(3*gap).
+For gap below log(2), phase_jump_bound also gives an integer-cycle
+minimum cap by forcing a minimum number of odd states above about 2*m.
 
 All logarithm comparisons use rational intervals, with inconclusive
 comparisons retaining the candidate. B=3 needs no verified trajectory range.
@@ -161,32 +163,9 @@ from functools import cache
 from itertools import product
 from math import comb, gcd
 
-from cycle_point_bound import coprime_to_six_through, cycle_gap_sum_bound, odd_point_prefix_bounds
-
-
-def unit_log_bounds(value: Fraction, terms: int) -> tuple[Fraction, Fraction]:
-    """Bound log(value) for 1 <= value <= 2 by the atanh series and its tail."""
-    z = (value - 1) / (value + 1)
-    z_squared = z * z
-    power = z
-    partial_sum = Fraction(0)
-    for index in range(terms):
-        partial_sum += power / (2 * index + 1)
-        power *= z_squared
-    lower = 2 * partial_sum
-    remainder = 2 * power / ((2 * terms + 1) * (1 - z_squared))
-    return lower, lower + remainder
-
-
-def log_bounds(
-    value: Fraction, terms: int, log_two: tuple[Fraction, Fraction]
-) -> tuple[Fraction, Fraction]:
-    """Scale a rational value >= 1 into [1, 2) before applying the series."""
-    exponent = value.numerator.bit_length() - value.denominator.bit_length()
-    if value.numerator < value.denominator << exponent:
-        exponent -= 1
-    low, high = unit_log_bounds(value / (1 << exponent), terms)
-    return low + exponent * log_two[0], high + exponent * log_two[1]
+from certified_cycle_logs import log_bounds, positive_gap_bounds, unit_log_bounds
+from cycle_point_bound import coprime_to_six_through, cycle_gap_sum_bound, minimum_gap_count, odd_point_prefix_bounds
+from phase_jump_bound import phase_support_certificate, phase_window_cycle_bound
 
 
 def packed_cycle_bound(
@@ -782,24 +761,6 @@ def prefix_candidate_count(
     return survivors
 
 
-def positive_gap_bounds(
-    total_steps: int, odd_steps: int,
-) -> tuple[Fraction, Fraction, tuple[Fraction, Fraction], int] | None:
-    """Enclose a positive logarithmic gap, or return None if it is nonpositive."""
-    terms = 24
-    while True:
-        log_two = unit_log_bounds(Fraction(2), terms)
-        # log(3) = log(2) + log(3/2); use the shared log(2) only once.
-        log_three_halves = unit_log_bounds(Fraction(3, 2), terms)
-        gap_lower = (total_steps - odd_steps) * log_two[0] - odd_steps * log_three_halves[1]
-        gap_upper = (total_steps - odd_steps) * log_two[1] - odd_steps * log_three_halves[0]
-        if gap_upper <= 0:
-            return None
-        if gap_lower > 0 and (gap_upper - gap_lower) * 2**16 <= gap_lower:
-            return gap_lower, gap_upper, log_two, terms
-        terms *= 2
-
-
 def cycle_minimum_upper_limit(odd_steps: int, grid_size: int, gap_lower: Fraction, log_two_lower: Fraction) -> Fraction:
     """Return the strict upper limit on a cycle minimum from the reciprocal bounds."""
     ordinary = Fraction(odd_steps, 3) / gap_lower
@@ -1023,8 +984,26 @@ def solution_count_upper_bound(
     grid_size = odd_steps // gcd(total_steps, odd_steps)
     minimum_limit = cycle_minimum_upper_limit(odd_steps, grid_size, gap_lower, log_two[0])
     largest_minimum = (minimum_limit.numerator - 1) // minimum_limit.denominator
-    minima = coprime_to_six_through(largest_minimum) - coprime_to_six_through(first_odd - 1)
-    if minima <= 0:
+    floor_units = coprime_to_six_through(first_odd - 1)
+    minima = coprime_to_six_through(largest_minimum) - floor_units
+    certified_minima = minima
+    if gap_upper < log_two[0] and total_steps <= 2 * odd_steps:
+        _, integer_limit, excluded = phase_support_certificate(total_steps, odd_steps)
+        if excluded:
+            return 0
+        integer_maximum = (integer_limit.numerator - 1) // integer_limit.denominator
+        largest_minimum = min(largest_minimum, integer_maximum)
+        certified_minima = coprime_to_six_through(largest_minimum) - floor_units
+        if certified_minima > 0:
+            certified_minima = phase_window_cycle_bound(
+                total_steps, odd_steps, grid_size, min_value,
+                gap_lower, gap_upper, log_two[0], certified_minima,
+            )
+    if certified_minima <= 0:
+        return 0
+    prefix_gap = gap_upper if largest_minimum.bit_length() <= total_steps else 2 * gap_upper
+    certified_minima = min(certified_minima, minimum_gap_count(min_value, largest_minimum + 1, prefix_gap))
+    if certified_minima == 0:
         return 0
     if min_value >= 2**14:
         gap_count = cycle_gap_sum_bound(min_value) / gap_lower
@@ -1041,6 +1020,7 @@ def solution_count_upper_bound(
         lower = successor_band_cycle_bound(min_value, total_steps, odd_steps, gap_lower, lower)
     lower = split_minimum_cycle_bound(min_value, odd_steps, gap_lower, lower)
     lower = phase_point_cycle_bound(min_value, total_steps, odd_steps, gap_lower, gap_upper, log_two[0], lower)
+    lower = min(lower, certified_minima)
     if lower > 0 and prefix_limit > 0:
         lower = prefix_candidate_count(
             total_steps, odd_steps, first_odd, largest_minimum, prefix_limit, stop_at=lower

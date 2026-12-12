@@ -182,6 +182,62 @@ the weighted geometric mean. Insert w=O(L**(-20/19)) for the selected
 cycles. This gives L=O(T**(19/39)+T**(gamma/(gamma+39/19))), hence
 O(T**0.667258). period_band_sieve.py also computes a finite bound on
 the number of distinct pairs by charging the cheapest gap bins first.
+
+The closest upper Farey slope contains the entire exceptional stripe.
+Let p/q and P/Q be the neighbors at order T. For each pair (S,R)
+above alpha with R<=T, write (S,R)=a*(P,Q)-j*(p,q), a>=1 and j>=0.
+Put eL=q*alpha-p, eU=P-Q*alpha, so q*eU+Q*eL=1. If j>=1,
+    S-alpha*R = a*eU+j*eL >= eU+eL >= 1/max(q,Q).
+For an actual cycle whose reduced denominator is <=T off the upper
+ray, the full gap is at least its reduced gap. The cycle-count bound
+O(1+delta**(-19/20)) therefore bounds the total count of all such
+cycles by O(T**(19/20)), even if their unreduced R are unbounded.
+The sum of all cycle gaps is finite by the cyclic-point estimate above.
+Off the ray each cycle spends at least g*ln(2)/T of that sum, so the
+sum of their multipliers is O(T), and the sum of their odd counts is
+O(T**2). In particular every off-ray cycle has R=O(T**2).
+The very next Farey slope above P/Q is (k*P-p)/(k*Q-q), where
+k=floor((T+q)/Q). It bounds the gap *per odd state* from below off the
+ray, giving a uniform upper limit on the minimum of every such cycle.
+The bound on the minimum works for all multiples of every off-ray slope.
+
+The number of off-ray pairs with 0<S-alpha*R<=w is at most 4*T*w.
+If Q>=T/2, j=Q*(S-alpha*R)-R*eU gives 1<=j<=Q*w, and a fixed j
+leaves at most two values of R because they are Q apart. Otherwise
+q>T/2. Off-ray pairs require eL<=w, and a=q*(S-alpha*R)+R*eL
+gives 1<=a<=(q+T)*w. At most two values of R are available for each a
+because they are q apart. The ray j=0 contains one reduced pair.
+Choose one actual cycle per realized reduced slope. Slopes in the
+stripe are bounded by 1+4*T*w, and the others use cycles with full gap
+at least w*ln(2), so the count is O(1+T*w+w**(-19/20)). Choosing
+w=T**(-20/39) gives O(T**(19/39)) distinct realized reduced slopes.
+The same count applies to distinct *unreduced* pairs with R<=T outside
+the upper ray, so there are O(T**(19/39))+floor(T/Q) such pairs in
+total. A gcd cap G can replace floor(T/Q) by min(G,floor(T/Q)). In
+particular at the unbounded sequence of upper convergent denominators
+T=Q there is at most one exceptional pair with R<=T.
+These estimates isolate the exceptional slope without an irrationality
+measure and do not bound the multiplicity of cycles on that slope.
+For R<=T there are at most 2*T starting words per cycle, so summing N
+off the upper ray and dividing by T gives the sublinear average
+O(T**(19/20)). This average places no pointwise bound below S.
+
+The bounded prefix correction and ballot count in cycle_point_bound.py
+sharpen these estimates without any additional floor hypothesis. Write
+h=H(1/log_2(3))=0.949955527... for binary entropy. There are
+O(X**h/log(X)**(3/2)) minima below X, and the gap sum of cycles with
+minima >=X is O(X**(h-1)/sqrt(log(X))). For K cycles each with gap >=delta,
+take X a sufficiently small constant times
+K**(1/h)*log(K)**(3/(2*h)). At least half of them have minima >=X.
+Dividing the resulting gap bound by K proves
+    K**(1/h)*delta = O(log(K)**((2*h-3)/(2*h))).
+Thus K=O(1+delta**(-h)/log(2+1/delta)**(3/2-h)); for small delta, first
+dispose of K<=delta**(-h/2), and otherwise log(K) is comparable from
+below to log(1/delta). In particular the estimate applies pointwise to
+N(S,R)/S at delta=Lambda. It strengthens the off-ray count and average
+to O(T**h/log(T)**(3/2-h)). Balancing the Farey stripe with this gap
+bound gives O(T**(h/(1+h))/log(T)**((3/2-h)/(1+h))) realized reduced
+slopes, including the exceptional one.
 """
 
 import argparse
@@ -196,8 +252,10 @@ from cycle_point_bound import cycle_gap_sum_bound, gap_sum_cycle_count_bound
 from period_band_sieve import reverse_budget_lines
 
 
-def farey_gap(odd_limit: int) -> tuple[tuple[int, int], Fraction, tuple[Fraction, Fraction], int]:
-    """Return the minimizing upper pair and a certified lower gap."""
+def farey_neighbors(
+    odd_limit: int,
+) -> tuple[tuple[int, int], tuple[int, int], Fraction, Fraction, tuple[Fraction, Fraction], int]:
+    """Return both neighboring slopes, lower bounds for their gaps, and log precision."""
     terms = max(24, odd_limit.bit_length() + 8)
     while True:
         log_two = unit_log_bounds(Fraction(2), terms)
@@ -227,10 +285,64 @@ def farey_gap(odd_limit: int) -> tuple[tuple[int, int], Fraction, tuple[Fraction
             else:
                 break
         else:
-            gap = (P - Q) * log_two[0] - Q * log_ratio[1]
-            if gap > 0:
-                return (P, Q), gap, log_two, terms
+            upper_gap = (P - Q) * log_two[0] - Q * log_ratio[1]
+            if upper_gap > 0:
+                lower_gap = q * log_ratio[0] - (p - q) * log_two[1]
+                return (p, q), (P, Q), max(Fraction(0), lower_gap), upper_gap, log_two, terms
         terms *= 2
+
+
+def farey_gap(odd_limit: int) -> tuple[tuple[int, int], Fraction, tuple[Fraction, Fraction], int]:
+    """Return the minimizing upper pair and a certified lower gap."""
+    _, upper, _, gap, log_two, terms = farey_neighbors(odd_limit)
+    return upper, gap, log_two, terms
+
+
+def off_ray_stripe_count(
+    denominator_limit: int, lower_denominator: int, upper_denominator: int, width: Fraction,
+) -> int:
+    """Bound pairs in the base-2 gap stripe, excluding the upper neighbor's ray."""
+    if 2 * upper_denominator >= denominator_limit:
+        along_ray = (denominator_limit - 1) // upper_denominator + 1
+        return along_ray * (upper_denominator * width // 1)
+    along_ray = (denominator_limit - 1) // lower_denominator + 1
+    return along_ray * ((lower_denominator + denominator_limit) * width // 1)
+
+
+def reduced_slope_count_bound(
+    denominator_limit: int, floor: int = 3,
+) -> tuple[tuple[int, int], Fraction, int, int, int]:
+    """Return the exceptional slope, off-ray gap, and bounds on cycles, slopes and pairs."""
+    if denominator_limit < 1 or floor < 3:
+        raise ValueError("require a denominator limit >= 1 and a floor >= 3")
+    lower, upper, lower_gap, upper_gap, log_two, _ = farey_neighbors(denominator_limit)
+    q, Q = lower[1], upper[1]
+    gap = max(lower_gap + upper_gap, log_two[0] / max(q, Q))
+    successor_multiplier = (denominator_limit + q) // Q
+    successor_denominator = successor_multiplier * Q - q
+    successor_gap = successor_multiplier * upper_gap + lower_gap
+    per_odd = max(gap / denominator_limit, successor_gap / successor_denominator)
+    minimum_cap = 1 / (3 * per_odd)
+    largest_minimum = (minimum_cap.numerator - 1) // minimum_cap.denominator
+    floor_units = coprime_to_six_through(floor - 1)
+    initial = max(0, coprime_to_six_through(largest_minimum) - floor_units)
+    off_ray = gap_sum_cycle_count_bound(floor, gap, initial)
+    # The reduced gap is at most r/(3*floor) for every multiplier g.
+    full_width = Fraction(denominator_limit, 3 * floor) / log_two[0]
+    distinct = min(off_ray, off_ray_stripe_count(denominator_limit, q, Q, full_width))
+    if distinct:
+        exponent = 20 * (denominator_limit.bit_length() - 1) // 39
+        width = Fraction(1, 1 << exponent)
+        for scale in (Fraction(1, 16), Fraction(1, 4), Fraction(1), Fraction(4)):
+            stripe = width * scale
+            small = off_ray_stripe_count(denominator_limit, q, Q, stripe)
+            if small < distinct:
+                large = gap_sum_cycle_count_bound(floor, max(gap, stripe * log_two[0]), distinct - small)
+                distinct = min(distinct, small + large)
+    # The exceptional ray's minimum cap holds for every multiplier g.
+    ray_possible = Fraction(Q, 3) / upper_gap > floor
+    multiples = denominator_limit // Q if ray_possible else 0
+    return upper, gap, off_ray, distinct + int(ray_possible), distinct + multiples
 
 
 def pooled_bound(
@@ -302,8 +414,24 @@ def main() -> None:
     parser.add_argument("odd_limit", type=int, metavar="T")
     parser.add_argument("--min-value", type=int, default=3, metavar="B")
     parser.add_argument("--reverse-budget", action="store_true")
-    parser.add_argument("--reduced", action="store_true", help="bound only the reduced slope denominator")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--reduced", action="store_true", help="bound only the reduced slope denominator")
+    mode.add_argument("--reduced-slopes", action="store_true", help="bound slopes and off-ray cycles")
     args = parser.parse_args()
+    if args.reduced_slopes:
+        if args.reverse_budget:
+            parser.error("--reverse-budget applies to the pooled cycle and state counts")
+        try:
+            pair, gap, off_ray, distinct, periods = reduced_slope_count_bound(args.odd_limit, args.min_value)
+        except ValueError as error:
+            parser.error(str(error))
+        print(f"Reduced denominator limit {args.odd_limit}, floor {args.min_value}")
+        print(f"Exceptional upper slope: {pair[0]}/{pair[1]}.")
+        displayed_gap = Decimal(gap.numerator) / Decimal(gap.denominator)
+        print(f"Certified lower gap off the exceptional slope about {displayed_gap:.8g}.")
+        print(f"At most {off_ray} cycles off that slope and {distinct} distinct reduced slopes overall.")
+        print(f"With full odd counts at most {args.odd_limit}, at most {periods} distinct period pairs.")
+        return
     if args.reduced:
         try:
             pair, per_odd, mass = reduced_cycle_mass_bound(

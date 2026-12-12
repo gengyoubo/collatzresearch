@@ -28,6 +28,43 @@ propagates for C >= 1. Summing by parts on the cutoffs X gives the
 gap bound, using A(X_next)*(1/X - 1/X_next)/3 for each interval.
 In the tail we group every 25 dyadic cutoffs to bound this sum by a
 geometric series.
+
+For the sharper asymptotic count, let Gamma be an absolute upper bound
+on the total gap (the coarser cyclic-point estimate in global_cycle_bound
+already proves this sum is finite). For any point x of a cycle with S
+steps and R odd steps, c=sum_i 3**(R-1-i)*2**P_i with P_i<=S-R+i, so
+c<2**(S-R)*3**R<2**(2*S). Since D is a positive integer and D*x=c,
+t=floor(log_2(x))<2*S. For each prefix of at most t steps its entire
+multiplicative correction over (3**j/2**length) is at most exp(2*Gamma),
+using at most two laps of the same cycle. This applies at every height.
+
+Put alpha=log_2(3), p=1/alpha and h=-p*log_2(p)-(1-p)*log_2(1-p).
+In a shell [2**t,2**(t+1)), taking t steps sends every point with at
+most p*t-O(1) odd inputs below 2**(t-d), for any fixed d>0 chosen in
+advance. The other prefixes have at least p*t-O(1) odd inputs, so their
+count is O(2**(h*t)/sqrt(t)) by Stirling and the geometric ratio of
+successive binomial terms. With F(t) counting cyclic points below 2**t,
+injectivity gives F(t+1)<=F(t)+F(t-d)+O(2**(h*t)/sqrt(t)). Choose d
+with 1+2**(-h*d)<2**h. Induction, enlarging the constant for the initial
+shells, proves F(t)=O(2**(h*t)/sqrt(t)). Summing over shells bounds the
+gap of every collection with minima >=X by
+    O(X**(h-1)/sqrt(log(X))).
+
+For a minimum in shell t, let A(j) be the odd count of the first j
+steps. Every prefix satisfies A(j)-p*j >= -2*Gamma/ln(3), since its
+value is at least the minimum. Under independent Bernoulli(p) bits,
+Z_j=A(j)-p*j is a centered random walk. The probability of the barrier
+event with Z_t in [u,u+1) is O((1+max(u,0))/t**(3/2)), uniformly for
+u>=-2*Gamma/ln(3)-1. To see it, split into three pieces. The first
+and reversed last pieces have survival probabilities bounded by the
+constant barrier and by 1+max(u,0), respectively, times t**(-1/2)
+(Addario-Berry and Reed, Lemma 3(iii), arxiv.org/abs/0802.2491).
+Conditionally on those two pieces the middle endpoint has probability
+O(t**(-1/2)) to land in the interval, by the binomial local bound.
+Each word has tilted probability 2**(-h*t)*(p/(1-p))**Z_t. Undoing
+the tilt and summing the geometrically discounted endpoint bins gives
+O(2**(h*t)/t**(3/2)) allowed words. The parity-residue bijection gives
+at most that many minima in shell t, and O(X**h/(log(X))**(3/2)) below X.
 """
 
 import argparse
@@ -230,6 +267,44 @@ def minimum_cutoff_for_count(floor: int, capacity: int) -> int:
     return floor + (1 << lower)
 
 
+@cache
+def gap_minimum_prefix_counts(steps: int, multiplier: Fraction) -> tuple[int, ...]:
+    """Count odd-start words satisfying 3**odd_count*multiplier >= 2**depth."""
+    counts = [0, 1]
+    correction = multiplier
+    totals = [1]
+    for depth in range(1, steps + 1):
+        if depth > 1:
+            counts = [counts[0], *(a + b for a, b in zip(counts, counts[1:])), counts[-1]]
+        if correction < 1 << depth:
+            counts = counts[1:]
+            correction *= 3
+        totals.append(sum(counts))
+    return tuple(totals)
+
+
+def minimum_gap_count(floor: int, cutoff: int, prefix_gap: Fraction) -> int:
+    """Bound minima in [floor, cutoff) under a gap budget for their shell-depth prefixes."""
+    if cutoff <= floor:
+        return 0
+    first_shell = floor.bit_length() - 1
+    last_shell = (cutoff - 1).bit_length() - 1
+    # ln(2)>2/3, and at most last_shell bits are needed for the trivial count.
+    exponent = 3 * prefix_gap / 2
+    correction_bits = min(last_shell, -((-exponent.numerator) // exponent.denominator))
+    multiplier = Fraction(1 << correction_bits)
+    if prefix_gap < 1:
+        multiplier = min(multiplier, 1 / (1 - prefix_gap))
+    counts = gap_minimum_prefix_counts(last_shell, multiplier)
+    capacity = 0
+    for shell in range(first_shell, last_shell + 1):
+        low = max(floor, 1 << shell)
+        high = min(cutoff, 1 << (shell + 1))
+        available = coprime_to_six_through(high - 1) - coprime_to_six_through(low - 1)
+        capacity += min(available, counts[shell])
+    return capacity
+
+
 def gap_sum_cycle_count_bound(floor: int, gap_lower: Fraction, limit: int) -> int:
     """Bound the count of cycles with gap >= gap_lower by splitting at minima."""
     first_cutoff = max(2**14, floor)
@@ -237,7 +312,7 @@ def gap_sum_cycle_count_bound(floor: int, gap_lower: Fraction, limit: int) -> in
     low_offset = coprime_to_six_through(first_cutoff - 1) - units_below
     if low_offset >= limit:
         return limit
-    endpoints, counts, scale, _ = cycle_point_certificate(first_cutoff)
+    endpoints, counts, scale, total_gap = cycle_point_certificate(first_cutoff)
 
     def low_count(cutoff: int) -> int:
         index = bisect_right(endpoints, cutoff) - 1
@@ -252,7 +327,8 @@ def gap_sum_cycle_count_bound(floor: int, gap_lower: Fraction, limit: int) -> in
         if cutoff == floor:
             return 0
         prefix_count = minimum_prefix_count(floor, (cutoff - floor - 1).bit_length())
-        return min(units - units_below, low_offset + available, prefix_count)
+        gap_capacity = minimum_gap_count(first_cutoff, cutoff, 2 * total_gap)
+        return min(units - units_below, low_offset + min(available, gap_capacity), prefix_count)
 
     def bound(cutoff: int) -> int:
         low_cycles = low_count(cutoff)

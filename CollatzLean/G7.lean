@@ -3,37 +3,46 @@ import CollatzLean.CycleMin
 import CollatzLean.OpenGoals
 
 /-!
-# G7：约化多项式 J(t) = S·B(t) − (t − 1)·B′(t) 的矩估计
+# G7：高阶约化多项式 J_p(t) = (S − (t − 1)·d/dt)^p B(t) 的矩估计
 
 设 n 在一个非平凡循环上，以最小周期 k = S 计（T 映射下 S 也是循环里除以 2 的次数），
 x₁, …, x_R 是循环中的奇数点（R = `oddCount k n`）。定义
 
 * B(t) = ∏ᵢ (1 + xᵢ·t)（`Bpoly`），所以 B(3) = ∏ (1 + 3xᵢ)；
-* J(t) = S·B(t) − (t − 1)·B′(t)（`Jpoly`），所以 J(3) = S·B(3) − 2·B′(3)；
-* ρ = J(3)/B(3)（`ratio`）。
-
-截图中的 J_k(3)/B(3) 这里取为 ρ^k，即 J_k := J^k / B^{k−1}。在这个读法下截图隐含的下界
-J_k(3)/B(3) ≥ ((log₂3 − 1)·R)^k 成立（`ratio_ge`），推导也对得上。
-为了不和循环长度 k 重名，下面把截图里的指数 k 记作 p。
+* 约化算子 L_S = S − (t − 1)·d/dt（`Lop`）；
+* J(t) = L_S B = S·B(t) − (t − 1)·B′(t)（`Jpoly`），J(3) = S·B(3) − 2·B′(3)；
+* 高阶约化多项式 J_p = L_S^p B（`Jp`），J₀ = B，J₁ = J；
+* ρ_p = J_p(3)/B(3)（`ratioP`），ρ = ρ₁ = J(3)/B(3)（`ratio`）。
 
 **G7**：存在固定的 p ≥ 1 和常数 K > 0、δ > 0，使每个非平凡循环（最小周期）都有
-  ρ^p ≤ K·R^{p−δ}。
+  J_p(3)/B(3) ≤ K·R^{p−δ}。
+（截图里的指数 k 在这里记作 p，以免和循环长度 k 重名。）
 
-已证明（全部无条件）：
+## 关键公式：换元 u = t − 1
 
-1. `ratio_eq`：ρ = S − 2·Σᵢ xᵢ/(1 + 3xᵢ)（来自 B′/B = Σ xᵢ/(1 + xᵢt)）。
-2. `ratio_ge`：ρ ≥ (log₂3 − 1)·R（用 3^R < 2^S，`cycle_pow_lt`）；
-   `ratio_le`：ρ ≤ S ≤ 2R（用 `cycle_len_le`）。所以 ρ 总是和 R 同阶。
+在 u 坐标下 (t − 1)·d/dt = u·d/du，它把 uᵐ 乘以 m，所以 L_S 把 uᵐ 乘以 S − m
+（`coeff_Mop`、`Lop_comp`）。把 B 写成 B = Σₘ bₘ·(t − 1)ᵐ（`Bu`，bₘ ≥ 0，m ≤ R），得到
+
+  J_p(3) = Σₘ (S − m)^p·bₘ·2ᵐ，  B(3) = Σₘ bₘ·2ᵐ（`Jp_eval_three`）。
+
+即 J_p(3)/B(3) = E[(S − M)^p]，M 是 R 个独立伯努利变量之和（第 i 个取 1 的概率为 2xᵢ/(1 + 3xᵢ)）。
+由 0 ≤ M ≤ R 得 (S − R)^p ≤ J_p(3)/B(3) ≤ S^p（`ratioP_bounds`）。
+
+## 已证明（全部无条件）
+
+1. `ratio_eq`：ρ = S − 2·Σᵢ xᵢ/(1 + 3xᵢ)（p = 1 的情形，来自 B′/B = Σ xᵢ/(1 + xᵢt)）。
+2. `ratioP_ge`：J_p(3)/B(3) ≥ ((log₂3 − 1)·R)^p（用 3^R < 2^S，`cycle_pow_lt`）；
+   `ratioP_le`：J_p(3)/B(3) ≤ (2R)^p（用 S ≤ 2R，`cycle_len_le`）。
 3. `R_le_of_moment_bound`：截图方框里的代数推导：
    (aR)^p ≤ K·R^{p−δ}，a, δ, R > 0 ⇒ R ≤ (K / a^p)^{1/δ}。
 4. `G3_of_G7`：G7 ⇒ G3（取 a = log₂3 − 1）。
-5. `G7_of_G3`：G3 ⇒ G7（取 p = δ = 1，K = 2R₀ + 1，用 ρ ≤ 2R）。
+5. `G7_of_G3`：G3 ⇒ G7（取 p = δ = 1，K = 2R₀ + 1）。
 6. `G7_iff_G3`：**G7 ⇔ G3**。
 
-所以 G7 不比 G3 弱也不比 G3 强：因为 ρ 总在 [(log₂3 − 1)R, 2R] 之间，「ρ^p ≤ K·R^{p−δ}」
-就是「R 有界」换了个写法。它的价值只在于给 G3 提供一条具体的证明路线
-（估计 Σ xᵢ/(1 + 3xᵢ) 或 B′(3)/B(3)），而 G3 的难点（必须用到整数性 D ∣ c）原样保留：
-对有理循环 c/D，同样的 B、J 也满足上面的上下界。
+所以 G7 不比 G3 弱也不比 G3 强：J_p(3)/B(3) 总在 [((log₂3 − 1)R)^p, (2R)^p] 之间，
+「J_p(3)/B(3) ≤ K·R^{p−δ}」就是「R 有界」换了个写法。它的价值只在于给 G3 提供一条具体的证明路线
+（估计 M 的分布），而 G3 的难点（必须用到整数性 D ∣ c）原样保留：
+对有理循环 c/D，同样的 B、J_p 也满足上面的上下界。
 
 （框架文档第 12 节原来的「G7：生成函数路线」已删除，G7 这个编号现在专指本文件的命题。）
 
@@ -59,12 +68,27 @@ theorem card_oddIdx (n k : ℕ) : (oddIdx n k).card = oddCount k n := by
 noncomputable def Bpoly (n k : ℕ) : Polynomial ℝ :=
   ∏ i ∈ oddIdx n k, (1 + Polynomial.C ((T^[i] n : ℕ) : ℝ) * Polynomial.X)
 
+/-- 约化算子 L_S q = S·q − (t − 1)·q′。 -/
+noncomputable def Lop (S : ℕ) (q : Polynomial ℝ) : Polynomial ℝ :=
+  Polynomial.C (S : ℝ) * q - (Polynomial.X - 1) * Polynomial.derivative q
+
 /-- 约化多项式 J(t) = S·B(t) − (t − 1)·B′(t)，S = k。 -/
-noncomputable def Jpoly (n k : ℕ) : Polynomial ℝ :=
-  (k : Polynomial ℝ) * Bpoly n k - (Polynomial.X - 1) * Polynomial.derivative (Bpoly n k)
+noncomputable def Jpoly (n k : ℕ) : Polynomial ℝ := Lop k (Bpoly n k)
+
+/-- 高阶约化多项式 J_p(t) = (S − (t − 1)·d/dt)^p B(t)。 -/
+noncomputable def Jp (n k p : ℕ) : Polynomial ℝ := (Lop k)^[p] (Bpoly n k)
+
+theorem Jp_zero (n k : ℕ) : Jp n k 0 = Bpoly n k := rfl
+
+theorem Jp_one (n k : ℕ) : Jp n k 1 = Jpoly n k := rfl
 
 /-- ρ = J(3)/B(3)。 -/
 noncomputable def ratio (n k : ℕ) : ℝ := (Jpoly n k).eval 3 / (Bpoly n k).eval 3
+
+/-- ρ_p = J_p(3)/B(3)。 -/
+noncomputable def ratioP (n k p : ℕ) : ℝ := (Jp n k p).eval 3 / (Bpoly n k).eval 3
+
+theorem ratioP_one (n k : ℕ) : ratioP n k 1 = ratio n k := rfl
 
 /-! ## 在 t = 3 处求值 -/
 
@@ -105,7 +129,7 @@ theorem Bpoly_derivative_eval_three (n k : ℕ) :
 theorem Jpoly_eval_three (n k : ℕ) :
     (Jpoly n k).eval 3 =
       k * (Bpoly n k).eval 3 - 2 * (Polynomial.derivative (Bpoly n k)).eval 3 := by
-  simp only [Jpoly, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_natCast,
+  simp only [Jpoly, Lop, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_C,
     Polynomial.eval_X, Polynomial.eval_one]
   ring
 
@@ -147,20 +171,24 @@ theorem one_lt_logb : 1 < Real.logb 2 3 := by
   rw [Real.logb, one_lt_div (Real.log_pos (by norm_num))]
   exact Real.log_lt_log (by norm_num) (by norm_num)
 
-/-- **下界**：ρ ≥ (log₂3 − 1)·R。实际上 ρ > S − 2R/3 > (log₂3 − 2/3)·R。 -/
-theorem ratio_ge {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) (hper : T^[k] n = n) :
-    (Real.logb 2 3 - 1) * oddCount k n ≤ ratio n k := by
+/-- 循环上 log₂3·R ≤ S。 -/
+theorem logb_mul_le_len {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) (hper : T^[k] n = n) :
+    Real.logb 2 3 * oddCount k n ≤ k := by
   have hl := log_bound hn hk hper
   have h2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hR : Real.logb 2 3 * oddCount k n ≤ k := by
-    rw [Real.logb, div_mul_eq_mul_div, div_le_iff₀ h2]
-    linarith
+  rw [Real.logb, div_mul_eq_mul_div, div_le_iff₀ h2]
+  linarith
+
+/-- **下界**（p = 1）：ρ ≥ (log₂3 − 1)·R。实际上 ρ > S − 2R/3 > (log₂3 − 2/3)·R。 -/
+theorem ratio_ge {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) (hper : T^[k] n = n) :
+    (Real.logb 2 3 - 1) * oddCount k n ≤ ratio n k := by
+  have hR := logb_mul_le_len hn hk hper
   have hs := sum_le n k
   have hR0 : (0 : ℝ) ≤ oddCount k n := by positivity
   rw [ratio_eq]
   nlinarith
 
-/-- **上界**：ρ ≤ S ≤ 2R。 -/
+/-- **上界**（p = 1）：ρ ≤ S ≤ 2R。 -/
 theorem ratio_le {n k : ℕ} (hn : 1 ≤ n) (hper : T^[k] n = n) :
     ratio n k ≤ 2 * oddCount k n := by
   have hlen := cycle_len_le hn hper (fun i _ => T_iter_pos hn i) le_rfl
@@ -168,6 +196,150 @@ theorem ratio_le {n k : ℕ} (hn : 1 ≤ n) (hper : T^[k] n = n) :
   have hs := sum_nonneg n k
   rw [ratio_eq]
   linarith
+
+/-! ## 高阶：换元 u = t − 1 后 L_S 是对角的 -/
+
+/-- u 坐标下的算子 M_S g = S·g − u·g′：它把 uᵐ 乘以 S − m。 -/
+noncomputable def Mop (S : ℕ) (g : Polynomial ℝ) : Polynomial ℝ :=
+  Polynomial.C (S : ℝ) * g - Polynomial.X * Polynomial.derivative g
+
+theorem coeff_Mop (S : ℕ) (g : Polynomial ℝ) (m : ℕ) :
+    (Mop S g).coeff m = ((S : ℝ) - m) * g.coeff m := by
+  rcases m with _ | j
+  · rw [Mop, Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_mul_zero]
+    simp
+  · rw [Mop, Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_mul,
+      Polynomial.coeff_derivative]
+    push_cast
+    ring
+
+theorem coeff_Mop_iterate (S p : ℕ) (g : Polynomial ℝ) (m : ℕ) :
+    ((Mop S)^[p] g).coeff m = ((S : ℝ) - m) ^ p * g.coeff m := by
+  induction p with
+  | zero => simp
+  | succ p ih => rw [Function.iterate_succ_apply', coeff_Mop, ih, pow_succ]; ring
+
+/-- 换元：L_S(g(t − 1)) = (M_S g)(t − 1)。 -/
+theorem Lop_comp (S : ℕ) (g : Polynomial ℝ) :
+    Lop S (g.comp (Polynomial.X - 1)) = (Mop S g).comp (Polynomial.X - 1) := by
+  rw [Lop, Mop, Polynomial.derivative_comp, Polynomial.sub_comp, Polynomial.mul_comp,
+    Polynomial.mul_comp, Polynomial.C_comp, Polynomial.X_comp]
+  simp
+
+theorem Lop_iterate_comp (S p : ℕ) (g : Polynomial ℝ) :
+    (Lop S)^[p] (g.comp (Polynomial.X - 1)) = ((Mop S)^[p] g).comp (Polynomial.X - 1) := by
+  induction p with
+  | zero => rfl
+  | succ p ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, Lop_comp]
+
+/-- B 在 u = t − 1 坐标下：∏ᵢ (xᵢ·u + (1 + xᵢ))。 -/
+noncomputable def Bu (n k : ℕ) : Polynomial ℝ :=
+  ∏ i ∈ oddIdx n k,
+    (Polynomial.C (T^[i] n : ℝ) * Polynomial.X + Polynomial.C (1 + (T^[i] n : ℝ)))
+
+theorem Bpoly_eq_comp (n k : ℕ) : Bpoly n k = (Bu n k).comp (Polynomial.X - 1) := by
+  rw [Bpoly, Bu, Polynomial.prod_comp]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [Polynomial.add_comp, Polynomial.mul_comp, Polynomial.C_comp, Polynomial.C_comp,
+    Polynomial.X_comp, map_add, map_one]
+  ring
+
+theorem natDegree_Bu_le (n k : ℕ) : (Bu n k).natDegree ≤ oddCount k n := by
+  rw [Bu, ← card_oddIdx]
+  refine Polynomial.natDegree_prod_le.trans ?_
+  calc ∑ i ∈ oddIdx n k, (Polynomial.C (T^[i] n : ℝ) * Polynomial.X
+          + Polynomial.C (1 + (T^[i] n : ℝ))).natDegree
+      ≤ ∑ _i ∈ oddIdx n k, 1 := Finset.sum_le_sum fun i _ => Polynomial.natDegree_linear_le
+    _ = (oddIdx n k).card := by rw [Finset.sum_const, smul_eq_mul, mul_one]
+
+/-- 系数全非负的多项式之积，系数仍全非负。 -/
+theorem coeff_prod_nonneg {ι : Type*} (s : Finset ι) (f : ι → Polynomial ℝ)
+    (h : ∀ i ∈ s, ∀ m, 0 ≤ (f i).coeff m) (m : ℕ) : 0 ≤ (∏ i ∈ s, f i).coeff m := by
+  refine Finset.prod_induction f (fun q : Polynomial ℝ => ∀ m, 0 ≤ q.coeff m) ?_ ?_ h m
+  · intro a b ha hb m
+    rw [Polynomial.coeff_mul]
+    exact Finset.sum_nonneg fun x _ => mul_nonneg (ha _) (hb _)
+  · intro m
+    rw [Polynomial.coeff_one]
+    split_ifs <;> norm_num
+
+theorem coeff_factor_nonneg (x m : ℕ) :
+    0 ≤ (Polynomial.C (x : ℝ) * Polynomial.X + Polynomial.C (1 + (x : ℝ))).coeff m := by
+  rw [Polynomial.coeff_add, Polynomial.coeff_C_mul_X, Polynomial.coeff_C]
+  split_ifs <;> positivity
+
+theorem coeff_Bu_nonneg (n k m : ℕ) : 0 ≤ (Bu n k).coeff m := by
+  rw [Bu]
+  exact coeff_prod_nonneg _ _ (fun i _ m' => coeff_factor_nonneg _ m') m
+
+/-- **J_p(3) = Σₘ (S − m)^p·bₘ·2ᵐ**，bₘ 是 B 在 u = t − 1 下的系数，m ≤ R。 -/
+theorem Jp_eval_three (n k p : ℕ) :
+    (Jp n k p).eval 3 = ∑ m ∈ Finset.range (oddCount k n + 1),
+      ((k : ℝ) - m) ^ p * ((Bu n k).coeff m * 2 ^ m) := by
+  have hdeg := natDegree_Bu_le n k
+  have hdeg' : ((Mop k)^[p] (Bu n k)).natDegree < oddCount k n + 1 := by
+    refine Nat.lt_succ_of_le (Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun N hN => ?_)
+    rw [coeff_Mop_iterate, Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hdeg hN),
+      mul_zero]
+  have h2 : (Polynomial.X - 1 : Polynomial ℝ).eval 3 = 2 := by norm_num
+  rw [Jp, Bpoly_eq_comp, Lop_iterate_comp, Polynomial.eval_comp, h2,
+    Polynomial.eval_eq_sum_range' hdeg']
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [coeff_Mop_iterate]
+  ring
+
+/-- B(3) = Σₘ bₘ·2ᵐ（p = 0 的情形）。 -/
+theorem Bpoly_eval_three_sum (n k : ℕ) :
+    (Bpoly n k).eval 3 = ∑ m ∈ Finset.range (oddCount k n + 1), (Bu n k).coeff m * 2 ^ m := by
+  simpa [Jp] using Jp_eval_three n k 0
+
+/-- (S − R)^p·B(3) ≤ J_p(3) ≤ S^p·B(3)。 -/
+theorem Jp_eval_three_bounds {n k : ℕ} (hRk : oddCount k n ≤ k) (p : ℕ) :
+    ((k : ℝ) - oddCount k n) ^ p * (Bpoly n k).eval 3 ≤ (Jp n k p).eval 3 ∧
+    (Jp n k p).eval 3 ≤ (k : ℝ) ^ p * (Bpoly n k).eval 3 := by
+  have hRk' : ((oddCount k n : ℕ) : ℝ) ≤ k := by exact_mod_cast hRk
+  rw [Jp_eval_three, Bpoly_eval_three_sum, Finset.mul_sum, Finset.mul_sum]
+  constructor
+  · refine Finset.sum_le_sum fun m hm => ?_
+    have hm' : (m : ℝ) ≤ oddCount k n := by
+      exact_mod_cast Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)
+    have hc : 0 ≤ (Bu n k).coeff m * 2 ^ m := mul_nonneg (coeff_Bu_nonneg n k m) (by positivity)
+    have h1 : (0 : ℝ) ≤ (k : ℝ) - oddCount k n := by linarith
+    have h2 : (k : ℝ) - oddCount k n ≤ (k : ℝ) - m := by linarith
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h1 h2 p) hc
+  · refine Finset.sum_le_sum fun m hm => ?_
+    have hm' : (m : ℝ) ≤ oddCount k n := by
+      exact_mod_cast Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)
+    have hc : 0 ≤ (Bu n k).coeff m * 2 ^ m := mul_nonneg (coeff_Bu_nonneg n k m) (by positivity)
+    have h0 : (0 : ℝ) ≤ (k : ℝ) - m := by linarith
+    have h3 : (k : ℝ) - m ≤ (k : ℝ) := by
+      have : (0 : ℝ) ≤ m := by positivity
+      linarith
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h0 h3 p) hc
+
+/-- (S − R)^p ≤ J_p(3)/B(3) ≤ S^p。 -/
+theorem ratioP_bounds {n k : ℕ} (hRk : oddCount k n ≤ k) (p : ℕ) :
+    ((k : ℝ) - oddCount k n) ^ p ≤ ratioP n k p ∧ ratioP n k p ≤ (k : ℝ) ^ p := by
+  have hB := Bpoly_eval_three_pos n k
+  obtain ⟨h1, h2⟩ := Jp_eval_three_bounds hRk p
+  exact ⟨(le_div_iff₀ hB).mpr h1, (div_le_iff₀ hB).mpr h2⟩
+
+/-- **下界**：J_p(3)/B(3) ≥ ((log₂3 − 1)·R)^p。 -/
+theorem ratioP_ge {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) (hper : T^[k] n = n) (p : ℕ) :
+    ((Real.logb 2 3 - 1) * oddCount k n) ^ p ≤ ratioP n k p := by
+  have hR := logb_mul_le_len hn hk hper
+  have hpos : 0 ≤ (Real.logb 2 3 - 1) * oddCount k n :=
+    mul_nonneg (by linarith [one_lt_logb]) (by positivity)
+  refine (pow_le_pow_left₀ hpos ?_ p).trans (ratioP_bounds (oddCount_le n k) p).1
+  linarith
+
+/-- **上界**：J_p(3)/B(3) ≤ (2R)^p。 -/
+theorem ratioP_le {n k : ℕ} (hn : 1 ≤ n) (hper : T^[k] n = n) (p : ℕ) :
+    ratioP n k p ≤ (2 * oddCount k n : ℝ) ^ p := by
+  have hlen := cycle_len_le hn hper (fun i _ => T_iter_pos hn i) le_rfl
+  have hlen' : (k : ℝ) ≤ 2 * oddCount k n := by exact_mod_cast hlen
+  exact (ratioP_bounds (oddCount_le n k) p).2.trans
+    (pow_le_pow_left₀ (by positivity) hlen' p)
 
 /-! ## 截图方框里的代数推导 -/
 
@@ -199,13 +371,13 @@ end G7
 /-! ## G7 与 G3 -/
 
 /-- **G7**：存在固定的 p ≥ 1 和 K > 0、δ > 0，使每个非平凡循环（以最小周期 k = S 计，
-R = 奇数步数）都满足 (J(3)/B(3))^p ≤ K·R^{p−δ}。
-（截图中的 J_k(3)/B(3) 取为 (J(3)/B(3))^k，截图的 k 在这里记作 p。） -/
+R = 奇数步数）都满足 J_p(3)/B(3) ≤ K·R^{p−δ}，其中 J_p = (S − (t − 1)·d/dt)^p B。
+（截图的指数 k 在这里记作 p。） -/
 def G7 : Prop :=
   ∃ p : ℕ, 1 ≤ p ∧ ∃ K δ : ℝ, 0 < K ∧ 0 < δ ∧
     ∀ n k : ℕ, 1 ≤ n → n ≠ 1 → n ≠ 2 → 1 ≤ k → T^[k] n = n →
       (∀ q, 0 < q → q < k → T^[q] n ≠ n) →
-      G7.ratio n k ^ p ≤ K * (oddCount k n : ℝ) ^ ((p : ℝ) - δ)
+      G7.ratioP n k p ≤ K * (oddCount k n : ℝ) ^ ((p : ℝ) - δ)
 
 /-- **G7 ⇒ G3**：R ≤ (K / (log₂3 − 1)^p)^{1/δ}。 -/
 theorem G3_of_G7 (h : G7) : G3 := by
@@ -217,20 +389,19 @@ theorem G3_of_G7 (h : G7) : G3 := by
   rcases Nat.eq_zero_or_pos (oddCount k n) with h0 | hpos
   · rw [h0]; exact Nat.zero_le _
   · have hR : (0 : ℝ) < oddCount k n := by exact_mod_cast hpos
-    have hlow : ((Real.logb 2 3 - 1) * oddCount k n) ^ p ≤ G7.ratio n k ^ p :=
-      pow_le_pow_left₀ (mul_pos ha hR).le (G7.ratio_ge hn hk hper) p
+    have hlow := G7.ratioP_ge hn hk hper p
     have hfin := G7.R_le_of_moment_bound ha hδ hR (hlow.trans hbd)
     exact_mod_cast hfin.trans (Nat.le_ceil _)
 
-/-- **G3 ⇒ G7**：取 p = δ = 1，K = 2R₀ + 1，用 ρ ≤ 2R ≤ 2R₀。 -/
+/-- **G3 ⇒ G7**：取 p = δ = 1，K = 2R₀ + 1，用 J₁(3)/B(3) ≤ 2R ≤ 2R₀。 -/
 theorem G7_of_G3 (h : G3) : G7 := by
   obtain ⟨R₀, hR₀⟩ := h
   refine ⟨1, le_rfl, 2 * R₀ + 1, 1, by positivity, one_pos,
     fun n k hn h1 h2 hk hper hmin => ?_⟩
   have hR := hR₀ n k hn h1 h2 hk hper hmin
   have hR' : (oddCount k n : ℝ) ≤ R₀ := by exact_mod_cast hR
-  have hle := G7.ratio_le hn hper
-  simp only [pow_one, Nat.cast_one, sub_self, Real.rpow_zero, mul_one]
+  have hle := G7.ratioP_le hn hper 1
+  simp only [pow_one, Nat.cast_one, sub_self, Real.rpow_zero, mul_one] at hle ⊢
   linarith
 
 /-- **G7 ⇔ G3**。 -/

@@ -11,8 +11,11 @@ weak.linter.mathlibStandardSet = false
 maxSynthPendingDepth = 3
 # 只影响提示、不影响构建的警告，统一关掉：
 linter.deprecated = false          # `if_pos` / `Real.exp_nat_mul` 等改名提示
-linter.unusedTactic = false        # “this tactic does nothing / try can be removed”
-linter.unreachableTactic = false   # “this tactic is never executed”
+# 下面两个选项由 Mathlib/Batteries 定义（不是 Lean 核心选项）。只 import `Mathlib.Init` 的文件
+# （如自动生成的 BarinaCertData.lean）里它们未定义，直接写会报 “unknown configuration option”，
+# 所以加 `weak.` 前缀：选项已定义时才生效。
+weak.linter.unusedTactic = false        # “this tactic does nothing / try can be removed”
+weak.linter.unreachableTactic = false   # “this tactic is never executed”
 linter.unusedSimpArgs = false      # “This simp argument is unused”
 linter.unusedVariables = false     # “Variable name `p` is not explicitly referenced”
 

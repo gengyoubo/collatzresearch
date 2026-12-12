@@ -29,9 +29,9 @@ def log_bounds(
 
 
 def positive_gap_bounds(
-    total_steps: int, odd_steps: int,
+    total_steps: int, odd_steps: int, *, quadratic_error: bool = False,
 ) -> tuple[Fraction, Fraction, tuple[Fraction, Fraction], int] | None:
-    """Enclose a positive logarithmic gap, or return None if it is nonpositive."""
+    """Enclose a positive gap, optionally to error at most its square."""
     terms = 24
     while True:
         log_two = unit_log_bounds(Fraction(2), terms)
@@ -41,6 +41,7 @@ def positive_gap_bounds(
         gap_upper = (total_steps - odd_steps) * log_two[1] - odd_steps * log_three_halves[0]
         if gap_upper <= 0:
             return None
-        if gap_lower > 0 and (gap_upper - gap_lower) * 2**16 <= gap_lower:
+        width = gap_upper - gap_lower
+        if gap_lower > 0 and width * 2**16 <= gap_lower and (not quadratic_error or width <= gap_lower**2):
             return gap_lower, gap_upper, log_two, terms
         terms *= 2

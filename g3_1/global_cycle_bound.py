@@ -222,22 +222,37 @@ For R<=T there are at most 2*T starting words per cycle, so summing N
 off the upper ray and dividing by T gives the sublinear average
 O(T**(19/20)). This average places no pointwise bound below S.
 
-The bounded prefix correction and ballot count in cycle_point_bound.py
-sharpen these estimates without any additional floor hypothesis. Write
-h=H(1/log_2(3))=0.949955527... for binary entropy. There are
-O(X**h/log(X)**(3/2)) minima below X, and the gap sum of cycles with
-minima >=X is O(X**(h-1)/sqrt(log(X))). For K cycles each with gap >=delta,
-take X a sufficiently small constant times
-K**(1/h)*log(K)**(3/(2*h)). At least half of them have minima >=X.
-Dividing the resulting gap bound by K proves
-    K**(1/h)*delta = O(log(K)**((2*h-3)/(2*h))).
-Thus K=O(1+delta**(-h)/log(2+1/delta)**(3/2-h)); for small delta, first
+The logarithmic prefix boundaries in cycle_point_bound.py put all
+cyclic points below X in O(X**h/log(X)**(3/2)), where
+h=H(1/log_2(3))=0.949955527... is binary entropy. The gap sum of cycles
+with minima >=X is O(X**(h-1)/log(X)**(3/2)), and even the sum of Lambda**h
+over all cycles converges: use subadditivity of the h-th power and sum
+(3*x)**(-h) over the distinct odd cyclic points. For K cycles each with
+gap >=delta, take X a sufficiently small constant times
+K**(1/h)*log(K)**(3/(2*h)). At least half of them have minima >=X, so
+    K**(1/h)*delta = O(log(K)**(-3/(2*h))).
+Thus K=O(1+delta**(-h)/log(2+1/delta)**(3/2)); for small delta, first
 dispose of K<=delta**(-h/2), and otherwise log(K) is comparable from
-below to log(1/delta). In particular the estimate applies pointwise to
-N(S,R)/S at delta=Lambda. It strengthens the off-ray count and average
-to O(T**h/log(T)**(3/2-h)). Balancing the Farey stripe with this gap
-bound gives O(T**(h/(1+h))/log(T)**((3/2-h)/(1+h))) realized reduced
-slopes, including the exceptional one.
+below to log(1/delta). This applies pointwise to N(S,R)/S at delta=Lambda
+and requires no hypothesis on the minimum or span. For R<=T or reduced
+denominator r<=T, the BLS gap bound gives O(T**(gamma*h)/log(T)**(3/2)).
+
+The off-ray count and average improve to O(T**h/log(T)**(3/2)).
+Balancing the Farey stripe with the new gap bound gives
+O(T**(h/(1+h))/log(T)**(3/(2*(1+h)))) realized reduced slopes, including
+the exceptional one, and the same bound on unreduced pairs off the ray.
+
+For the exceptional slope with denominator Q, let delta_0 be the reduced
+gap and L the number of realized multipliers with g*Q<=T. At least L/2
+of them have full gap >=L*delta_0/2. Applying the cycle-count bound to
+one cycle per such multiplier first gives L=O(1+delta_0**(-h/(1+h))).
+Substituting this into the logarithm of the same estimate yields
+L=O(1+delta_0**(-h/(1+h))/log(2+1/delta_0)**(3/(2*(1+h)))).
+The BLS lower bound on delta_0 and L<=T/Q give
+    L=O(1+min(T/Q, Q**(gamma*h/(1+h))/log(2+Q)**(3/(2*(1+h))))).
+Balancing the two terms also bounds the total number of realized
+unreduced pairs with R<=T by
+    O(T**(gamma*h/(1+h+gamma*h))/log(T)**(3/(2*(1+h+gamma*h)))).
 """
 
 import argparse

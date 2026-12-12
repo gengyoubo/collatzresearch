@@ -110,6 +110,30 @@ More generally the low band m*u<=1+u**tau requires
 2**v>=c*u**(-tau/beta) and has width O(u**(tau-1)). Thus it contains
 at most one possible minimum for tau>beta/(1+beta), and none for
 tau>beta. These are counts for the low band of every period pair.
+The remaining prefix budget makes the low-band count smaller. If
+m*u<=1+epsilon, take k to be the least integer with q**k<=epsilon+2*q**R.
+The first k shortcut steps are odd, so m=2**k*n-1 and T**k(m)=3**k*n-1.
+For a further prefix of t steps with j odd inputs the numerator already
+contains the first run's contribution 1-q**k and at least the suffix
+allowance q**k*(2**t/3**j)*(1-q**(R-k-j)). Thus every such prefix obeys
+    2**t/3**j <= (epsilon+q**k)/(q**k*(1-q**(R-k-j))).
+The affine lower estimate T**(k+t)(m) >= m*(3/2)**k*3**j/2**t
+then places all R-k remaining odd values at height at least
+m/(3*(epsilon+q**k)). In particular the low band has one initial
+run of low states and no later low odd states below that height.
+For epsilon=u**tau with 0<tau<beta/(1+beta), q**R=o(epsilon) by the BLS
+bound and q**k is comparable to epsilon. The low band's n-interval has
+length O(Y), where Y=epsilon**(1+1/beta)/u tends to infinity. Use
+ceil(log_2(Y))+O(1) more parity bits. This is O(log R), so the right
+side is bounded by an absolute constant. The ballot estimate in
+cycle_point_bound.py applies also with either first bit and bounds the
+remaining prefixes by O(Y**h/(log Y)**(3/2)), with h=H(log_3 2).
+Each prefix fixes one class of n modulo its power of 2 because 3**k
+is odd. The same bound holds for minima, and multiplying by S bounds
+words in this whole low band. The finite calculation uses rational
+budget bounds and applies this count on disjoint bands before adding
+their capacities over the full minimum interval.
+
 The last predecessor also forces a height cost in that band. If its
 halving exponent is e, the last normalized term in c is (1+u)*2**(-e),
 and the earlier terms sum to at least 1-q**(R-1). Thus
@@ -262,7 +286,10 @@ from itertools import product
 from math import comb, gcd
 
 from certified_cycle_logs import log_bounds, positive_gap_bounds, unit_log_bounds
-from cycle_point_bound import coprime_to_six_through, cycle_gap_sum_bound, minimum_gap_count, odd_point_prefix_bounds
+from cycle_point_bound import (
+    coprime_to_six_through, cycle_gap_sum_bound, gap_minimum_prefix_counts,
+    minimum_gap_count, odd_point_prefix_bounds,
+)
 from phase_jump_bound import phase_support_certificate, phase_window_cycle_bound
 
 
@@ -852,6 +879,92 @@ def gap_budget_minimum_count(odd_steps: int, lower: int, upper: int, excess: Fra
     return count
 
 
+def gap_budget_band_count(
+    odd_steps: int, lower: int, upper: int, excess: Fraction, factors: tuple[Fraction, ...],
+) -> int:
+    """Charge a forced initial odd run before counting the remaining prefixes."""
+    if upper < lower:
+        return 0
+    deficit = upper * excess - 1
+    allowed = deficit + 2 * (1 - factors[-1])
+    if allowed <= 0:
+        return 0
+    length, run_factor = 0, Fraction(1)
+    while run_factor > allowed and length < odd_steps:
+        length += 1
+        run_factor *= Fraction(2, 3)
+    if run_factor > allowed:
+        return 0
+
+    # Write m = 2**length*n - 1. After the forced odd steps the value is
+    # 3**length*n - 1, so the remaining parity prefixes biject with n modulo 2**h.
+    modulus = 1 << length
+    first, last = (lower + modulus) // modulus, (upper + 1) // modulus
+    capacity = three_free_progression_count(first - 1, last - 1, modulus - 1, modulus)
+    if not length or not capacity:
+        return capacity
+    if last - first < 64:
+        # When only a few lifts remain, check their actual affine prefixes.
+        # This can exclude a single surviving residue regardless of the interval's width.
+        depth = min(2 * upper.bit_length(), odd_steps - length - 1)
+        run_scale = 3**length
+        survivors = 0
+        for index in range(first, last + 1):
+            minimum = modulus * index - 1
+            if minimum % 3 == 0:
+                continue
+            value = run_scale * index - 1
+            budget = (minimum * excess - 1 + run_factor) / run_factor
+            offset, scale, odds = 0, 1, 0
+            for time in range(1, depth + 1):
+                if value % 2:
+                    offset = 3 * offset + (1 << (time - 1))
+                    scale *= 3
+                    odds += 1
+                    value = 3 * value + 1
+                value //= 2
+                tail = factors[min(odd_steps - length - odds, len(factors) - 1)]
+                if offset + (1 << time) * tail > scale * budget:
+                    break
+            else:
+                survivors += 1
+        return survivors
+    depth = min((last - first).bit_length(), odd_steps - length - 1)
+    if depth <= 0:
+        return capacity
+    remaining = factors[min(odd_steps - length - depth, len(factors) - 1)]
+    multiplier = max(Fraction(1), (deficit + run_factor) / (run_factor * remaining))
+    counts = gap_minimum_prefix_counts(depth, multiplier, odd_start=False)
+    for steps, prefixes in enumerate(counts[1:], 1):
+        lifts = ((last - first) >> steps) + 1
+        capacity = min(capacity, prefixes * (lifts - lifts // 3))
+    return capacity
+
+
+def split_gap_budget_minimum_count(
+    odd_steps: int, lower: int, upper: int, excess: Fraction, factors: tuple[Fraction, ...],
+    prefix_gap: Fraction,
+) -> int:
+    """Cover the whole minimum interval by disjoint bands in m*excess - 1."""
+    cutoffs = {upper + 1}
+    for shift in range(1, upper.bit_length() + 1):
+        cutoff = ((1 + Fraction(1, 1 << shift)) / excess) // 1 + 1
+        if cutoff <= lower:
+            break
+        if cutoff <= upper:
+            cutoffs.add(cutoff)
+    tail = 1 - factors[-1]
+    count = 0
+    for cutoff in sorted(cutoffs):
+        count += min(
+            gap_budget_minimum_count(odd_steps, lower, cutoff - 1, excess, tail),
+            gap_budget_band_count(odd_steps, lower, cutoff - 1, excess, factors),
+            minimum_gap_count(lower, cutoff, prefix_gap),
+        )
+        lower = cutoff
+    return count
+
+
 def preceding_run_valuation_cap(upper: int, overhead: int) -> int:
     """Explicit 3-adic valuation bound for 2**a*y+1 with odd unit 3<=y<=upper."""
     # Yu: over Q for p=3 and two bases, the constant before H1*H2*log D
@@ -1340,7 +1453,7 @@ def previous_phase_cycle_bound(
 
 def solution_count_upper_bound(
     total_steps: int, odd_steps: int, min_value: int = 3, prefix_limit: int = 0, *,
-    successor_weights: bool = False, preceding_run: int = 0,
+    successor_weights: bool = False, preceding_run: int = 0, maximum_minimum: int | None = None,
 ) -> int:
     """Bound words in sols(S, R) under the floor and optional minimum's preceding run length."""
     if min_value < 3:
@@ -1354,16 +1467,17 @@ def solution_count_upper_bound(
         return 0
     gap_lower, gap_upper, log_two, terms = gap
 
-    first_odd = min_value
-    while first_odd % 6 not in (1, 5):
-        first_odd += 1
-
     grid_size = odd_steps // gcd(total_steps, odd_steps)
     minimum_limit = cycle_minimum_upper_limit(odd_steps, grid_size, gap_lower, log_two[0])
     largest_minimum = (minimum_limit.numerator - 1) // minimum_limit.denominator
-    floor_units = coprime_to_six_through(first_odd - 1)
-    minima = coprime_to_six_through(largest_minimum) - floor_units
-    gap_budget = gap_spending_bounds(odd_steps, gap_upper)
+    if maximum_minimum is not None:
+        largest_minimum = min(largest_minimum, maximum_minimum)
+    if largest_minimum < min_value:
+        return 0
+    budget_upper = gap_upper
+    if gap_upper < 1 and gap_upper - gap_lower > gap_lower**2:
+        _, budget_upper, _, _ = positive_gap_bounds(total_steps, odd_steps, quadratic_error=True)
+    gap_budget = gap_spending_bounds(odd_steps, budget_upper)
     candidate_floor = min_value
     if gap_budget is not None:
         excess, factors = gap_budget
@@ -1387,37 +1501,41 @@ def solution_count_upper_bound(
             )
     if certified_minima <= 0:
         return 0
+    prefix_gap = gap_upper if largest_minimum.bit_length() <= total_steps else 2 * gap_upper
     if gap_budget is not None:
         certified_minima = min(
-            certified_minima, gap_budget_minimum_count(odd_steps, candidate_floor, largest_minimum, excess, tail),
+            certified_minima, split_gap_budget_minimum_count(
+                odd_steps, candidate_floor, largest_minimum, excess, factors, prefix_gap,
+            ),
         )
     if preceding_run:
         alpha_lower = Fraction(total_steps, odd_steps) - gap_upper / (odd_steps * log_two[0])
         certified_minima = min(certified_minima, preceding_run_minimum_count(
             total_steps, odd_steps, candidate_floor, largest_minimum, preceding_run, alpha_lower,
         ))
-    prefix_gap = gap_upper if largest_minimum.bit_length() <= total_steps else 2 * gap_upper
     certified_minima = min(certified_minima, minimum_gap_count(candidate_floor, largest_minimum + 1, prefix_gap))
     if certified_minima == 0:
         return 0
-    if min_value >= 2**14:
-        gap_count = cycle_gap_sum_bound(min_value) / gap_lower
-        minima = min(minima, (gap_count.numerator - 1) // gap_count.denominator)
-        if minima == 0:
+    if candidate_floor >= 2**14:
+        gap_count = cycle_gap_sum_bound(candidate_floor) / gap_lower
+        certified_minima = min(certified_minima, (gap_count.numerator - 1) // gap_count.denominator)
+        if certified_minima == 0:
             return 0
 
-    lower = packed_cycle_bound(first_odd, odd_steps, gap_lower, minima, log_two, terms)
-    lower = halving_cost_count_bound(total_steps, odd_steps, min_value, lower,
+    first_odd = candidate_floor
+    while first_odd % 6 not in (1, 5):
+        first_odd += 1
+    lower = packed_cycle_bound(first_odd, odd_steps, gap_lower, certified_minima, log_two, terms)
+    lower = halving_cost_count_bound(total_steps, odd_steps, candidate_floor, lower,
                                      gap_lower, log_two, terms)
-    lower = low_band_cycle_bound(min_value, odd_steps, gap_lower, lower)
-    lower = joint_band_cycle_bound(min_value, total_steps, odd_steps, gap_lower, lower)
+    lower = low_band_cycle_bound(candidate_floor, odd_steps, gap_lower, lower)
+    lower = joint_band_cycle_bound(candidate_floor, total_steps, odd_steps, gap_lower, lower)
     if successor_weights:
-        lower = successor_band_cycle_bound(min_value, total_steps, odd_steps, gap_lower, lower)
-    lower = split_minimum_cycle_bound(min_value, odd_steps, gap_lower, lower)
+        lower = successor_band_cycle_bound(candidate_floor, total_steps, odd_steps, gap_lower, lower)
+    lower = split_minimum_cycle_bound(candidate_floor, odd_steps, gap_lower, lower)
     lower = phase_point_cycle_bound(
-        min_value, total_steps, odd_steps, gap_lower, gap_upper, log_two[0], lower, gap_budget=gap_budget,
+        candidate_floor, total_steps, odd_steps, gap_lower, gap_upper, log_two[0], lower, gap_budget=gap_budget,
     )
-    lower = min(lower, certified_minima)
     if lower > 0 and prefix_limit > 0:
         lower = prefix_candidate_count(
             total_steps, odd_steps, candidate_floor, largest_minimum, prefix_limit,
@@ -1432,6 +1550,7 @@ def main() -> None:
     parser.add_argument("total_steps", type=int, metavar="S")
     parser.add_argument("odd_steps", type=int, metavar="R")
     parser.add_argument("--min-value", type=int, default=3, metavar="B")
+    parser.add_argument("--max-minimum", type=int, metavar="U")
     parser.add_argument("--prefix-limit", type=int, default=0, metavar="STEPS")
     parser.add_argument("--preceding-run-at-least", type=int, default=0, metavar="ODDS")
     parser.add_argument("--successor-weights", action="store_true")
@@ -1443,7 +1562,10 @@ def main() -> None:
     bound = solution_count_upper_bound(
         args.total_steps, args.odd_steps, args.min_value, args.prefix_limit,
         successor_weights=args.successor_weights, preceding_run=args.preceding_run_at_least,
+        maximum_minimum=args.max_minimum,
     )
+    if args.max_minimum is not None:
+        print(f"Counting only cycles with minimum at most {args.max_minimum}.")
     if args.preceding_run_at_least:
         print(f"Counting only cycles whose minimum follows a run of at least {args.preceding_run_at_least} odd values.")
     print(f"S={args.total_steps}, R={args.odd_steps}, B={args.min_value}: N <= {bound}")

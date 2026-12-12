@@ -39,32 +39,53 @@ multiplicative correction over (3**j/2**length) is at most exp(2*Gamma),
 using at most two laps of the same cycle. This applies at every height.
 
 Put alpha=log_2(3), p=1/alpha and h=-p*log_2(p)-(1-p)*log_2(1-p).
-In a shell [2**t,2**(t+1)), taking t steps sends every point with at
-most p*t-O(1) odd inputs below 2**(t-d), for any fixed d>0 chosen in
-advance. The other prefixes have at least p*t-O(1) odd inputs, so their
-count is O(2**(h*t)/sqrt(t)) by Stirling and the geometric ratio of
-successive binomial terms. With F(t) counting cyclic points below 2**t,
-injectivity gives F(t+1)<=F(t)+F(t-d)+O(2**(h*t)/sqrt(t)). Choose d
-with 1+2**(-h*d)<2**h. Induction, enlarging the constant for the initial
-shells, proves F(t)=O(2**(h*t)/sqrt(t)). Summing over shells bounds the
-gap of every collection with minima >=X by
-    O(X**(h-1)/sqrt(log(X))).
+For a word of length t, let A(j) count its first j odd inputs. Under
+independent Bernoulli(p) bits Z_j=A(j)-p*j is a centered bounded walk.
+We use a logarithmic boundary at both ends. For either sign of the
+increments, survival above -a-g(j), with a>=0 and g(j)=b*ln(j+1), has
+probability O_b((1+a)/sqrt(n)) through time n. Here is a derivation
+from the flat-boundary inequality of Addario-Berry and Reed, Lemma
+3(iii), arxiv.org/abs/0802.2491. Let tau be the first crossing below
+-a-g(j), m=floor(n/2) and M a bound on one increment. The flat bound
+gives P(tau>j)=O((1+a+g(j))/sqrt(j+1)). Bounded optional stopping yields
+    E[Z_m; tau>m] = -E[Z_tau; tau<=m]
+        <= a+M+sum_{k=1}^m (g(k)-g(k-1))*P(tau>=k) = O_b(1+a),
+since the sum is bounded by a constant times
+sum_{k>=1}(1+a+ln(k+1))/k**(3/2). On survival to m, flatten the remaining
+boundary at -a-g(n) and apply the flat inequality again. The resulting
+bound is O(n**(-1/2)) times E[1+a+g(n)+Z_m; tau>m]. The last expectation
+is O_b(1+a) by the stopped-height bound and the crude bound on
+g(n)*P(tau>m). This proves the stated survival estimate uniformly in a.
 
-For a minimum in shell t, let A(j) be the odd count of the first j
-steps. Every prefix satisfies A(j)-p*j >= -2*Gamma/ln(3), since its
-value is at least the minimum. Under independent Bernoulli(p) bits,
-Z_j=A(j)-p*j is a centered random walk. The probability of the barrier
-event with Z_t in [u,u+1) is O((1+max(u,0))/t**(3/2)), uniformly for
-u>=-2*Gamma/ln(3)-1. To see it, split into three pieces. The first
-and reversed last pieces have survival probabilities bounded by the
-constant barrier and by 1+max(u,0), respectively, times t**(-1/2)
-(Addario-Berry and Reed, Lemma 3(iii), arxiv.org/abs/0802.2491).
-Conditionally on those two pieces the middle endpoint has probability
-O(t**(-1/2)) to land in the interval, by the binomial local bound.
-Each word has tilted probability 2**(-h*t)*(p/(1-p))**Z_t. Undoing
-the tilt and summing the geometrically discounted endpoint bins gives
-O(2**(h*t)/t**(3/2)) allowed words. The parity-residue bijection gives
-at most that many minima in shell t, and O(X**h/(log(X))**(3/2)) below X.
+In shell [2**t,2**(t+1)), choose a fixed B with h*B>1 and an integer d>0.
+At step j put ell_j=ceil(B*log_2(min(j,t-j)+1)). A point whose j-th
+iterate is below 2**(t-d-ell_j) for any 1<=j<=t is counted by the sum of
+the cyclic-point capacities below those cutoffs, using injectivity at
+each fixed j. Every remaining word satisfies
+    Z_j >= -a-b*ln(min(j,t-j)+1)
+for constants a,b from d,B and the bounded prefix correction. In
+particular Z_t>=-a. For an endpoint in [u,u+1), split the path into
+three pieces. The first and reversed last pieces satisfy logarithmic
+boundaries starting at shifts a and a+max(u+1,0), respectively. Their
+combined survival probability is O((1+max(u,0))/t). Independently, the
+middle piece has probability O(t**(-1/2)) to land in the required unit
+interval, by the binomial local bound. Each word has tilted probability
+2**(-h*t)*(p/(1-p))**Z_t. Undoing the tilt and summing the geometrically
+discounted endpoint bins bounds the surviving words by
+O(2**(h*t)/(t+1)**(3/2)). The parity-residue bijection counts at most
+one starting value in the shell per word.
+
+Let F(t) count all cyclic points below 2**t, and E(t)=2**(h*t)/(t+1)**(3/2).
+The shell argument gives
+    F(t+1) <= F(t) + sum_{j=1}^t F(t-d-ell_j) + O(E(t)).
+For large t all t-d-ell_j>=t/2. Thus the sum of earlier envelopes divided
+by E(t) is at most 2**(5/2-h*d)*sum_{k>=1} k**(-h*B). Choose d so this is
+strictly below 2**h-1. Since E(t+1)/E(t) tends to 2**h, induction with a
+sufficiently large constant gives F(t)=O(E(t)). In particular the count
+of *all* cyclic points below X is O(X**h/log(X)**(3/2)). Summing over
+shells bounds the total gap of cycles with minima >=X by
+O(X**(h-1)/log(X)**(3/2)). Also sum(x**(-h)) over cyclic points converges,
+by the summable dyadic factor (t+1)**(-3/2).
 """
 
 import argparse
@@ -72,7 +93,7 @@ from bisect import bisect_right
 from collections.abc import Iterator
 from decimal import Decimal
 from fractions import Fraction
-from functools import cache
+from functools import cache, lru_cache
 from math import comb
 
 def not_divisible_by_three_through(value: int) -> int:
@@ -267,10 +288,10 @@ def minimum_cutoff_for_count(floor: int, capacity: int) -> int:
     return floor + (1 << lower)
 
 
-@cache
-def gap_minimum_prefix_counts(steps: int, multiplier: Fraction) -> tuple[int, ...]:
-    """Count odd-start words satisfying 3**odd_count*multiplier >= 2**depth."""
-    counts = [0, 1]
+@lru_cache(maxsize=256)
+def gap_minimum_prefix_counts(steps: int, multiplier: Fraction, *, odd_start: bool = True) -> tuple[int, ...]:
+    """Count words satisfying 3**odd_count*multiplier >= 2**depth at every prefix."""
+    counts = [int(not odd_start), 1]
     correction = multiplier
     totals = [1]
     for depth in range(1, steps + 1):

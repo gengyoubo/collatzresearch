@@ -66,3 +66,5 @@ import CollatzLean.CycleCert
 import CollatzLean.CycleTail
 import CollatzLean.ChristoffelClosedForm
 import CollatzLean.FareyMediant
+import CollatzLean.OneSwapClosedForm
+import CollatzLean.MultiPeakValuation

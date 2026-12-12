@@ -58,3 +58,5 @@ import CollatzLean.CycleLength
 import CollatzLean.ThetaZeroSum
 import CollatzLean.BlockCycles
 import CollatzLean.LatticeGcd
+import CollatzLean.Barina
+import CollatzLean.BarinaGap

@@ -809,14 +809,8 @@ def cycle_minimum_upper_limit(odd_steps: int, grid_size: int, gap_lower: Fractio
     return min(ordinary, phase)
 
 
-def phase_point_cycle_bound(
-    floor: int, total_steps: int, odd_steps: int, gap_lower: Fraction,
-    gap_upper: Fraction, log_two_lower: Fraction, limit: int,
-) -> int:
-    """Combine cyclic point counts with a phase-dependent reciprocal tail."""
-    if not limit:
-        return 0
-    phase_average = 1 / (2 * log_two_lower) + Fraction(gcd(total_steps, odd_steps), 2 * odd_steps) + gap_upper
+def phase_point_profile(floor: int, odd_steps: int, gap_lower: Fraction) -> list[tuple[int, int]]:
+    """Return the height cutoffs and cumulative odd capacities used in the phase bound."""
     reciprocal_scale = Fraction(odd_steps, 3) / gap_lower
     last_power = max(floor.bit_length(), (reciprocal_scale.numerator // reciprocal_scale.denominator).bit_length())
     last_power = min(400, last_power + 7)
@@ -825,6 +819,18 @@ def phase_point_cycle_bound(
     for end, capacity in odd_point_prefix_bounds(floor, last_power, subdivision_power=3):
         first, previous = profile[-1]
         profile.append((end, min(capacity, previous + low_band_capacity(floor, first, end - 1))))
+    return profile
+
+
+def phase_point_cycle_bound(
+    floor: int, total_steps: int, odd_steps: int, gap_lower: Fraction,
+    gap_upper: Fraction, log_two_lower: Fraction, limit: int,
+) -> int:
+    """Combine cyclic point counts with a phase-dependent reciprocal tail."""
+    if not limit:
+        return 0
+    phase_average = 1 / (2 * log_two_lower) + Fraction(gcd(total_steps, odd_steps), 2 * odd_steps) + gap_upper
+    profile = phase_point_profile(floor, odd_steps, gap_lower)
 
     ordinary_weight = Fraction(0)
     phase_cutoffs = []

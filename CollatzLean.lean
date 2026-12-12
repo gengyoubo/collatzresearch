@@ -68,3 +68,6 @@ import CollatzLean.ChristoffelClosedForm
 import CollatzLean.FareyMediant
 import CollatzLean.OneSwapClosedForm
 import CollatzLean.MultiPeakValuation
+import CollatzLean.MultiPeakFactors
+import CollatzLean.MultiPeakResidues
+import CollatzLean.MultiPeakBlockCount

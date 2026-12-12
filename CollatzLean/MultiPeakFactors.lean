@@ -370,6 +370,74 @@ theorem carry_add (c : PeakCycle m) (i : Fin m) (k l : ℕ) :
         2 ^ c.transferHalvings i k * c.carry (i + (k : Fin m)) l := by ring
     _ = _ := by rw [c.transfer_u i k]; ring
 
+/-- 在闭合分母的任意 6-互素因子上，互补两段的公因子必须完全相同。 -/
+theorem gcd_complementary_carries (c : PeakCycle m) (i : Fin m) {k q : ℕ}
+    (hk : k ≤ m) (hq : q.Coprime 6) (hD : q ∣ 2 ^ c.S - 3 ^ c.R) :
+    q.gcd (c.carry i k) = q.gcd (c.carry (i + (k : Fin m)) (m - k)) := by
+  have hsplit := c.carry_add i k (m - k)
+  rw [Nat.add_sub_of_le hk] at hsplit
+  have hfactor {d : ℕ} (hd : d ∣ q) :
+      d ∣ c.carry i k ↔ d ∣ c.carry (i + (k : Fin m)) (m - k) := by
+    have hd6 := hq.of_dvd_left hd
+    have h2 := (hd6.of_dvd_right (by decide : 2 ∣ 6)).pow_right (c.transferHalvings i k)
+    have h3 := (hd6.of_dvd_right (by decide : 3 ∣ 6)).pow_right
+      (c.transferAscents (i + (k : Fin m)) (m - k))
+    have hfull : d ∣ c.carry i m := by
+      rw [c.carry_full]
+      exact dvd_mul_of_dvd_left (hd.trans hD) _
+    rw [hsplit] at hfull
+    constructor
+    · intro h
+      exact h2.dvd_mul_left.mp ((Nat.dvd_add_right (h3.dvd_mul_left.mpr h)).mp hfull)
+    · intro h
+      exact h3.dvd_mul_left.mp ((Nat.dvd_add_left (h2.dvd_mul_left.mpr h)).mp hfull)
+  apply Nat.dvd_antisymm
+  · exact Nat.dvd_gcd (Nat.gcd_dvd_left _ _)
+      ((hfactor (Nat.gcd_dvd_left _ _)).mp (Nat.gcd_dvd_right _ _))
+  · exact Nat.dvd_gcd (Nat.gcd_dvd_left _ _)
+      ((hfactor (Nat.gcd_dvd_left _ _)).mpr (Nat.gcd_dvd_right _ _))
+
+/-- 若一个分母因子能穿过整圈其余下降段，它也必须能穿过剩下的一段。 -/
+theorem exceptional_descent_dvd_of_denominator_factor (c : PeakCycle m) (i : Fin m) {q : ℕ}
+    (hq : q.Coprime 6) (hD : q ∣ 2 ^ c.S - 3 ^ c.R)
+    (hrest : ∀ j < m - 1, q ∣ 2 ^ c.b (i + 1 + (j : Fin m)) - 1) :
+    q ∣ 2 ^ c.b i - 1 := by
+  have hm : 1 ≤ m := Nat.pos_of_ne_zero (NeZero.ne m)
+  have h := c.gcd_complementary_carries i hm hq hD
+  rw [Nat.gcd_eq_left (c.dvd_carry (i + 1) (m - 1) q hrest)] at h
+  have hd := Nat.gcd_dvd_right q (c.carry i 1)
+  rw [h] at hd
+  simpa [carry, transferHalvings] using hd
+
+/-- 若其余下降平移量都被整除，两个例外项必须在闭合分母的因子上抵消。 -/
+theorem two_exceptional_descents_dvd (c : PeakCycle m) (i : Fin m) {k q : ℕ}
+    (hk : k + 2 ≤ m) (hq : q.Coprime 6) (hD : q ∣ 2 ^ c.S - 3 ^ c.R)
+    (hmid : ∀ t < k, q ∣ 2 ^ c.b (i + 1 + (t : Fin m)) - 1)
+    (hrest : ∀ t < m - (k + 2), q ∣ 2 ^ c.b (i + ((k + 2 : ℕ) : Fin m) + (t : Fin m)) - 1) :
+    q ∣ 3 ^ c.transferAscents (i + 1) (k + 1) * (2 ^ c.b i - 1) +
+      2 ^ c.transferHalvings i (k + 1) * (2 ^ c.b (i + ((k + 1 : ℕ) : Fin m)) - 1) := by
+  have hg := c.gcd_complementary_carries i hk hq hD
+  rw [Nat.gcd_eq_left (c.dvd_carry _ _ q hrest)] at hg
+  have hd := Nat.gcd_dvd_right q (c.carry i (k + 2))
+  rw [hg] at hd
+  have hblock := c.carry_add i 1 k
+  rw [Nat.add_comm 1 k, Nat.cast_one] at hblock
+  have hfirst : c.carry i 1 = 2 ^ c.b i - 1 := by simp [carry, transferHalvings]
+  rw [hfirst] at hblock
+  have ha : c.transferAscents (i + 1) (k + 1) = c.transferAscents (i + 1) k +
+      c.a (i + ((k + 1 : ℕ) : Fin m)) := by
+    have h := Finset.sum_range_succ (fun j : ℕ => c.a (i + 1 + (j : Fin m))) k
+    simpa [transferAscents, Nat.cast_add, add_assoc, add_comm, add_left_comm] using h
+  have hsplit : c.carry i (k + 2) =
+      3 ^ c.transferAscents (i + 1) (k + 1) * (2 ^ c.b i - 1) +
+        2 ^ c.transferHalvings i (k + 1) * (2 ^ c.b (i + ((k + 1 : ℕ) : Fin m)) - 1) +
+        3 ^ c.a (i + ((k + 1 : ℕ) : Fin m)) * (2 ^ c.transferHalvings i 1 * c.carry (i + 1) k) := by
+    rw [show k + 2 = k + 1 + 1 by omega, carry, hblock, ha, pow_add]
+    ring
+  rw [hsplit] at hd
+  exact (Nat.dvd_add_left (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right
+    (c.dvd_carry (i + 1) k q hmid) _) _)).mp hd
+
 /-- 两条互补峰段共享的因子，在与闭合分母约分后仍整除两端。 -/
 theorem arc_factor_div_gcd_dvd_z_gcd (c : PeakCycle m) (i : Fin m) {k d : ℕ}
     (hk : k ≤ m) (hd : d.Coprime 6) (hf : d ∣ c.carry i k)

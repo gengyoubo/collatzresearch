@@ -15,6 +15,10 @@ peak can therefore constrain the residue lifts at every other peak.
 When q shares prime factors with the closing denominator, the optional
 closure lift retains enough precision to divide out its entire part
 supported on q. The resulting closing residue modulo q is unique.
+
+Alternatively, short peak arcs supply their own moduli. The part of an
+arc's carry coprime to 6 contains the exact gcd of its endpoint units.
+Lift the closure at each such modulus and combine the endpoint residues.
 """
 
 import argparse
@@ -44,9 +48,12 @@ def residue_profile(ascents: tuple[int, ...], descents: tuple[int, ...], modulus
     return [offset for _, offset in prefixes], slope, drift
 
 
-def _validate_shape(ascents: tuple[int, ...], descents: tuple[int, ...], modulus: int) -> None:
+def _validate_shape(ascents: tuple[int, ...], descents: tuple[int, ...]) -> None:
     if not ascents or len(ascents) != len(descents) or min(ascents + descents) < 1:
         raise ValueError("require nonempty, equally long lists of positive ascent and descent lengths")
+
+
+def _validate_modulus(modulus: int) -> None:
     if modulus < 2 or gcd(modulus, 6) != 1:
         raise ValueError("require a modulus greater than 1 and coprime to 6")
 
@@ -94,7 +101,8 @@ def factor_gap_upper_bound(
     ascents: tuple[int, ...], descents: tuple[int, ...], modulus: int, *, lift_closure: bool = False,
 ) -> tuple[int, Fraction | None, tuple[int, ...]]:
     """Return the closing residue count, gap bound, and forced factor at each peak."""
-    _validate_shape(ascents, descents, modulus)
+    _validate_shape(ascents, descents)
+    _validate_modulus(modulus)
     offsets, slope, drift = residue_profile(ascents, descents, modulus)
     class_count, starts = _closing_residues_for_shape(ascents, descents, modulus, slope, drift, lift_closure)
     if not class_count:
@@ -114,6 +122,57 @@ def factor_gap_upper_bound(
         )
         upper = max(upper, budget)
     return class_count, upper, forced_factors
+
+
+def arc_factor_profile(
+    ascents: tuple[int, ...], descents: tuple[int, ...], arc_length: int,
+) -> tuple[tuple[int, ...], list[tuple[int, int]]] | None:
+    """Return adjacent gcds and each u_i's (residue, modulus), or a closure failure."""
+    _validate_shape(ascents, descents)
+    if arc_length < 1:
+        raise ValueError("require a positive arc length")
+    peaks = len(ascents)
+    adjacent_moduli = [1] * peaks if peaks > 1 else []
+    endpoints: dict[int, set[int]] = {}
+    triples = tuple(3**a for a in ascents)
+    shifts = tuple((1 << b) - 1 for b in descents)
+    for start in range(peaks):
+        carry, halvings = 0, 0
+        for length in range(1, min(arc_length, peaks - 1) + 1):
+            end = (start + length) % peaks
+            edge = (end - 1) % peaks
+            carry = triples[edge] * carry + (shifts[edge] << halvings)
+            halvings += ascents[end] + descents[edge]
+            modulus = carry  # The first carry term is odd and all later terms are even.
+            while modulus % 3 == 0:
+                modulus //= 3
+            if length == 1:
+                adjacent_moduli[start] = modulus
+            if modulus > 1:
+                endpoints.setdefault(modulus, set()).update((start, end))
+
+    residues = [(1, 2)] * peaks
+    for modulus, indices in endpoints.items():
+        prefixes, slope, drift = _residue_prefixes(ascents, descents, modulus)
+        count, starts = _closing_residues_for_shape(ascents, descents, modulus, slope, drift, True)
+        if not count:
+            return None
+        for i in indices:
+            phase, offset = prefixes[i]
+            inverse = pow(phase * pow(2, ascents[i], modulus), -1, modulus)
+            value = (starts.start + offset) * inverse % modulus
+            previous, stride = residues[i]
+            shared = gcd(stride, modulus)
+            difference = value - previous
+            if difference % shared:
+                return None
+            new_part = modulus // shared
+            if new_part > 1:
+                step = difference // shared * pow(stride // shared, -1, new_part) % new_part
+                residues[i] = previous + stride * step, stride * new_part
+
+    adjacent_gcds = tuple(gcd(modulus, residues[i][0]) for i, modulus in enumerate(adjacent_moduli))
+    return adjacent_gcds, residues
 
 
 def _relative_peak_caps(
@@ -137,10 +196,10 @@ def _relative_peak_caps(
 
 
 def _propagate_lifts(
-    first: list[int], caps: list[int], stride: int, scales: list[Fraction], turn: Fraction,
+    first: list[int], caps: list[int], strides: list[int], scales: list[Fraction], turn: Fraction,
 ) -> list[int] | None:
     """Tighten all lifts by the ordering of the normalized heights over one lap."""
-    last = [r + stride * ((cap - r) // stride) for r, cap in zip(first, caps, strict=True)]
+    last = [r + stride * ((cap - r) // stride) for r, cap, stride in zip(first, caps, strides, strict=True)]
     if any(r > hi for r, hi in zip(first, last, strict=True)):
         return None
 
@@ -150,6 +209,7 @@ def _propagate_lifts(
     tail_upper = list(accumulate(reversed(upper), min))[::-1]
     lifts = []
     for j, (lo, hi) in enumerate(zip(accumulate(lower, max), accumulate(upper, min), strict=True)):
+        stride = strides[j]
         lo = max(lo, tail_lower[j] / turn) / scales[j]
         hi = min(hi * turn, tail_upper[j]) / scales[j]
         offset = (lo - first[j]) / stride
@@ -160,12 +220,25 @@ def _propagate_lifts(
     return lifts
 
 
+def _gap_budget_from_lifts(
+    lifts: list[int], ascents: tuple[int, ...], triples: tuple[int, ...], descents: tuple[int, ...],
+) -> Fraction:
+    bottoms = [scale * lift - 1 for scale, lift in zip(ascents, lifts, strict=True)]
+    next_bottoms = (*bottoms[1:], bottoms[0])
+    return sum(
+        (Fraction(b - 1, max(a * lift, b * next_bottom + 1))
+         for a, b, lift, next_bottom in zip(triples, descents, lifts, next_bottoms, strict=True)),
+        Fraction(0),
+    )
+
+
 def propagated_gap_upper_bound(
     ascents: tuple[int, ...], descents: tuple[int, ...], modulus: int, gap_lower: Fraction,
     *, lift_closure: bool = False,
 ) -> tuple[int, int, Fraction | None]:
     """Return closing roots, height-compatible roots, and a bound using all compatible lifts."""
-    _validate_shape(ascents, descents, modulus)
+    _validate_shape(ascents, descents)
+    _validate_modulus(modulus)
     if gap_lower <= 0:
         raise ValueError("require a positive certified lower bound for the gap")
     prefixes, slope, drift = _residue_prefixes(ascents, descents, modulus)
@@ -178,6 +251,7 @@ def propagated_gap_upper_bound(
     ascent_scales = tuple(1 << a for a in ascents)
     triple_scales = tuple(3**a for a in ascents)
     descent_scales = tuple(1 << b for b in descents)
+    strides = [2 * modulus] * len(ascents)
     upper = None
     survivors = 0
     for start in starts:
@@ -185,17 +259,10 @@ def propagated_gap_upper_bound(
         for (_, shift), inv in zip(prefixes, inverse, strict=True):
             lift = (start + shift) * inv % modulus
             first.append(lift if lift % 2 else lift + modulus)
-        lifts = _propagate_lifts(first, caps, 2 * modulus, scales, turn)
+        lifts = _propagate_lifts(first, caps, strides, scales, turn)
         if lifts is not None:
             survivors += 1
-            bottoms = [scale * lift - 1 for scale, lift in zip(ascent_scales, lifts, strict=True)]
-            next_bottoms = (*bottoms[1:], bottoms[0])
-            # For an actual peak both expressions lower-bound the same denominator.
-            budget = sum(
-                (Fraction(b - 1, max(a * lift, b * next_bottom + 1))
-                 for a, b, lift, next_bottom in zip(triple_scales, descent_scales, lifts, next_bottoms, strict=True)),
-                Fraction(0),
-            )
+            budget = _gap_budget_from_lifts(lifts, ascent_scales, triple_scales, descent_scales)
             upper = budget if upper is None else max(upper, budget)
     return class_count, survivors, upper
 
@@ -204,19 +271,45 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ascents", type=int, nargs="+", required=True, metavar="A")
     parser.add_argument("--descents", type=int, nargs="+", required=True, metavar="B")
-    parser.add_argument("--modulus", type=int, required=True, metavar="Q")
+    modulus_choice = parser.add_mutually_exclusive_group(required=True)
+    modulus_choice.add_argument("--modulus", type=int, metavar="Q")
+    modulus_choice.add_argument("--arc-length", type=int, metavar="K", help="derive moduli from arcs of up to K peaks")
     parser.add_argument("--propagate-heights", action="store_true")
     parser.add_argument("--lift-closure", action="store_true")
     args = parser.parse_args()
     ascents, descents = tuple(args.ascents), tuple(args.descents)
     odd_steps = sum(ascents)
     try:
-        _validate_shape(ascents, descents, args.modulus)
+        _validate_shape(ascents, descents)
+        if args.modulus is not None:
+            _validate_modulus(args.modulus)
+        elif args.arc_length < 1:
+            raise ValueError("require a positive arc length")
     except ValueError as error:
         parser.error(str(error))
     gap = positive_gap_bounds(odd_steps + sum(descents), odd_steps)
     if gap is None:
         print("Excluded because the cycle gap is nonpositive.")
+        return
+    if args.arc_length is not None:
+        profile = arc_factor_profile(ascents, descents, args.arc_length)
+        if profile is None:
+            print("Excluded because a short-arc modulus fails the denominator lift.")
+            return
+        adjacent, residues = profile
+        print(f"Required adjacent gcds: {adjacent}")
+        print(f"Required (residue, modulus) for the odd parts: {residues}")
+        lifts = [first for first, _ in residues]
+        if args.propagate_heights:
+            scales, turn, caps = _relative_peak_caps(ascents, descents, gap[0])
+            lifts = _propagate_lifts(lifts, caps, [stride for _, stride in residues], scales, turn)
+            if lifts is None:
+                print("Excluded because the short-arc residues admit no required peak heights.")
+                return
+        upper = _gap_budget_from_lifts(lifts, tuple(1 << a for a in ascents),
+                                      tuple(3**a for a in ascents), tuple(1 << b for b in descents))
+        print(f"Rational upper bound for the gap: {upper}")
+        print("Excluded by the gap bound." if upper <= gap[0] else "Inconclusive at this arc length.")
         return
     if args.propagate_heights:
         count, survivors, upper = propagated_gap_upper_bound(

@@ -60,3 +60,7 @@ import CollatzLean.BlockCycles
 import CollatzLean.LatticeGcd
 import CollatzLean.Barina
 import CollatzLean.BarinaGap
+import CollatzLean.CycleCount
+import CollatzLean.BarinaCertData
+import CollatzLean.CycleCert
+import CollatzLean.CycleTail

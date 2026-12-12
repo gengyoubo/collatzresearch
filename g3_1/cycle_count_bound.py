@@ -83,6 +83,90 @@ The optional prefix sieve bounds the count again by the number of possible
 minima left after testing parity prefixes. A minimum's first S-1 iterates
 must be strictly above it. Each prefix is an affine map on one residue class,
 so inequalities for a whole class can be checked using integer arithmetic.
+
+The total additive numerator also bounds a minimum from below. Write
+u=exp(gap)-1 and q=2/3. For any prefix of t steps with j odd inputs and
+numerator c_t, the remaining suffix has numerator at least
+3**(R-j)-2**(R-j), by placing all its odd steps first. Thus
+    m*u >= (c_t + 2**t*(1-q**(R-j))) / 3**j.
+This bound is nondecreasing along a prefix. It stays nondecreasing when
+the positive factors 1-q**k are frozen at a bounded k. Consequently
+the prefix count can spend the total gap on every prefix, including the
+minimum cost of finishing the cycle.
+
+In odd-to-odd time at a minimum m, let v=v_2(m+1). The first v-1
+transitions have exponent 1, because x_j+1=(3/2)**j*(m+1) on that
+run. The next has exponent >=2. Since S>R, it occurs by transition R.
+Using the odd-prefix numerator at that transition and charging the
+remaining minimum cost gives
+    m*u >= 1+q**v-2*q**R.
+This partitions the candidate minima into residue classes
+m=2**v-1 mod 2**(v+1), with a separate lower bound in each class.
+Writing beta=log_2(3/2), the inequality forces
+m*u >= 1+Omega(u**beta) as u tends to zero on actual cycles: v is at
+most log_2(m+1), and the BLS lower gap gives q**R=o(u**beta). It
+suffices to check m<=2/u, since larger m already satisfy the claim.
+More generally the low band m*u<=1+u**tau requires
+2**v>=c*u**(-tau/beta) and has width O(u**(tau-1)). Thus it contains
+at most one possible minimum for tau>beta/(1+beta), and none for
+tau>beta. These are counts for the low band of every period pair.
+The last predecessor also forces a height cost in that band. If its
+halving exponent is e, the last normalized term in c is (1+u)*2**(-e),
+and the earlier terms sum to at least 1-q**(R-1). Thus
+    max(x_i)/m >= (1+u)/(3*(m*u-1+q**(R-1))) - 1/(3*m).
+In particular the band m*u<=1+u**tau requires odd span Omega(u**(-tau)).
+
+A run of v odd values followed by a descent with a extra halvings
+ends at a head y satisfying 3**v | (2**a*y+1), since the preceding
+head x satisfies (3/2)**v*(x+1)=2**a*y+1. For heads y<=U preceded by
+at least h odd values, any two possible pairs (a,y), (a',y') with
+a' >= a satisfy 3**h | (2**(a'-a)*y'-y). If 2**(a'-a)*U < 3**h,
+this implies equality of the original pairs, since y and y' are odd.
+Thus the descent exponents of distinct candidates are separated by
+at least floor(h*log_2(3))-bit_length(U)+1. At a global minimum, x>=y
+in the run formula and therefore a>v*log_2(3/2). Together with
+a<=S-R, the spacing bounds the number of cycle minima preceded by
+such a run. For h>=27*R/100 there is at most one for sufficiently
+large R: log_2(U)=O(log(R)) by the BLS gap bound, and (S-R)/R tends
+to log_2(3/2) by the total gap budget. The width of the allowed
+descent exponents is then below the minimum spacing. No assumption
+on the maximum of the cycle is needed for this count.
+
+There is a second packing bound on all cycles using whole odd runs.
+A head y follows an exponent e>=2 and starts a run of v=v_2(y+1)
+successive odd values with j-th value (3/2)**j*(y+1)-1, 0<=j<v.
+The gap contributed by this run is exactly log(1+(1-(2/3)**v)/y),
+by telescoping the all-odd affine formula through its last odd input.
+The lengths sum to R; the incoming costs e-1 sum to S-R. Each head is
+in the exact residue class 2**v-1 modulo 2**(v+1), and its class mod 9
+gives a minimum incoming e>=2 because the preceding odd value is a unit
+mod 3. The gap-budget lower bound on an odd value also applies to each
+head, by rotating the full cycle to start there.
+
+For cutoff X, prices a/X for each unit of run length and b/X for each
+extra halving cover all heads above X whenever a*v+b>=1-(2/3)**v.
+For a band [L,U), a head of length v contributes at most
+(1-(2/3)**v)/L. Below X it also occupies at least one cyclic-point slot
+for every run value guaranteed below X by the band endpoint U. Charge
+a price z for those slots and add back z times the cumulative capacity
+at X. The remaining positive scores fill the nested band capacities.
+Thus for K cycles, K*(gap-a*R/X-b*(S-R)/X) is bounded above by that
+packed score plus the slot-charge allowance. Classes v above the chosen
+precision are pooled, using their minimum length, weight at most 1/y,
+and the congruence shared by all of them.
+
+The phase tail offers a second way to price the same runs. For each head
+charge only the sum of folded reciprocal excesses of its successive odd
+states, each evaluated at its lower height from the band endpoint L.
+The phase average pays the common reciprocal tail for all R points.
+Heads above X have zero excess, so this version can use arbitrary
+nonnegative prices for length and incoming cost. For the pooled long-run
+class, the remaining excess is bounded by the geometric reciprocal tail.
+Slot prices can also be charged at several nested cutoffs at once,
+using the guaranteed occupancy from the run at each cutoff. Each price
+is paid back once from the corresponding cumulative capacity, including
+when several of the cutoffs count the same generated odd point.
+
 Fixed depth d alone cannot handle the whole near-resonant range: starts
 congruent to -1 modulo 2**d rise for all d steps, and the admissible interval
 for minima grows at least linearly with R when S = ceil(R*log_2(3)).
@@ -157,7 +241,7 @@ Use --successor-weights to enable these more expensive edge-based bounds.
 import argparse
 from bisect import bisect_left
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from fractions import Fraction
 from functools import cache
 from itertools import product
@@ -699,6 +783,78 @@ def halving_cost_count_bound(
     return cycle_limit
 
 
+def gap_spending_bounds(odd_steps: int, gap_upper: Fraction) -> tuple[Fraction, tuple[Fraction, ...]] | None:
+    """Upper bound exp(gap)-1 and lower bounds on the remaining odd-step factors."""
+    if gap_upper >= 1:
+        return None
+    # After the quadratic term, successive terms of the exponential have ratio <= gap_upper/3.
+    upper = gap_upper + gap_upper**2 / (2 * (1 - gap_upper / 3))
+    bits = max(1, upper.denominator.bit_length() - upper.numerator.bit_length() + 1)
+    factors = [Fraction(0)]
+    remaining = Fraction(1)
+    for _ in range(min(odd_steps, 4 * bits + 8)):
+        remaining *= Fraction(2, 3)
+        factors.append(1 - remaining)
+    return upper, tuple(factors)
+
+
+def gap_budget_minimum_floor(odd_steps: int, upper: Fraction, tail: Fraction) -> int:
+    """Lower bound the minimum using v_2(m+1) <= floor(log_2(m+1))."""
+    first = 1
+    last = -((-2 * upper.denominator) // upper.numerator)
+    while first < last:
+        middle = (first + last) // 2
+        valuation_cap = min(odd_steps, (middle + 1).bit_length() - 1)
+        if middle * upper >= 1 + Fraction(2, 3)**valuation_cap - 2 * tail:
+            last = middle
+        else:
+            first = middle + 1
+    return first
+
+
+def three_free_progression_count(first: int, last: int, residue: int, modulus: int) -> int:
+    """Count indices in an interval whose progression values are prime to 3."""
+    if first > last:
+        return 0
+    forbidden = (-residue * modulus) % 3  # modulus**(-1) = modulus mod 3.
+    rejected = (last - forbidden) // 3 - (first - 1 - forbidden) // 3
+    return last - first + 1 - rejected
+
+
+def gap_budget_minimum_count(odd_steps: int, lower: int, upper: int, excess: Fraction, tail: Fraction) -> int:
+    """Count candidates by the exact valuation of m+1 and its gap bound."""
+    count = 0
+    power_two, power_ratio = 2, Fraction(2, 3)
+    for _ in range(min((upper + 1).bit_length() - 1, odd_steps)):
+        residue = power_two - 1
+        modulus = 2 * power_two
+        required = max(Fraction(lower), (1 + power_ratio - 2 * tail) / excess)
+        offset = (required - residue) / modulus
+        first = -((-offset.numerator) // offset.denominator)
+        last = (upper - residue) // modulus
+        count += three_free_progression_count(first, last, residue, modulus)
+        power_two *= 2
+        power_ratio *= Fraction(2, 3)
+    return count
+
+
+def preceding_run_minimum_count(
+    total_steps: int, odd_steps: int, lower: int, upper: int, run_length: int, alpha_lower: Fraction,
+) -> int:
+    """Bound minima whose preceding run has length at least run_length."""
+    if run_length > odd_steps or upper < lower:
+        return 0
+    overhead = total_steps - odd_steps
+    minimum_descent = max(1, (run_length * (alpha_lower - 1)) // 1 + 1)
+    if minimum_descent > overhead:
+        return 0
+    count = coprime_to_six_through(upper) - coprime_to_six_through(lower - 1)
+    spacing = (run_length * alpha_lower) // 1 - upper.bit_length() + 1
+    if spacing > 0:
+        count = min(count, 1 + (overhead - minimum_descent) // spacing)
+    return count
+
+
 def prefix_candidate_count(
     total_steps: int,
     odd_steps: int,
@@ -706,6 +862,8 @@ def prefix_candidate_count(
     minimum_upper: int,
     depth: int,
     stop_at: int | None = None,
+    *,
+    gap_budget: tuple[Fraction, tuple[Fraction, ...]] | None = None,
 ) -> int:
     """Count surviving minima, capped at stop_at when provided."""
     depth = min(depth, total_steps)
@@ -720,6 +878,13 @@ def prefix_candidate_count(
 
         q_lower = (minimum_lower - residue + modulus - 1) // modulus
         q_upper = (upper - residue) // modulus
+        if gap_budget is not None:
+            excess, factors = gap_budget
+            offset = modulus * value - scale * residue
+            remaining = factors[min(odd_steps - odds, len(factors) - 1)]
+            minimum = (offset + modulus * remaining) / (scale * excess)
+            index = (minimum - residue) / modulus
+            q_lower = max(q_lower, -((-index.numerator) // index.denominator))
         if step == total_steps:
             divisor = modulus - scale
             if divisor <= 0:
@@ -734,10 +899,7 @@ def prefix_candidate_count(
         if q_lower > q_upper:
             continue
 
-        # Among the q values, remove the one residue class that makes 3 | n.
-        forbidden_q = (-residue * modulus) % 3  # modulus**(-1) == modulus (mod 3)
-        rejected = (q_upper - forbidden_q) // 3 - (q_lower - 1 - forbidden_q) // 3
-        remaining = q_upper - q_lower + 1 - rejected
+        remaining = three_free_progression_count(q_lower, q_upper, residue, modulus)
         if not remaining:
             continue
         if step >= depth:
@@ -786,12 +948,23 @@ def phase_point_profile(floor: int, odd_steps: int, gap_lower: Fraction) -> list
 def phase_point_cycle_bound(
     floor: int, total_steps: int, odd_steps: int, gap_lower: Fraction,
     gap_upper: Fraction, log_two_lower: Fraction, limit: int,
+    *, gap_budget: tuple[Fraction, tuple[Fraction, ...]] | None = None,
 ) -> int:
     """Combine cyclic point counts with a phase-dependent reciprocal tail."""
     if not limit:
         return 0
     phase_average = 1 / (2 * log_two_lower) + Fraction(gcd(total_steps, odd_steps), 2 * odd_steps) + gap_upper
-    profile = phase_point_profile(floor, odd_steps, gap_lower)
+    original = phase_point_profile(floor, odd_steps, gap_lower)
+    profile = original
+    if gap_budget is not None:
+        excess, factors = gap_budget
+        if floor * excess < Fraction(5, 3) or original[-1][0].bit_length() > odd_steps:
+            tail = 1 - factors[-1]
+            profile = [(floor, 0)]
+            for end, capacity in original[1:]:
+                first, previous = profile[-1]
+                available = gap_budget_minimum_count(odd_steps, first, end - 1, excess, tail)
+                profile.append((end, min(capacity, previous + available)))
 
     ordinary_weight = Fraction(0)
     phase_cutoffs = []
@@ -813,16 +986,22 @@ def phase_point_cycle_bound(
         # the folded reciprocal sum by R*phase_average/end.
         # Unfolding x<end adds the decreasing excess (1-2**(-k))/x,
         # k=ceil(log_2(end/x)). Unfolding x>=end can only lose weight.
-        weight = Fraction(0)
+        weight = original_weight = Fraction(0)
         previous = folded_reciprocal_excess(floor, end)
-        for cutoff, cumulative in profile[1:index + 1]:
+        for (cutoff, cumulative), (_, original_cumulative) in zip(profile[1:index + 1], original[1:index + 1]):
             excess = folded_reciprocal_excess(cutoff, end)
             weight += cumulative * (previous - excess)
+            original_weight += original_cumulative * (previous - excess)
             previous = excess
         bound = weight / coefficient
-        phase_cutoffs.append((bound, index, coefficient))
+        phase_cutoffs.append((original_weight / coefficient, index, coefficient))
         limit = min(limit, max(0, (bound.numerator - 1) // bound.denominator))
-    return priced_phase_cycle_bound(floor, total_steps - odd_steps, profile, phase_cutoffs, limit)
+    overhead = total_steps - odd_steps
+    limit = priced_phase_cycle_bound(floor, overhead, profile, phase_cutoffs, limit)
+    return run_head_cycle_bound(
+        profile, odd_steps, overhead, gap_lower, limit, gap_budget=gap_budget,
+        phase_average=phase_average, preferred_cutoffs=tuple(index for _, index, _ in sorted(phase_cutoffs)[:3]),
+    )
 
 
 def folded_reciprocal_excess(value: int, cutoff: int) -> Fraction:
@@ -837,7 +1016,7 @@ def folded_reciprocal_excess(value: int, cutoff: int) -> Fraction:
 
 
 def cumulative_capacity_weight(
-    scores: list[tuple[Fraction, int, int]], cumulative: list[int],
+    scores: Iterable[tuple[int | Fraction, int, int]], cumulative: list[int],
 ) -> Fraction:
     """Maximize weight under nested capacity bounds, in score order."""
     remaining = cumulative.copy()
@@ -854,6 +1033,174 @@ def cumulative_capacity_weight(
             for index in range(band, len(remaining)):
                 remaining[index] -= take
     return weight
+
+
+def run_head_band_classes(
+    first: int, end: int, factors: tuple[Fraction, ...], incoming: tuple[tuple[int, int], ...],
+    gap_budget: tuple[Fraction, tuple[Fraction, ...]] | None,
+) -> list[tuple[Fraction, int, int, int]]:
+    """Bound run heads by per-head gap, length, incoming cost and residue capacity."""
+    classes = []
+    last_length = len(factors) - 1
+    for length in range(1, len(factors)):
+        pooled = length == last_length
+        modulus = 1 << (length + int(not pooled))
+        residue = (1 << length) - 1
+        lower = first
+        if gap_budget is not None:
+            excess, tail_factors = gap_budget
+            ratio = 0 if pooled else 1 - factors[length]
+            threshold = (1 + ratio - 2 * (1 - tail_factors[-1])) / excess
+            lower = max(lower, -((-threshold.numerator) // threshold.denominator))
+        if lower >= end:
+            continue
+        inverse = pow(modulus, -1, 9)
+        weight = (1 if pooled else factors[length]) / Fraction(lower)
+        for residue_nine, cost in incoming:
+            representative = residue + modulus * ((residue_nine - residue) * inverse % 9)
+            count = (end - 1 - representative) // (9 * modulus)
+            count -= (lower - 1 - representative) // (9 * modulus)
+            if count:
+                classes.append((weight, length, cost, count))
+    return classes
+
+
+def run_head_cycle_bound(
+    profile: list[tuple[int, int]], odd_steps: int, overhead: int, gap_lower: Fraction, limit: int,
+    *, gap_budget: tuple[Fraction, tuple[Fraction, ...]] | None = None,
+    phase_average: Fraction | None = None, preferred_cutoffs: tuple[int, ...] = (),
+) -> int:
+    """Pack positively weighted odd runs against length, excess and point capacities."""
+    if not limit or not overhead or len(profile) < 2:
+        return limit
+    endpoints = [end for end, _ in profile]
+    center = bisect_left(endpoints, Fraction(odd_steps, 3) / gap_lower)
+    first_cutoff = max(1, min(len(profile) - 1, center - 4))
+    last_cutoff = min(len(profile) - 1, center + 6)
+    cutoffs = sorted({first_cutoff, last_cutoff, *range(first_cutoff, last_cutoff, 2), *preferred_cutoffs})
+    last_cutoff = cutoffs[-1]
+    ratio = Fraction(2, 3)
+    last_length = min(10, odd_steps + 1)
+    factors = tuple(1 - ratio**v for v in range(last_length + 1))
+    incoming = tuple(
+        (r, next(e - 1 for e in range(2, 8) if pow(2, e, 9) * r % 9 in (4, 7)))
+        for r in (1, 2, 4, 5, 7, 8)
+    )
+    bands = [run_head_band_classes(first, end, factors, incoming, gap_budget)
+             for first, end in zip(endpoints[:last_cutoff], endpoints[1:last_cutoff + 1])]
+    length_prices = [Fraction(0), Fraction(1, 3)]
+    length_prices.extend(factors[v+1] - factors[v] for v in range(1, last_length, 2))
+    prices = [(a, max(0, 1 - a * last_length, *(factors[v] - a * v for v in range(1, last_length))))
+              for a in length_prices]
+    score_scale = 1 << 32
+    for index in cutoffs:
+        cutoff = endpoints[index]
+        cumulative = [count for _, count in profile[1:index + 1]]
+        occupied = [run_slots_below(end, cutoff, last_length) for end in endpoints[1:index + 1]]
+        models = [(cutoff * gap_lower, prices, bands[:index], False)]
+        if phase_average is not None and phase_average < 1:
+            phase_coefficient = cutoff * gap_lower - phase_average * Fraction(odd_steps, 3)
+            if phase_coefficient > 0:
+                phase_prices = [
+                    (phase_coefficient * Fraction(a, 4 * odd_steps), phase_coefficient * Fraction(b, 4 * overhead))
+                    for a, b in ((0, 0), (1, 0), (0, 1), (0, 2), (1, 1), (2, 1))
+                ]
+                folded = []
+                for first, classes in zip(endpoints[:index], bands):
+                    weights = folded_run_weights(first, cutoff, last_length)
+                    folded.append([(min(weight, weights[v]), v, e, count) for weight, v, e, count in classes])
+                models.append((phase_coefficient, phase_prices, folded, True))
+        slot_layers = []
+        if len(models) > 1:
+            layers = sorted({max(1, index - offset) for offset in (0, 4, 9, 16)})
+            for layer in layers:
+                end = endpoints[layer]
+                slots = [run_slots_below(band_end, end, last_length) for band_end in endpoints[1:index + 1]]
+                slot_layers.append((profile[layer][1], slots))
+        for initial_coefficient, model_prices, model_bands, use_layers in models:
+            # Round gains upward and charges downward on one common grid.
+            # The exact prices still determine the coefficient and the allowance.
+            gain_bands = []
+            for classes in model_bands:
+                gains = []
+                for weight, length, extra, count in classes:
+                    gain = cutoff * weight * score_scale
+                    gains.append((-((-gain.numerator) // gain.denominator), length, extra, count))
+                gain_bands.append(gains)
+            for length_price, extra_price in model_prices:
+                coefficient = initial_coefficient - length_price * odd_steps - extra_price * overhead
+                if coefficient <= 0:
+                    continue
+                length_charge = length_price * score_scale // 1
+                extra_charge = extra_price * score_scale // 1
+                gains = [
+                    (gain - length_charge * length - extra_charge * extra, band, length, count)
+                    for band, classes in enumerate(gain_bands)
+                    for gain, length, extra, count in classes
+                    if gain > length_charge * length + extra_charge * extra
+                ]
+                for slot_price in (Fraction(0), Fraction(1, 8), Fraction(1, 3)):
+                    slot_charge = slot_price * score_scale // 1
+                    scores = [
+                        (gain - slot_charge * min(length, occupied[band]), band, count)
+                        for gain, band, length, count in gains
+                    ]
+                    surplus = slot_price * cumulative[-1] + cumulative_capacity_weight(scores, cumulative) / score_scale
+                    bound = surplus / coefficient
+                    limit = min(limit, max(0, (bound.numerator - 1) // bound.denominator))
+                    if not limit:
+                        return 0
+                if use_layers:
+                    surplus = layered_run_surplus(gains, slot_layers, cumulative) / score_scale
+                    bound = surplus / coefficient
+                    limit = min(limit, max(0, (bound.numerator - 1) // bound.denominator))
+                    if not limit:
+                        return 0
+    return limit
+
+
+def run_slots_below(band_end: int, cutoff: int, last_length: int) -> int:
+    """Count the initial run values always below cutoff for a head below band_end."""
+    slots = 0
+    while slots < last_length and band_end * 3**slots <= cutoff * 2**slots:
+        slots += 1
+    return slots
+
+
+def layered_run_surplus(
+    scores: list[tuple[int, int, int, int]], layers: list[tuple[int, list[int]]], cumulative: list[int],
+) -> Fraction:
+    """Choose nonnegative slot prices and certify their exact scaled surplus."""
+    allowance = 0
+    for capacity, slots in reversed(layers):
+        thresholds = []
+        for score, band, length, count in scores:
+            demand = min(length, slots[band])
+            if demand:
+                thresholds.append(((score + demand - 1) // demand, demand * count))
+        remaining = capacity
+        for price, demand in sorted(thresholds, reverse=True):
+            remaining -= demand
+            if remaining < 0:
+                allowance += price * capacity
+                scores = [(score - price * min(length, slots[band]), band, length, count)
+                          for score, band, length, count in scores
+                          if score > price * min(length, slots[band])]
+                break
+    return allowance + cumulative_capacity_weight(((score, band, count) for score, band, _, count in scores), cumulative)
+
+
+def folded_run_weights(first: int, cutoff: int, last_length: int) -> list[Fraction]:
+    """Bound each run's folded excess, pooling the geometric tail at last_length."""
+    weights = [Fraction(0)]
+    height = Fraction(first + 1)
+    for _ in range(last_length):
+        value = (height.numerator - 1) // height.denominator
+        weights.append(weights[-1] + folded_reciprocal_excess(value, cutoff))
+        height *= Fraction(3, 2)
+    if height <= cutoff:
+        weights[-1] += Fraction(2, 3)**last_length / first
+    return weights
 
 
 def priced_phase_cycle_bound(
@@ -965,11 +1312,13 @@ def previous_phase_cycle_bound(
 
 def solution_count_upper_bound(
     total_steps: int, odd_steps: int, min_value: int = 3, prefix_limit: int = 0, *,
-    successor_weights: bool = False,
+    successor_weights: bool = False, preceding_run: int = 0,
 ) -> int:
-    """Bound the number of words in sols(S, R) assuming all cycle states are >= min_value."""
+    """Bound words in sols(S, R) under the floor and optional minimum's preceding run length."""
     if min_value < 3:
         raise ValueError("min_value must be at least 3")
+    if preceding_run < 0:
+        raise ValueError("preceding_run must be nonnegative")
     if not 0 < odd_steps < total_steps:
         return 0
     gap = positive_gap_bounds(total_steps, odd_steps)
@@ -986,23 +1335,41 @@ def solution_count_upper_bound(
     largest_minimum = (minimum_limit.numerator - 1) // minimum_limit.denominator
     floor_units = coprime_to_six_through(first_odd - 1)
     minima = coprime_to_six_through(largest_minimum) - floor_units
-    certified_minima = minima
+    gap_budget = gap_spending_bounds(odd_steps, gap_upper)
+    candidate_floor = min_value
+    if gap_budget is not None:
+        excess, factors = gap_budget
+        tail = 1 - factors[-1]
+        candidate_floor = max(candidate_floor, gap_budget_minimum_floor(odd_steps, excess, tail))
+    candidate_floor_units = coprime_to_six_through(candidate_floor - 1)
+    certified_minima = coprime_to_six_through(largest_minimum) - candidate_floor_units
+    if certified_minima <= 0:
+        return 0
     if gap_upper < log_two[0] and total_steps <= 2 * odd_steps:
         _, integer_limit, excluded = phase_support_certificate(total_steps, odd_steps)
         if excluded:
             return 0
         integer_maximum = (integer_limit.numerator - 1) // integer_limit.denominator
         largest_minimum = min(largest_minimum, integer_maximum)
-        certified_minima = coprime_to_six_through(largest_minimum) - floor_units
+        certified_minima = coprime_to_six_through(largest_minimum) - candidate_floor_units
         if certified_minima > 0:
             certified_minima = phase_window_cycle_bound(
-                total_steps, odd_steps, grid_size, min_value,
+                total_steps, odd_steps, grid_size, candidate_floor,
                 gap_lower, gap_upper, log_two[0], certified_minima,
             )
     if certified_minima <= 0:
         return 0
+    if gap_budget is not None:
+        certified_minima = min(
+            certified_minima, gap_budget_minimum_count(odd_steps, candidate_floor, largest_minimum, excess, tail),
+        )
+    if preceding_run:
+        alpha_lower = Fraction(total_steps, odd_steps) - gap_upper / (odd_steps * log_two[0])
+        certified_minima = min(certified_minima, preceding_run_minimum_count(
+            total_steps, odd_steps, candidate_floor, largest_minimum, preceding_run, alpha_lower,
+        ))
     prefix_gap = gap_upper if largest_minimum.bit_length() <= total_steps else 2 * gap_upper
-    certified_minima = min(certified_minima, minimum_gap_count(min_value, largest_minimum + 1, prefix_gap))
+    certified_minima = min(certified_minima, minimum_gap_count(candidate_floor, largest_minimum + 1, prefix_gap))
     if certified_minima == 0:
         return 0
     if min_value >= 2**14:
@@ -1019,11 +1386,14 @@ def solution_count_upper_bound(
     if successor_weights:
         lower = successor_band_cycle_bound(min_value, total_steps, odd_steps, gap_lower, lower)
     lower = split_minimum_cycle_bound(min_value, odd_steps, gap_lower, lower)
-    lower = phase_point_cycle_bound(min_value, total_steps, odd_steps, gap_lower, gap_upper, log_two[0], lower)
+    lower = phase_point_cycle_bound(
+        min_value, total_steps, odd_steps, gap_lower, gap_upper, log_two[0], lower, gap_budget=gap_budget,
+    )
     lower = min(lower, certified_minima)
     if lower > 0 and prefix_limit > 0:
         lower = prefix_candidate_count(
-            total_steps, odd_steps, first_odd, largest_minimum, prefix_limit, stop_at=lower
+            total_steps, odd_steps, candidate_floor, largest_minimum, prefix_limit,
+            stop_at=lower, gap_budget=gap_budget,
         )
 
     return total_steps * lower
@@ -1035,15 +1405,19 @@ def main() -> None:
     parser.add_argument("odd_steps", type=int, metavar="R")
     parser.add_argument("--min-value", type=int, default=3, metavar="B")
     parser.add_argument("--prefix-limit", type=int, default=0, metavar="STEPS")
+    parser.add_argument("--preceding-run-at-least", type=int, default=0, metavar="ODDS")
     parser.add_argument("--successor-weights", action="store_true")
     args = parser.parse_args()
-    if args.total_steps < 1 or args.odd_steps < 0 or args.min_value < 3 or args.prefix_limit < 0:
-        parser.error("require S >= 1, R >= 0, B >= 3, and STEPS >= 0")
+    if (args.total_steps < 1 or args.odd_steps < 0 or args.min_value < 3
+            or args.prefix_limit < 0 or args.preceding_run_at_least < 0):
+        parser.error("require S >= 1, R >= 0, B >= 3, and nonnegative prefix and preceding-run limits")
 
     bound = solution_count_upper_bound(
         args.total_steps, args.odd_steps, args.min_value, args.prefix_limit,
-        successor_weights=args.successor_weights,
+        successor_weights=args.successor_weights, preceding_run=args.preceding_run_at_least,
     )
+    if args.preceding_run_at_least:
+        print(f"Counting only cycles whose minimum follows a run of at least {args.preceding_run_at_least} odd values.")
     print(f"S={args.total_steps}, R={args.odd_steps}, B={args.min_value}: N <= {bound}")
     if bound < args.total_steps:
         print("Excluded by the count bound.")

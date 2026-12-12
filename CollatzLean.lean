@@ -64,3 +64,4 @@ import CollatzLean.CycleCount
 import CollatzLean.BarinaCertData
 import CollatzLean.CycleCert
 import CollatzLean.CycleTail
+import CollatzLean.ChristoffelClosedForm

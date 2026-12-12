@@ -336,6 +336,80 @@ theorem one_block_counts {n R k : ℕ} (hodd : ∀ i < R, T^[i] n % 2 = 1)
   obtain ⟨d, rfl⟩ : ∃ d, k = R + d := ⟨k - R, by omega⟩
   exact h2 d le_rfl
 
+/-- 连续奇数步加上随后的偶数步给出块首尾之间的精确方程。 -/
+theorem run_descent_eq {x v a : ℕ} (hodd : ∀ i < v, T^[i] x % 2 = 1)
+    (heven : ∀ i, v ≤ i → i < v + a → T^[i] x % 2 = 0) :
+    2 ^ v * (2 ^ a * T^[v + a] x + 1) = 3 ^ v * (x + 1) := by
+  obtain ⟨hcount, hrem⟩ := one_block_counts hodd heven (by omega)
+  have hs := k_step x (v + a)
+  rw [hcount] at hs
+  calc
+    _ = 2 ^ (v + a) * T^[v + a] x + 2 ^ v := by rw [pow_add]; ring
+    _ = 3 ^ v * x + (rem (v + a) x + 2 ^ v) := by rw [hs]; ring
+    _ = _ := by rw [hrem]; ring
+
+/-- 从一个奇数段降到段尾时，段尾和偶数步数满足相应的 (3)-进同余。 -/
+theorem run_descent_dvd {x v a h : ℕ} (hv : h ≤ v)
+    (hodd : ∀ i < v, T^[i] x % 2 = 1)
+    (heven : ∀ i, v ≤ i → i < v + a → T^[i] x % 2 = 0) :
+    3 ^ h ∣ 2 ^ a * T^[v + a] x + 1 := by
+  have hc : (3 ^ v).Coprime (2 ^ v) :=
+    Nat.Coprime.pow_left v (Nat.Coprime.pow_right v (by decide : Nat.Coprime 3 2))
+  refine (pow_dvd_pow 3 hv).trans (hc.dvd_of_dvd_mul_left ?_)
+  rw [run_descent_eq hodd heven]
+  exact dvd_mul_right _ _
+
+/-- 两个奇数段尾满足同一深度的同余时，过近的偶数步数会强制它们相同。 -/
+theorem descent_head_eq_of_close {h a b y z U : ℕ} (hab : a ≤ b)
+    (hy : 3 ^ h ∣ 2 ^ a * y + 1) (hz : 3 ^ h ∣ 2 ^ b * z + 1)
+    (hyodd : y % 2 = 1) (hyU : y ≤ U) (hzU : z ≤ U)
+    (hsmall : 2 ^ (b - a) * U < 3 ^ h) : a = b ∧ y = z := by
+  have hmod := (Nat.modEq_zero_iff_dvd.mpr hy).trans (Nat.modEq_zero_iff_dvd.mpr hz).symm
+  have hmod := Nat.ModEq.add_right_cancel' 1 hmod
+  have hbpow : 2 ^ b = 2 ^ a * 2 ^ (b - a) := by rw [← pow_add, Nat.add_sub_of_le hab]
+  rw [hbpow, mul_assoc] at hmod
+  have hc : (3 ^ h).Coprime (2 ^ a) :=
+    Nat.Coprime.pow_left h (Nat.Coprime.pow_right a (by decide : Nat.Coprime 3 2))
+  have hcancel := Nat.ModEq.cancel_left_of_coprime hc hmod
+  have hylt : y < 3 ^ h := hyU.trans_lt ((Nat.le_mul_of_pos_left U (by positivity)).trans_lt hsmall)
+  have hzlt : 2 ^ (b - a) * z < 3 ^ h := (Nat.mul_le_mul_left _ hzU).trans_lt hsmall
+  have hyz := hcancel.eq_of_lt_of_lt hylt hzlt
+  have hab' : a = b := by
+    by_contra hne
+    have hd : 2 ∣ 2 ^ (b - a) := by
+      exact dvd_pow_self 2 (by omega)
+    have hd' : 2 ∣ y := hyz.symm ▸ dvd_mul_of_dvd_left hd z
+    omega
+  exact ⟨hab', by simpa [hab'] using hyz⟩
+
+/-- 若下降步数的区间比同余强制的间距窄，则候选段尾至多一个。 -/
+theorem descent_head_card_le_one {A : Finset ℕ} {h lower width U : ℕ}
+    (hsmall : 2 ^ width * U < 3 ^ h)
+    (hcover : ∀ y ∈ A, y % 2 = 1 ∧ y ≤ U ∧
+      ∃ a, lower ≤ a ∧ a ≤ lower + width ∧ 3 ^ h ∣ 2 ^ a * y + 1) : A.card ≤ 1 := by
+  rw [Finset.card_le_one]
+  intro y hy z hz
+  obtain ⟨hyodd, hyU, a, ha0, ha1, hay⟩ := hcover y hy
+  obtain ⟨hzodd, hzU, b, hb0, hb1, hbz⟩ := hcover z hz
+  rcases le_total a b with hab | hba
+  · have hpow : 2 ^ (b - a) ≤ 2 ^ width := Nat.pow_le_pow_right (by decide) (by omega)
+    exact (descent_head_eq_of_close hab hay hbz hyodd hyU hzU
+      ((Nat.mul_le_mul_right U hpow).trans_lt hsmall)).2
+  · have hpow : 2 ^ (a - b) ≤ 2 ^ width := Nat.pow_le_pow_right (by decide) (by omega)
+    exact (descent_head_eq_of_close hba hbz hay hzodd hzU hyU
+      ((Nat.mul_le_mul_right U hpow).trans_lt hsmall)).2.symm
+
+/-- 若上述段尾候选覆盖循环最小值，则一组参数至多给出一个循环的解串。 -/
+theorem card_sols_le_period_of_descent_cover {A : Finset ℕ} {S R h lower width U : ℕ}
+    (hS : 0 < S) (hgap : 3 ^ R < 2 ^ S) (hcandidates : G3_1.cycleMinima S R ⊆ A)
+    (hsmall : 2 ^ width * U < 3 ^ h)
+    (hcover : ∀ y ∈ A, y % 2 = 1 ∧ y ≤ U ∧
+      ∃ a, lower ≤ a ∧ a ≤ lower + width ∧ 3 ^ h ∣ 2 ^ a * y + 1) :
+    (G3_1.sols S R).card ≤ S := by
+  have hc := descent_head_card_le_one hsmall hcover
+  exact (G3_1.card_sols_le_mul_card_candidates hS hgap hcandidates).trans
+    (by simpa using Nat.mul_le_mul_left S hc)
+
 /-- **Baker 型假设**（整数形式）：R ≥ R₀、3^R < 2^S ⇒ 3^R ≤ R^c·(2^S − 3^R)，
 即 2^S/3^R − 1 ≥ R^{−c}。由 |S ln 2 − R ln 3| ≥ R^{−C} 型对数线性型下界推出。 -/
 def LinFormLower (c R₀ : ℕ) : Prop :=

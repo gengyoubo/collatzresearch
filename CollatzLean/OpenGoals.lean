@@ -15,6 +15,7 @@ import CollatzLean.Tree
 | G2 | `G2` | `G2 → NoNontrivialCycle`；反方向 `G2_of_noNontrivialCycle` 与 `G2_iff_noNontrivialCycle` 在 `WordCycles.lean` |
 | G3 | `G3` | `G2 → G3`（`G3_of_G2`，G3 较弱）；局部—整体框架下 G3 ⇔ 误差项小（`G3_1.lean` 的 `G3_iff_localGlobal`）；验证界 ⇒ 循环长度下界（`CycleLength.lean`） |
 | G4 | `G4` | 无（ABC 猜想 ⇒ G4 见 `G4ABC.lean` 的 `G4_of_ABC`；Rhin 型下界下 G4 ⇔ 平方满部分 o(S)，`G4_iff_G4E`）；拆分 G4.A（Yu 型界 ⇒ 已证）、G4.B（未证）见 `G4Small.lean` |
+| G7 | `G7`（`G7.lean`） | ρ = J(3)/B(3)，B(t) = ∏(1 + xᵢt)，J = S·B − (t−1)B′；ρ^p ≤ K·R^{p−δ}。**G7 ⇔ G3**（`G7_iff_G3`，无条件），因为 (log₂3 − 1)R ≤ ρ ≤ 2R |
 
 `NoNontrivialCycle ∧ NoDivergentOrbit ↔ CollatzConjecture` 见 `Cycles.lean`（`noCycle_and_noDiv_iff_conjecture`），
 所以 G1 ∧ G2 ⇒ 猜想。

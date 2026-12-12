@@ -71,3 +71,4 @@ import CollatzLean.MultiPeakValuation
 import CollatzLean.MultiPeakFactors
 import CollatzLean.MultiPeakResidues
 import CollatzLean.MultiPeakBlockCount
+import CollatzLean.G7

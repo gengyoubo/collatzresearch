@@ -34,7 +34,7 @@ namespace Collatz
 c ≤ K·rad(abc)^{1+ε}。这里只作为命题，不在 Lean 中证明。 -/
 def ABC : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧ ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
-    (c : ℝ) ≤ K * (UniqueFactorizationMonoid.radical (a * b * c) : ℝ) ^ (1 + ε)
+    (c : ℝ) ≤ K * ((UniqueFactorizationMonoid.radical (a * b * c) : ℕ) : ℝ) ^ (1 + ε)
 
 /-! ## 1. 小引理 -/
 
@@ -120,8 +120,8 @@ theorem G4_of_ABC (h : ABC) : G4 := by
   have key := hABC (3 ^ R) (2 ^ S - 3 ^ R) (2 ^ S) (by positivity) hb hsum hcop
   have hle := Nat.le_of_dvd
     (by have := Nat.radical_pos (2 ^ S - 3 ^ R); omega) (rad_abc_dvd R S (2 ^ S - 3 ^ R))
-  have hrle : (UniqueFactorizationMonoid.radical (3 ^ R * (2 ^ S - 3 ^ R) * 2 ^ S) : ℝ) ≤
-      6 * (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ) := by
+  have hrle : ((UniqueFactorizationMonoid.radical (3 ^ R * (2 ^ S - 3 ^ R) * 2 ^ S) : ℕ) : ℝ) ≤
+      6 * ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ) := by
     exact_mod_cast hle
   have hc : ((2 ^ S : ℕ) : ℝ) = (2 : ℝ) ^ S := by norm_cast
   rw [hc] at key
@@ -143,11 +143,11 @@ theorem G4E_of_G4 (h : G4) : G4E := by
   obtain ⟨K, hK, hG⟩ := h ε hε
   refine ⟨|Real.log K + (1 + ε) * Real.log 6|, fun R S hR hS hlt h16 => ?_⟩
   have hG' := hG R S hR hS hlt h16
-  have hr0 : (0 : ℝ) < (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ) := by
+  have hr0 : (0 : ℝ) < ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ) := by
     exact_mod_cast Nat.radical_pos _
-  have h6 : (0 : ℝ) < 6 * (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ) := by
+  have h6 : (0 : ℝ) < 6 * ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ) := by
     linarith
-  have hpow : 0 < (6 * (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ)) ^ (1 + ε) :=
+  have hpow : 0 < (6 * ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ)) ^ (1 + ε) :=
     Real.rpow_pos_of_pos h6 _
   have h2pos : (0 : ℝ) < 2 ^ S := by positivity
   have hlog := Real.log_le_log h2pos hG'
@@ -162,11 +162,11 @@ theorem G4E_of_G4 (h : G4) : G4E := by
     mul_nonneg hε.le (mul_nonneg (Nat.cast_nonneg S) hl2.le)
   have habs := le_abs_self (Real.log K + (1 + ε) * Real.log 6)
   have habs0 := abs_nonneg (Real.log K + (1 + ε) * Real.log 6)
-  rcases le_or_lt (excess (2 ^ S - 3 ^ R)) 0 with hE | hE
+  rcases le_or_gt (excess (2 ^ S - 3 ^ R)) 0 with hE | hE
   · linarith
   · have hεE : 0 ≤ ε * excess (2 ^ S - 3 ^ R) := mul_nonneg hε.le hE.le
     have e : (1 + ε) * (Real.log 6 +
-          Real.log (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ)) =
+          Real.log ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ)) =
         (1 + ε) * Real.log 6 + (1 + ε) * Real.log ((2 ^ S - 3 ^ R : ℕ) : ℝ) -
           (1 + ε) * excess (2 ^ S - 3 ^ R) := by
       rw [hex]; ring
@@ -204,7 +204,7 @@ theorem G4_of_G4E {C μ : ℝ} (hRh : RhinBound C μ) (hC : 0 < C) (hC1 : C ≤ 
     rw [Real.log_mul hδ0.ne' hS0.ne'] at this
     linarith
   have hBr : S * Real.log 2 + Real.log C - μ * Real.log S - 1 - η * (S * Real.log 2) - C₁ ≤
-      Real.log (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ) := by
+      Real.log ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ) := by
     linarith
   have p1 := mul_le_mul_of_nonneg_left hBr hε1.le
   have p2 : (1 + ε) * η * (S * Real.log 2) = ε / 2 * (S * Real.log 2) := by rw [hη]
@@ -216,12 +216,12 @@ theorem G4_of_G4E {C μ : ℝ} (hRh : RhinBound C μ) (hC : 0 < C) (hC1 : C ≤ 
   have hmain : S * Real.log 2 ≤
       (-((1 + ε) * (Real.log C - 1 - C₁) + (1 + ε) * μ * (1 + Real.log δ)) -
         (1 + ε) * Real.log 6) +
-      (Real.log 6 + Real.log (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ)) *
+      (Real.log 6 + Real.log ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ)) *
         (1 + ε) := by
     linarith
-  have hr0 : (0 : ℝ) < (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ) := by
+  have hr0 : (0 : ℝ) < ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ) := by
     exact_mod_cast Nat.radical_pos _
-  have h6 : (0 : ℝ) < 6 * (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ) := by
+  have h6 : (0 : ℝ) < 6 * ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ) := by
     linarith
   have h2pos : (0 : ℝ) < 2 ^ S := by positivity
   have h2 : (2 : ℝ) ^ S = Real.exp (S * Real.log 2) := by
@@ -250,7 +250,7 @@ theorem G4E_of_G4A_G4B {θ : ℝ} (hA : G4A θ) (hB : G4B θ) : G4E := by
     mul_nonneg hε.le (mul_nonneg (Nat.cast_nonneg S) hl2.le)
   have hC0 : 0 ≤ 2 * (R₀ : ℝ) * Real.log 2 :=
     mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg _)) hl2.le
-  rcases le_or_lt R₀ R with hR₀ | hR₀
+  rcases le_or_gt R₀ R with hR₀ | hR₀
   · have hS2 : S ≤ 2 * R := by exact_mod_cast hS2R
     have h := h₀ R S hR₀ hlt hS2
     have : ε * Real.log 2 * R ≤ ε * Real.log 2 * S :=

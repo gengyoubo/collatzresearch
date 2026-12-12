@@ -132,6 +132,20 @@ to log_2(3/2) by the total gap budget. The width of the allowed
 descent exponents is then below the minimum spacing. No assumption
 on the maximum of the cycle is needed for this count.
 
+For a stronger zero test, apply Yu's p-adic linear form bound with
+p=3, bases 2 and -y, and exponents a and 1. The bases are local units
+and their product minus one is nonzero. For y<=U and a<=S-R this
+bounds v_3(2**a*y+1) by O(log(U)*log(S-R+2)). In particular, the run
+immediately before the minimum of any sufficiently long cycle has
+length O(log(R)**2), not a positive fraction of R. The elementary
+spacing count remains useful below the resulting explicit threshold.
+The finite valuation cutoff uses the smaller of two published bounds:
+Yu (2007), as stated in Lemma 3.1 of doi:10.1007/s00025-023-01871-0,
+and Bugeaud (1999), Theorem I of his BIRS notes. In the second bound
+use the independent rationals 2 and -1/y, exponents a and 1, p=3,
+g=2 and E=1. Independency follows from y>=3 odd, and 3 does not
+divide y. The constants in the integer helper are rounded upwards.
+
 There is a second packing bound on all cycles using whole odd runs.
 A head y follows an exponent e>=2 and starts a run of v=v_2(y+1)
 successive odd values with j-th value (3/2)**j*(y+1)-1, 0<=j<v.
@@ -838,6 +852,18 @@ def gap_budget_minimum_count(odd_steps: int, lower: int, upper: int, excess: Fra
     return count
 
 
+def preceding_run_valuation_cap(upper: int, overhead: int) -> int:
+    """Explicit 3-adic valuation bound for 2**a*y+1 with odd unit 3<=y<=upper."""
+    # Yu: over Q for p=3 and two bases, the constant before H1*H2*log D
+    # is < 6e11, using ln(3)>1, ln(2)<1, and (sqrt(3))**6=27.
+    # H1=ln(3)<2, H2=ln(upper), D=max(overhead,3).
+    yu = 2_000_000_000_000 * upper.bit_length() * max(overhead, 3).bit_length()
+    # Bugeaud's bound with p=3,g=2,E=1 has constant after H1 < 108.
+    # b' <= overhead+1, ln(ln(3))+0.4 < 1, and 6*ln(3) < 7.
+    bugeaud = 108 * upper.bit_length() * max(7, (overhead + 1).bit_length() + 1)**2
+    return min(yu, bugeaud)
+
+
 def preceding_run_minimum_count(
     total_steps: int, odd_steps: int, lower: int, upper: int, run_length: int, alpha_lower: Fraction,
 ) -> int:
@@ -847,6 +873,8 @@ def preceding_run_minimum_count(
     overhead = total_steps - odd_steps
     minimum_descent = max(1, (run_length * (alpha_lower - 1)) // 1 + 1)
     if minimum_descent > overhead:
+        return 0
+    if lower >= 3 and run_length > preceding_run_valuation_cap(upper, overhead):
         return 0
     count = coprime_to_six_through(upper) - coprime_to_six_through(lower - 1)
     spacing = (run_length * alpha_lower) // 1 - upper.bit_length() + 1

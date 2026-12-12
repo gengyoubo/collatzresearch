@@ -124,12 +124,15 @@ rad(abc) = 6·rad(D)，ABC 猜想直接给出 G4（`G4ABC.lean` 的 `G4_of_ABC`�
 -/
 
 /-- G4：对任意 ε > 0，存在 K_ε > 0，使所有满足 3^R < 2^S ≤ (16/5)^R 的正整数 R、S 都有
-2^S ≤ K_ε·(6·rad(2^S − 3^R))^(1+ε)。 -/
+2^S ≤ K_ε·(6·rad(2^S − 3^R))^(1+ε)。
+
+rad 在 ℕ 中计算后再转成实数：写成 `((radical n : ℕ) : ℝ)`。若写成 `(radical n : ℝ)`，
+Lean 会在 ℝ 中计算 radical（域中非零元的 radical 是 1），命题就变成 2^S ≤ K·6^{1+ε}，是假命题。 -/
 def G4 : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧ ∀ R S : ℕ, 1 ≤ R → 1 ≤ S → 3 ^ R < 2 ^ S →
     (2 : ℝ) ^ S ≤ (16 / 5 : ℝ) ^ R →
     (2 : ℝ) ^ S ≤
-      K * (6 * (UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℝ)) ^ (1 + ε)
+      K * (6 * ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ)) ^ (1 + ε)
 
 /-- G1 ∧ G2 ⇒ 考拉兹猜想。 -/
 theorem conjecture_of_G1_G2 (h1 : G1) (h2 : G2) : CollatzConjecture :=

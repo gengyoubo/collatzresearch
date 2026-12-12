@@ -155,20 +155,64 @@ nonpositive levels and take 3**h greater than the end-state range. This
 keeps at least K*(R-2*L) records and needs no 2**j multiplicity factor.
 The same phase groups and price test apply with that number of records.
 
-The BLS bound gives n<=13*log_2(R)/4 eventually for these records.
-The total gap is summable, hence Lambda=o(1) as R tends to infinity
-for actual cycles. Negative levels occur at o(K*R) positions, and
-discarding records with more than o(n) negative levels costs o(K*R)
-records (take the square root of the upper negative fraction). Their
-sign patterns cost only 2**o(n) choices in the remaining records.
-In each schedule cell at most 2**o(n)*(1+4*z)**n*z**(-n/30) starts
-can have cost at most n/30, for z=2**(-6). Since log_2(17/16)<=3/32,
-this is at most 2**(n*(3/32+1/5+o(1))). Even across all schedule cells
-it is o(R). Thus 32*L_tot>=K*R-o(K*R), and L_tot>=K*R/33 eventually.
-Since r tends to infinity as Lambda tends to zero, for a single cycle
-the reciprocal cap now gives
-    3*m*Lambda/R < 1/(2*ln(2))-1/150
-for all sufficiently large R with unrestricted span.
+For a sharper backward price, split the schedule cells at the negative
+phase thresholds as well. There are O(n) cells. Each positive run in a
+record with nonpositive endpoints must start at 1 after a scheduled
+exponent 2. Write a_i for the scheduled exponent minus 1, and r_i for
+the actual exponent minus 1. Inside a k-entry positive run, the k-1
+values r_i are nonnegative and sum to at most the sum of the a_i.
+If S/R<=317/200 and v=k-1, this sum is at most ceil(117*v/200).
+The number of interiors is at most binom(v+ceil(117*v/200),v)<=3**v.
+For v<24 check the integer inequalities directly. For v>=24, the
+generating function at 1/3 bounds the binomial by
+3*(3/2)**v * 3**(117*v/200) <= 3**v, using
+3**117 < (191/100)**200 and 3*(191/200)**24 < 1.
+
+If a cell has t eligible openings and u negative slots, the count of
+records by positive cost is bounded coefficientwise by
+    2**u * (1 + z/(1-3*z))**t.
+Select openings and their positive lengths, ignoring overlaps, then
+select negative positions. At most one end point in the permitted
+range can realize any fixed record in a cell by the 3-adic spacing.
+For K cycles with positive counts L_tot in total, at least K*R-2*L_tot
+records have both endpoints nonpositive, and their total cost is at
+most n*L_tot. Thus at price a the aggregate discount C_a gives
+    a*K*R - (2*a+n)*L_tot <= C_a.
+This prices all cycles of the period pair, without a span hypothesis.
+
+The reciprocal loss is larger at a positive opening. Its phase is less
+than S/R-1, since the preceding scheduled exponent is 2, so it loses
+at least 2**(-S/R)=exp(-Lambda/R)/3. Other positive positions lose at
+least 1/4, in the same envelope after factoring out exp(Lambda).
+If M counts positive openings, the loss is at least
+exp(-Lambda/R)*(3*L+M)/12. Use cost W=3*L+M for the second price table,
+so a run of length k costs 3*k+1. Its generating factor becomes
+(1+z**4/(1-3*z**3))**t. The usable records number at least
+K*R-2*W_tot/3 and their total cost is at most n*W_tot.
+
+For the asymptotic consequence, let alpha=log_2(3) and gamma=4.116201
+as in the BLS bound. With end values bounded by O(R/Lambda), the record
+length is at most ((1+gamma)/alpha)*log_2(R)+O(1). The summable total
+gap gives Lambda=o(1) uniformly for actual cycles as R tends to infinity.
+In particular S/R tends to alpha and the fraction of eligible negative
+slots is o(1) uniformly in each record: for any fixed q, positions in
+a block of q have phases separated by a positive constant once S/R
+is close to alpha, so the shrinking negative interval hits at most
+one position per block. Also t<=(117/200)*n+1.
+At z=1/14, the records with at most 3*n/50 positive levels number at most
+    O(n)*2**o(n)*(12/11)**((117/200)*n+1)*14**(3*n/50) = o(R).
+Indeed log_2(12/11)<13/100 and log_2(14)<77/20 give exponent at most
+0.30705 per entry, below alpha/(1+gamma). It follows that
+L_tot >= (3/56)*(K*R-o(R)). For the weighted count take z=1/2, with
+1+z**4/(1-3*z**3)=11/10. Since log_2(11/10)<7/50, the windows with
+weighted cost <=9*n/40 also number o(R): the exponent per entry is
+at most (117/200)*(7/50)+9/40=0.3069. The window inequality gives
+W_tot >= (9/46)*(K*R-o(R)). In the reciprocal bound the negative
+fraction and the grid endpoint correction tend to zero (r tends to
+infinity). Allowing for the vanishing corrections to the lost
+reciprocal weight 3/184 proves, for all sufficiently large R and
+uniformly in the odd span,
+    3*m*Lambda/R < 1/(2*ln(2))-1/64.
 
 The span test can also group schedules. If C bounds the span, each
 level is between ceil(-theta-delta) and floor(log_2(C)+delta-theta),
@@ -224,7 +268,8 @@ extends to every fixed C<2*sqrt(3) off the closest upper Farey ray.
 import argparse
 from collections.abc import Iterator
 from fractions import Fraction
-from math import gcd
+from functools import lru_cache
+from math import comb, gcd
 
 from certified_cycle_logs import log_bounds, positive_gap_bounds, unit_log_bounds
 
@@ -343,6 +388,51 @@ def record_prices(length: int, branching: int) -> Iterator[tuple[int, int, int]]
         patterns = patterns * branching * (length + 1 - price) // price
 
 
+@lru_cache(maxsize=32)
+def scheduled_lift_prices(
+    total_steps: int, odd_steps: int, length: int, phase_slack: Fraction, *, weighted: bool = False,
+) -> tuple[tuple[int, int, int], ...]:
+    """Price backward records with two nonpositive endpoints, across all phases."""
+    if not odd_steps < total_steps or 200 * total_steps > 317 * odd_steps:
+        raise ValueError("require 1 < S/R <= 317/200")
+    group_size = gcd(total_steps, odd_steps)
+    reduced = odd_steps // group_size
+    scheduled = total_steps // group_size
+    shifts = [(i * scheduled) % reduced for i in range(length)]
+    negative_start = reduced - (reduced * phase_slack) // 1
+    boundaries = {(-shift) % reduced for shift in shifts}
+    if negative_start < reduced:
+        boundaries.update((negative_start - shift) % reduced for shift in shifts)
+
+    weights: dict[int, int] = {}
+    for phase in boundaries:
+        openings = (phase + (length - 1) * (scheduled - reduced)) // reduced
+        negative_slots = sum((phase + shift) % reduced >= negative_start for shift in shifts)
+        weights[openings] = weights.get(openings, 0) + (1 << negative_slots)
+
+    # A positive run starts at level 1 after a scheduled exponent 2.
+    # With k positive entries it has at most 3**(k-1) interiors. Choose
+    # openings and positive run lengths, ignoring overlap for an upper bound.
+    last_lifts = max(0, length - 2)
+    patterns = [sum(weights.values())] + [0] * ((4 if weighted else 1) * last_lifts)
+    for openings, weight in weights.items():
+        for runs in range(1, min(openings, last_lifts) + 1):
+            placements = weight * comb(openings, runs)
+            interiors = 1
+            for lifts in range(runs, last_lifts + 1):
+                cost = 3 * lifts + runs if weighted else lifts
+                patterns[cost] += placements * interiors
+                interiors = interiors * 3 * lifts // (lifts - runs + 1)
+
+    prices = []
+    capacity, discount = 0, 0
+    for price, count in enumerate(patterns, 1):
+        capacity += count
+        discount += capacity
+        prices.append((price, capacity, discount))
+    return tuple(prices)
+
+
 def excursion_record_support(total_steps: int, odd_steps: int, span: Fraction) -> int:
     """Lower bound the count of odd states above span times their cycle minimum."""
     if span < 2 or not odd_steps < total_steps <= 2 * odd_steps:
@@ -421,9 +511,23 @@ def phase_support_certificate(
                 first = middle + 1
         minimum_support = first
 
+    weighted_loss = Fraction(0)
+    if 200 * total_steps <= 317 * odd_steps:
+        value_range = Fraction(2 * odd_steps, 3) / (gap_lower * (1 - gap_upper))
+        length = backward_record_length(value_range)
+        for price, _, discount in scheduled_lift_prices(total_steps, odd_steps, length, phase_slack):
+            deficit = price * odd_steps - discount
+            minimum_support = max(minimum_support, -((-deficit) // (2 * price + length)))
+        minimum_weight = 3 * minimum_support
+        for price, _, discount in scheduled_lift_prices(total_steps, odd_steps, length, phase_slack, weighted=True):
+            deficit = 3 * (price * odd_steps - discount)
+            minimum_weight = max(minimum_weight, -((-deficit) // (2 * price + 3 * length)))
+        weighted_loss = minimum_weight * (1 - gap_upper / odd_steps) / 12
+
     grid_sum = Fraction(odd_steps, 2) / log_two[0] + Fraction(odd_steps, 2 * reduced)
     grid_sum += negative_states
-    minimum_cap = (grid_sum - Fraction(minimum_support, 4)) / (3 * gap_lower * (1 - gap_upper))
+    loss = max(Fraction(minimum_support, 4), weighted_loss)
+    minimum_cap = (grid_sum - loss) / (3 * gap_lower * (1 - gap_upper))
 
     excluded = minimum_support > odd_steps
     if span is not None:
@@ -510,7 +614,22 @@ def phase_window_cycle_bound(
     if lifted_cap <= 0 or limit == 0:
         return 0
     lifted = min(odd_steps, (lifted_cap.numerator - 1) // lifted_cap.denominator)
-    return level_record_cycle_bound(total_steps, odd_steps, phases, gap_lower, gap_upper, lifted, negative, limit)
+    limit = level_record_cycle_bound(total_steps, odd_steps, phases, gap_lower, gap_upper, lifted, negative, limit)
+    if limit and 2 * lifted < odd_steps and 200 * total_steps <= 317 * odd_steps:
+        value_range = Fraction(2 * odd_steps, 3) / (gap_lower * (1 - gap_upper))
+        length = backward_record_length(value_range)
+        starts = odd_steps - 2 * lifted
+        weight_cap = 3 * lifted_cap / (1 - gap_upper / odd_steps)
+        weight = min(4 * lifted, (weight_cap.numerator - 1) // weight_cap.denominator)
+        for weighted, budget in ((False, lifted), (True, weight)):
+            for price, capacity, discount in scheduled_lift_prices(
+                total_steps, odd_steps, length, gap_upper / log_two_lower, weighted=weighted,
+            ):
+                coefficient = price * starts - length * budget
+                if coefficient > 0:
+                    limit = min(limit, discount // coefficient)
+            limit = min(limit, capacity // starts)
+    return limit
 
 
 def main() -> None:

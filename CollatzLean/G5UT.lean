@@ -263,7 +263,7 @@ theorem log_D_ge_of_rhin {C μ : ℝ} {K S R : ℕ} (hRh : RhinBoundUpTo C μ K)
     ring
   have hl0 : 0 < lamSR S R := lt_of_lt_of_le hm0 hrh
   have hkey : Real.log (C * (S : ℝ) ^ (-μ)) - 1 ≤ hT (lamSR S R) := by
-    rcases le_or_lt (lamSR S R) 1 with h1 | h1
+    rcases le_or_gt (lamSR S R) 1 with h1 | h1
     · have a1 := log_sub_le_hT hl0
       have a2 := Real.log_le_log hm0 hrh
       linarith

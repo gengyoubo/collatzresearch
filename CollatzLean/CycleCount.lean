@@ -157,7 +157,8 @@ theorem binTail_chernoff {t J : ℕ} (hJ : J < t) :
         have h2 : t - (t - i) = i := by omega
         simp only [h1, h2]
     _ = 5 ^ t := by
-        rw [show (5 : ℕ) ^ t = (3 + 2) ^ t by norm_num, add_pow] <;> simp only [Nat.cast_id]
+        rw [show (5 : ℕ) ^ t = (3 + 2) ^ t by norm_num, add_pow]
+        simp only [Nat.cast_id]
 
 /-! ## 壳层计数 -/
 

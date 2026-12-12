@@ -72,7 +72,9 @@ def main() -> None:
         return "[" + ",\n  ".join(str(x) for x in xs) + "]"
 
     cums = [cum[u] for u in range(T_START, T_END + 1)]
-    text = f"""/-!
+    text = f"""import Mathlib.Init
+
+/-!
 # Bařina 证书的数据（自动生成，勿手改）
 
 由 `g3_1/barina_cycle_cert.py` 生成。第 i 项对应壳层 t = {T_START} + i。

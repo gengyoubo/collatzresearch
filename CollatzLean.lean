@@ -88,3 +88,5 @@ import CollatzLean.G8_1
 import CollatzLean.G8SmallGap
 import CollatzLean.G8TwoSided
 import CollatzLean.G8Arcs
+import CollatzLean.G8Multi
+import CollatzLean.G8Integer

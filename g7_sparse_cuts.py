@@ -80,12 +80,17 @@ def test_small():
     print('all cuts with stripping:',n)
 
 
-def two_cuts_example():
+def word485():
     # MSB first, no leading zero. This word is not rotated to the minimum.
     bits = int('131935a77fcdfecff83aed9f77ae6dbfddffff50fbe43f7fa33779fdffcebbd'
                '013afbe96576f88c2f1bf6b7f6037ecf025ebb29cf64d5bc70ce4671967',16)
     w = list(map(int,bin(bits)[2:]))
     assert (len(w),sum(w)) == (485,306)
+    return w
+
+
+def two_cuts_example():
+    w = word485()
     h,y,D = heights_and_values(w)
     values = sorted(cuts(w))
     assert len(values)==485*179

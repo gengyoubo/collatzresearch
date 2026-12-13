@@ -78,3 +78,5 @@ import CollatzLean.G7ThreeCuts
 import CollatzLean.G7Dual
 import CollatzLean.G7Coprime
 import CollatzLean.G7Sparse
+import CollatzLean.G7Normalized
+import CollatzLean.G7_1

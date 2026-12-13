@@ -73,3 +73,4 @@ import CollatzLean.MultiPeakResidues
 import CollatzLean.MultiPeakBlockCount
 import CollatzLean.G7
 import CollatzLean.G7Wronskian
+import CollatzLean.G7Elimination

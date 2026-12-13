@@ -60,7 +60,9 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [G7_1.lean](CollatzLean/G7_1.lean) | [命题 G7.1（已被反例否定）](G7.1.md) 互质情形的半圈窗口猜想原文、恰好半圈的等价形式和排除整除的条件推论。 |
 | [G7_1Counterexample.lean](CollatzLean/G7_1Counterexample.lean) | 证明 ¬G7.1，验证相容性引理的整数比较。[相容性定理与最小反例](G7.1-counterexample.md) 给出共同候选 47 及两端接合时的差。 |
 | [G7Defect.lean](CollatzLean/G7Defect.lean) | [接合差的多项式判据](G7-defect.md) 验证接合恒等式、模 25 一阶非零判据和相邻奇数步的配对因子。另附共同候选的有限分类。 |
-| [G8.lean](CollatzLean/G8.lean) | [命题 G8](G8.md) 共同候选的接合矩阵满秩猜想。证明行列式公式、满秩判据和整除等价形式，猜想待证。 |
+| [G8.lean](CollatzLean/G8.lean) | [命题 G8](G8.md) 本原循环串的接合矩阵最终满秩猜想，与 G3 等价。另保留[旧版互质窗口命题](G8-coprime.md)。 |
+| [G8_1.lean](CollatzLean/G8_1.lean) | [命题 G8.1](G8.1.md) 窄带内必有负进位。给出满秩与出现 −1 进位的等价关系，并把 G3 拆为窄带与补区间两个命题。 |
+| [G8SmallGap.lean](CollatzLean/G8SmallGap.lean) | [当 δ 趋于零时的进位分布](G8-small-gap.md) 非零进位覆盖区间的端点公式和下界、两次非零进位的整数条件。附[整数筛查](g8_small_gap.py)。 |
 | [G8Split.lean](CollatzLean/G8Split.lean) | [G8 四块分解](G8-split.md)：B = J + 秩一阵、J 的核 (1,5,…,5^R)；下取整进位的步进恒等式、范围、奇偶，整圈进位加权分子等于 −r₀；代入真实旋转后得到失配分子上界和「满秩 ⇔ 存在奇数进位」（`full_iff_odd_carry`）；单失配时进位必为 −1（`last_carry_of_single`）。影子引理（强制轨道闭式、尾巴每圈乘 3/4、闭合方程 `shadow_eps_cycle` 与显式衰减 `shadow_eps_bound`）；W 族对所有 k 的余数 `W_rem_mod`（c mod D = 3^{R−3}）；一般整数循环的影子引理（`forced_catC`，`shadow_eps_C`，`shadow_eps_C_bound`，`tail_floor`）。笔记含无穷单失配族 W_k 的证明和平凡循环稳定影子族的分类（1 处失配只有 W，2 处失配恰 15 个不可约族，另有 3 个过渡族；S≤22 的少失配串 38 条中 33 条属于这些族；不经过 1、2 的孤立环：1 处失配没有，2 处失配 S≤34 只有 8 条）。待 CI 编译。 |
 | `CollatzLean/ChristoffelClosedForm.lean` | 机械词（Christoffel 词）常数项的闭式：0 < R < S、gcd(R,S) = 1 时，任何满足 x^R = 2、x^S = 3 的交换环里 c·(x − 1) = x^{R(S−1) − (a mod S)}（`mechanical_wRem_mul_sub_one`；奇数步的 θ 指数恰好是 R 个连续整数，几何和乘 x − 1 得 x^K(x^R − 1) = x^K）。推论 `mechanical_wRem_coprime`：D > 0 时 gcd(c, D) = 1（`mechanical_word_G_one` 的另一个直接证明，并给出 c 模 D 的逆元 (θ − 1)·θ^{−K}）。**CI 已编译通过** |
 | `CollatzLean/FareyMediant.lean` | Farey 中项拼接：R₂S₁ = R₁S₂ + 1（Farey 相邻）、R₁ < S₁、R₂ < S₂ 时，中项 (R₁+R₂)/(S₁+S₂) 的 Christoffel 词（截距 0 的机械词）= Christoffel(S₁,R₁) 接 Christoffel(S₂,R₂)（`mechanical_mediant_append`；由两条取整恒等式 ⌊iR/S⌋ = ⌊iR₁/S₁⌋（i ≤ S₁）、⌊(S₁+j)R/S⌋ = R₁ + ⌊jR₂/S₂⌋（j ≤ S₂）得到）。推论：常数项的 Farey 递推 c(中项) = 3^{R₂}·c(S₁,R₁) + 2^{S₁}·c(S₂,R₂)（`mechanical_mediant_wRem`）。**CI 已编译通过** |

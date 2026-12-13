@@ -84,3 +84,5 @@ import CollatzLean.G7_1Counterexample
 import CollatzLean.G7Defect
 import CollatzLean.G8
 import CollatzLean.G8Split
+import CollatzLean.G8_1
+import CollatzLean.G8SmallGap

@@ -159,7 +159,9 @@ theorem det_quotient {w : ℕ → Bool} {S : ℕ} (hlt : 3^wOdd w S < 2^S) :
     rw [Nat.cast_sub hlt.le]; push_cast; rfl]
   unfold quotient
   rw [← Nat.cast_mul, ← Nat.cast_sub (Nat.div_mul_le_self _ _)]
-  simp [← Nat.mod_eq_sub_div_mul]
+  rw [← Nat.mod_eq_sub_div_mul]
+  push_cast
+  rfl
 
 private theorem rotation_at (w : ℕ → Bool) {S : ℕ} (i j : ℕ) (hj : j < S) :
     rotN w S i j = w ((j+i)%S) := by
@@ -196,7 +198,8 @@ theorem odd_rotation_iff (w : ℕ → Bool) {S : ℕ} (hS : 1 ≤ S)
   have hc : Nat.Coprime D 2 := by
     apply Nat.coprime_two_right.mpr
     rw [Nat.odd_sub' hlt.le]
-    exact iff_of_true ((by decide : Odd (3 : ℕ)).pow _) (Even.pow_of_ne_zero (by decide) (by omega))
+    exact iff_of_true ((show Odd (3 : ℕ) from ⟨1, rfl⟩).pow)
+      (Even.pow_of_ne_zero (show Even (2 : ℕ) from ⟨1, rfl⟩) (by omega))
   have step (i : ℕ) (hi : i < S) (he : r i % 2 = 0) :
       2*r (i+1) ≤ 3^bit (w i) * r i := by
     apply even_step hc (Nat.mod_lt _ hd) _ he
@@ -208,8 +211,8 @@ theorem odd_rotation_iff (w : ℕ → Bool) {S : ℕ} (hS : 1 ≤ S)
       have hr := rot_identity (rotN w (n+1) i) n
       rw [wOdd_rotN, rotation_at w i 0 (by omega), zero_add, Nat.mod_eq_of_lt hi] at hr
       unfold D
-      rw [rotN, Nat.mul_sub]
-      omega
+      rw [rotN, Nat.mul_sub, ← Nat.add_sub_assoc
+        (Nat.mul_le_mul_left (bit (w i)) hlt.le), ← hr, Nat.add_sub_cancel]
     rw [eq]
     simp [Nat.ModEq]
   constructor
@@ -242,7 +245,7 @@ theorem odd_rotation_iff (w : ℕ → Bool) {S : ℕ} (hS : 1 ≤ S)
       | zero => exact hz
       | succ j ih =>
         have hj0 := ih (by omega)
-        have hs := step j (by omega) (by rw [hj0]; rfl)
+        have hs := step j (by omega) (by rw [hj0])
         rw [hj0, mul_zero] at hs
         omega
     rw [zero i le_rfl] at ho

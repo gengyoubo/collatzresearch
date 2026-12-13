@@ -46,7 +46,7 @@ x₁, …, x_R 是循环中的奇数点（R = `oddCount k n`）。定义
 
 （框架文档第 12 节原来的「G7：生成函数路线」已删除，G7 这个编号现在专指本文件的命题。）
 
-**已写入 Lean（待 CI 编译确认）。**
+三项恒等式、求导消元和更强的高阶下界见 `G7Wronskian.lean`。
 -/
 
 namespace Collatz
@@ -246,10 +246,13 @@ theorem Bpoly_eq_comp (n k : ℕ) : Bpoly n k = (Bu n k).comp (Polynomial.X - 1)
 
 theorem natDegree_Bu_le (n k : ℕ) : (Bu n k).natDegree ≤ oddCount k n := by
   rw [Bu, ← card_oddIdx]
-  refine Polynomial.natDegree_prod_le.trans ?_
+  refine (Polynomial.natDegree_prod_le (oddIdx n k) (fun i =>
+    Polynomial.C (T^[i] n : ℝ) * Polynomial.X + Polynomial.C (1 + (T^[i] n : ℝ)))).trans ?_
   calc ∑ i ∈ oddIdx n k, (Polynomial.C (T^[i] n : ℝ) * Polynomial.X
           + Polynomial.C (1 + (T^[i] n : ℝ))).natDegree
-      ≤ ∑ _i ∈ oddIdx n k, 1 := Finset.sum_le_sum fun i _ => Polynomial.natDegree_linear_le
+      ≤ ∑ _i ∈ oddIdx n k, 1 := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        compute_degree
     _ = (oddIdx n k).card := by rw [Finset.sum_const, smul_eq_mul, mul_one]
 
 /-- 系数全非负的多项式之积，系数仍全非负。 -/

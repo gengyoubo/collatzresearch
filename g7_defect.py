@@ -3,9 +3,10 @@ Run with python -B g7_defect.py, without -O.
 """
 from collections import Counter
 from functools import lru_cache
-from math import gcd
+from math import comb, gcd
 from g7_normalized import at_peak, numerator, window
 from g7_1_counterexample import prefix_candidates
+from g7_resultant import det
 
 
 def jet(w,a):
@@ -16,6 +17,43 @@ def jet(w,a):
             d,v = (v-2*d)%5,(power-2*v)%25
         power = 2*power%25
     return (v-a*power)%25,d
+
+
+def jordan_check(A,total):
+    """F(-2I+J) has first row A. Border it with rows of J-5I."""
+    A = A + [0]*max(0,5-len(A))
+    for k in (2,3,4,5):
+        mod = 5**k
+        v = [5**i for i in range(k)]
+        assert all(sum(A[j-i]*v[j] for j in range(i,k))%mod==total*v[i]%mod
+                   for i in range(k))
+        matrix = [A[:k]] + [[0]*i+[-5,1]+[0]*(k-2-i) for i in range(k-1)]
+        assert det(matrix)%mod==total%mod
+
+
+def lowest_layer(w,a):
+    """Expand by the binomial theorem, independent of the Horner check."""
+    pos = [i for i,x in enumerate(w) if x]
+    coeff = [2**i for i in reversed(pos)] + [a]
+    coeff[0] -= a*2**len(w)
+    A = [sum(comb(i,j)*coeff[i]*(-2)**(i-j) for i in range(j,len(coeff)))
+         for j in range(len(coeff))]
+    assert (A[0]%25,A[1]%5) == jet(w,a)
+    terms = {j:x*5**j for j,x in enumerate(A) if x}
+    def valuation(x):
+        assert x
+        k = 0
+        while x%5==0:
+            x //= 5
+            k += 1
+        return k
+    m = min(map(valuation,terms.values()))
+    indices = tuple(j for j,x in terms.items() if valuation(x)==m)
+    residues = tuple(terms[j]//5**m%5 for j in indices)
+    total = numerator(w)-a*(2**len(w)-3**len(pos))
+    assert sum(terms.values()) == total
+    jordan_check(A,total)
+    return m,indices,residues
 
 
 def certify(w,a):
@@ -105,6 +143,7 @@ def long_prefix_check():
 
 def classify():
     result = Counter()
+    layers = Counter()
     rows = []
     forward = 0
     for s in range(5,688):
@@ -119,13 +158,20 @@ def classify():
                 forward += 1
                 for w in search_back(s,r,a,u):
                     d,v,h,residue = certify(w,a)
+                    m,indices,residues = lowest_layer(w,a)
+                    assert sum(residues)%5 != 0
+                    layers[m,indices] += 1
+                    if m:
+                        print('d, lowest weight, indices, residues:',d,m,indices,residues)
                     rows.append((s,r,a,d,v,h,residue))
                     result[s,r] += 1
     print('prefix candidates:',forward,'common candidates:',result)
+    print('lowest layers:',layers)
     for row in rows:
         print(*row)
     assert result=={(27,17):1,(35,22):1,(73,46):12,(89,56):1}
     assert sum(row[4]%5==0 for row in rows)==3
+    assert layers=={(0,(0,)):12,(1,(0,)):1,(1,(1,)):1,(1,(0,1)):1}
 
 
 def examples():

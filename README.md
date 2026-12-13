@@ -57,7 +57,9 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [G7Coprime.lean](CollatzLean/G7Coprime.lean) | 互质步数的高度求和、几何和消去、切向方程、幂关系与对数比较。[互质步数研究](G7-coprime.md) 给出半模双射、乘法阶判据与固定项数倍式的限制。 |
 | [G7Sparse.lean](CollatzLean/G7Sparse.lean) | 商环中的单项表示及大小界、按切口折叠和权重求和。[商环中的稀疏表示](G7-sparse.md) 给出圆周空隙判据、负实根构造的排除及旋转分子组合。 |
 | [G7Normalized.lean](CollatzLean/G7Normalized.lean) | 归一化后的整除目标、区间排除、唯一性和 Farey 分母下界。[归一化证书与双向窗口](G7-normalized.md) 给出按窗口批量排除和旋转类计数。 |
-| [G7_1.lean](CollatzLean/G7_1.lean) | [命题 G7.1（待证）](G7.1.md) 互质情形的半圈窗口猜想。给出恰好半圈的等价形式和排除整除的条件推论。 |
+| [G7_1.lean](CollatzLean/G7_1.lean) | [命题 G7.1（已被反例否定）](G7.1.md) 互质情形的半圈窗口猜想原文、恰好半圈的等价形式和排除整除的条件推论。 |
+| [G7_1Counterexample.lean](CollatzLean/G7_1Counterexample.lean) | 证明 ¬G7.1，验证相容性引理的整数比较。[相容性定理与最小反例](G7.1-counterexample.md) 给出共同候选 47 及两端接合时的差。 |
+| [G7Defect.lean](CollatzLean/G7Defect.lean) | [接合差的多项式判据](G7-defect.md) 验证接合恒等式、模 25 一阶非零判据和相邻奇数步的配对因子。另附共同候选的有限分类。 |
 | `CollatzLean/ChristoffelClosedForm.lean` | 机械词（Christoffel 词）常数项的闭式：0 < R < S、gcd(R,S) = 1 时，任何满足 x^R = 2、x^S = 3 的交换环里 c·(x − 1) = x^{R(S−1) − (a mod S)}（`mechanical_wRem_mul_sub_one`；奇数步的 θ 指数恰好是 R 个连续整数，几何和乘 x − 1 得 x^K(x^R − 1) = x^K）。推论 `mechanical_wRem_coprime`：D > 0 时 gcd(c, D) = 1（`mechanical_word_G_one` 的另一个直接证明，并给出 c 模 D 的逆元 (θ − 1)·θ^{−K}）。**CI 已编译通过** |
 | `CollatzLean/FareyMediant.lean` | Farey 中项拼接：R₂S₁ = R₁S₂ + 1（Farey 相邻）、R₁ < S₁、R₂ < S₂ 时，中项 (R₁+R₂)/(S₁+S₂) 的 Christoffel 词（截距 0 的机械词）= Christoffel(S₁,R₁) 接 Christoffel(S₂,R₂)（`mechanical_mediant_append`；由两条取整恒等式 ⌊iR/S⌋ = ⌊iR₁/S₁⌋（i ≤ S₁）、⌊(S₁+j)R/S⌋ = R₁ + ⌊jR₂/S₂⌋（j ≤ S₂）得到）。推论：常数项的 Farey 递推 c(中项) = 3^{R₂}·c(S₁,R₁) + 2^{S₁}·c(S₂,R₂)（`mechanical_mediant_wRem`）。**CI 已编译通过** |
 | `CollatzLean/OneSwapClosedForm.lean` | 机械词做一次相邻交换（不跨首尾）后常数项的闭式：记 K = R(S−1) − (a mod S)、N = 2ᵐ·3ʲ（m 是交换位置，j 是其后的奇数步数），10 → 01 时 c′·(x − 1) = x^K + N·(x − 1)，01 → 10 时 c′·(x − 1) = x^K − N·(x − 1)（`swap_up_wRem_mul_sub_one`、`swap_down_wRem_mul_sub_one`）。推论：w′ 是整数循环时 ℤ/D 中 θ^K = ∓θ^{Rm+Sj}·(θ − 1)（`swap_up_cycle_theta`、`swap_down_cycle_theta`）。只是精确改写，排除结果见 `NearMechanicalUncond`。**已写入 Lean（待 CI 编译确认）** |

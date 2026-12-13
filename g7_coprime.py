@@ -132,8 +132,8 @@ def run(limit=18):
         print(label, ex)
 
 
-def obstruction(k, j):
-    """k alternating blocks and M=2^j-3 dividing both c and D."""
+def obstruction_gaps(k, j):
+    """Return the gaps, tail cutoff, modulus, and order of 2."""
     M = 2**j-3
     p = next(i for i in range(1, M) if pow(2,i,M) == 1)
     gaps = {1}
@@ -144,6 +144,12 @@ def obstruction(k, j):
     count = (-1-sum(pow(2,n,M) for n in gaps)) % M
     base = ((L+p-1)//p)*p
     gaps.update(base+p*i for i in range(count))
+    return gaps, base, M, p
+
+
+def obstruction(k, j):
+    """k alternating blocks and M=2^j-3 dividing both c and D."""
+    gaps, base, M, p = obstruction_gaps(k, j)
     # R=1 mod p, S=j mod p. Use exact bit lengths for the ceiling.
     r = 1 + p*((base+p*M)//p)
     while True:

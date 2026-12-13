@@ -74,3 +74,5 @@ import CollatzLean.MultiPeakBlockCount
 import CollatzLean.G7
 import CollatzLean.G7Wronskian
 import CollatzLean.G7Elimination
+import CollatzLean.G7ThreeCuts
+import CollatzLean.G7Dual

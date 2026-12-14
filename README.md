@@ -62,6 +62,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [G7Defect.lean](CollatzLean/G7Defect.lean) | [接合差的多项式判据](G7-defect.md) 验证接合恒等式、模 25 一阶非零判据和相邻奇数步的配对因子。另附共同候选的有限分类。 |
 | [G8.lean](CollatzLean/G8.lean) | [命题 G8](G8.md) 本原循环串的接合矩阵最终满秩猜想，与 G3 等价。另保留[旧版互质窗口命题](G8-coprime.md)。 |
 | [G9.lean](CollatzLean/G9.lean) | [G9](G9.md) 与 G3、G8 等价。[整除条件与不等式](G9-inequality.md)给出四次增长率的条件等价和窗口计数矛盾。 |
+| [G9Width.lean](CollatzLean/G9Width.lean) | [G9 大跨度与小间隙](G9-width.md)。给定偶数步数的弧长估计及矛盾条件。子空间定理部分为纸笔推导。 |
 | [G8_1.lean](CollatzLean/G8_1.lean) | [命题 G8.1](G8.1.md) 窄带内必有负进位。给出满秩与出现 −1 进位的等价关系，并把 G3 拆为窄带与补区间两个命题。 |
 | [G8SmallGap.lean](CollatzLean/G8SmallGap.lean) | [当 δ 趋于零时的进位分布](G8-small-gap.md) 非零进位覆盖区间的端点公式和下界、两次非零进位的整数条件。附[整数筛查](g8_small_gap.py)。 |
 | [G8TwoSided.lean](CollatzLean/G8TwoSided.lean) | [双向丢番图逼近](G8-two-sided.md) 两次非零进位的 Farey 邻居定理、幂差互质与[有理数筛查](g8_two_sided.py)。 |

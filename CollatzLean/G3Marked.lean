@@ -118,7 +118,7 @@ def MarkedRadical : Prop :=
 
 private theorem mark_pos (n : ℕ) : 0 < mark n := by unfold mark; omega
 
-private theorem shift_height (n j : ℕ) :
+theorem shift_height (n j : ℕ) :
     height (T^[j] n) ≤ height n + j * Real.log 3 := by
   induction j with
   | zero => simp

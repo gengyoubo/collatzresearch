@@ -254,7 +254,7 @@ $|\log|M_t|-\log n_t|\le O(1+u+v)$。故 $H_M\sim\sum\log n_t\ge(1-o(1))\log(S!)
 [整数程序](g8_marked.py) 检验 4096 种长度 12 的奇偶前缀和 24576 个移位窗口。另取有理循环的最简分母 $q$，将其提升到 $3x+q$ 整数递推，检验 30233 次高阶公共因子等式及相应的二阶差分。该提升的 (1) 右端为 $Dx_i-qR3^{R-1}$。对 $S\le14$ 且 $G>1$ 的样本核对了 46166 对导数公因子及 (3)、(5a) 的相应版本，其中 (5a) 的模数换成 $G$，$x_i=C_i(3)/G$，$K=\gcd(G,qU_i+T_0x_i)$。这些是恒等式检查，不是非平凡整数循环样本。
 
 ```text
-lake build CollatzLean.G378
+lake build CollatzLean.G3_2
 lake env lean CheckG378.lean
 python -B g8_marked.py
 ```

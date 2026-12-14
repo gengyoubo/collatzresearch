@@ -92,3 +92,5 @@ import CollatzLean.G8Multi
 import CollatzLean.G8Integer
 import CollatzLean.G8Marked
 import CollatzLean.G378
+import CollatzLean.G3_2
+import CollatzLean.G3Primes

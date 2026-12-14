@@ -160,7 +160,9 @@ theorem cycle_log_min_le_of_rhin {C μ : ℝ} (hC : 0 < C) (hRhin : RhinBound C 
 
 
 /-- **G2.F**：非平凡循环的最小元素有超多项式下界。
-对每个 B，存在 J₀，使得最小元素为 n ≠ 1、奇数步数 j ≥ J₀ 的循环都满足 j^B < n。 -/
+对每个 B，存在 J₀，使得最小元素为 n ≠ 1、奇数步数 j ≥ J₀ 的循环都满足 j^B < n。
+注意：这里 k 不要求是最小周期，绕循环多圈会使 j 无界，所以它实际上排除了一切非平凡循环
+（`G10.lean` 的 `eq_one_of_G2F`）。最小周期版见 `G10`。 -/
 def G2F : Prop :=
   ∀ B : ℝ, ∃ J₀ : ℕ, ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → T^[k] n = n → (∀ i < k, n ≤ T^[i] n) →
     n ≠ 1 → J₀ ≤ oddCount k n → (oddCount k n : ℝ) ^ B < n

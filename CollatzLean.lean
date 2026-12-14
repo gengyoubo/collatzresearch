@@ -99,3 +99,4 @@ import CollatzLean.G3Closure
 import CollatzLean.G3Rotation
 import CollatzLean.G9
 import CollatzLean.G9Width
+import CollatzLean.G10

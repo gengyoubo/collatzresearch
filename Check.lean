@@ -209,6 +209,10 @@ open Collatz
 #print axioms g21_single_swap65
 #print axioms cycle_min_rhin
 #print axioms bounded_j_of_rhin_G2F
+#print axioms G10_of_G3
+#print axioms G3_of_rhin_G10
+#print axioms G10_iff_G3_of_rhin
+#print axioms eq_one_of_G2F
 #print axioms wRem_eq_oddSum
 #print axioms wD_eq_sub
 #print axioms cycle_iff_signedSum

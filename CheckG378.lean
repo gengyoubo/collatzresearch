@@ -1,6 +1,6 @@
-import CollatzLean.G3Primes
+import CollatzLean.G3Rotation
 
-/-! 先执行 lake build CollatzLean.G3Primes，再执行 lake env lean CheckG378.lean。
+/-! 先执行 lake build CollatzLean.G3Rotation，再执行 lake env lean CheckG378.lean。
     打印原命题、条件定理的类型和证明依赖。 -/
 open Collatz
 #print Collatz.G3
@@ -35,3 +35,18 @@ open Collatz
 #print axioms G3Primes.gap
 #print axioms G3Primes.single_small
 #print axioms G3Primes.all_small_of_window
+#print axioms G3Closure.square_test
+#print axioms G3Closure.marked_shift
+#print axioms G3Closure.endpoint
+#print axioms G3Closure.close_of_small
+#print axioms G3Closure.carry_test
+#print axioms G3Closure.lift_test
+#print axioms G3Rotation.carry_arc
+#print axioms G3Rotation.carry_compose
+#print axioms G3Rotation.carry_closed
+#print axioms G3Rotation.step_between_hits
+#print axioms G3Rotation.lap_difference
+#print axioms G3Rotation.fixed_test
+#print axioms G3Rotation.multi_lap
+#print axioms G3Rotation.short_recovery
+#print axioms G3Rotation.lift_or_denominator

@@ -72,6 +72,8 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [G3Marked.lean](CollatzLean/G3Marked.lean) | 从标记乘积的局部根基下界和长循环上的正比例下界推出 G3。两条下界均作为显式前提。 |
 | [G3_2.lean](CollatzLean/G3_2.lean) | [命题 G3.2](G3.2.md) 标记整数的重复素因子对数占比下极限为正。命题待证，已给出统一下界的等价表述及其与 G3 的关系。 |
 | [G3Primes.lean](CollatzLean/G3Primes.lean) | [G3.2 的素数分解](G3.2-primes.md)。无条件的 3 进下界、公共因子间隔界和单素数统一上界。另证窗口上界成立时总占比趋零。 |
+| [G3Closure.lean](CollatzLean/G3Closure.lean) | [闭合方程与大素数平方](G3.2-closure.md)。分子整除检验、平移公式和由大小条件恢复精确闭合。 |
+| [G3Rotation.lean](CollatzLean/G3Rotation.lean) | [切口之间的进位传播](G3.2-rotation.md)。进位的接合、跨圈差、素数幂提升与多个素数的共同周期。 |
 | [G7Overlap.lean](CollatzLean/G7Overlap.lean) | 证明笔记式 (6) 的有序对版本，给出真实轨道的 B(3)、J₁(3) 的整数表示与奇公共因子整除定理。 |
 | [G8Jets.lean](CollatzLean/G8Jets.lean) | 从真实循环的 Horner 多项式推导相邻奇数切口展开式和三切口二阶整除定理，见笔记式 (1)、(2)。 |
 | [G8Split.lean](CollatzLean/G8Split.lean) | [G8 四块分解](G8-split.md)：B = J + 秩一阵、J 的核 (1,5,…,5^R)；下取整进位的步进恒等式、范围、奇偶，整圈进位加权分子等于 −r₀；代入真实旋转后得到失配分子上界和「满秩 ⇔ 存在奇数进位」（`full_iff_odd_carry`）；单失配时进位必为 −1（`last_carry_of_single`）。影子引理（强制轨道闭式、尾巴每圈乘 3/4、闭合方程 `shadow_eps_cycle` 与显式衰减 `shadow_eps_bound`）；W 族对所有 k 的余数 `W_rem_mod`（c mod D = 3^{R−3}）；一般整数循环的影子引理（`forced_catC`，`shadow_eps_C`，`shadow_eps_C_bound`，`tail_floor`）。笔记含无穷单失配族 W_k 的证明和平凡循环稳定影子族的分类（1 处失配只有 W，2 处失配恰 15 个不可约族，另有 3 个过渡族；S≤22 的少失配串 38 条中 33 条属于这些族；不经过 1、2 的孤立环：1 处失配没有，2 处失配 S≤34 只有 8 条）。待 CI 编译。 |

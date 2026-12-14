@@ -94,3 +94,5 @@ import CollatzLean.G8Marked
 import CollatzLean.G378
 import CollatzLean.G3_2
 import CollatzLean.G3Primes
+import CollatzLean.G3Closure
+import CollatzLean.G3Rotation

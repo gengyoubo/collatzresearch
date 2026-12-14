@@ -71,6 +71,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [G378.lean](CollatzLean/G378.lean) | G3、G7、G8 的统一入口。用 `lake build CollatzLean.G378` 构建。三个原始命题均待证。 |
 | [G3Marked.lean](CollatzLean/G3Marked.lean) | 从标记乘积的局部根基下界和长循环上的正比例下界推出 G3。两条下界均作为显式前提。 |
 | [G3_2.lean](CollatzLean/G3_2.lean) | [命题 G3.2](G3.2.md) 标记整数的重复素因子对数占比下极限为正。命题待证，已给出统一下界的等价表述及其与 G3 的关系。 |
+| [G3_3.lean](CollatzLean/G3_3.lean) | [命题 G3.3](G3.3.md) 线性斜率节省 $S\le(\log_23-\varepsilon)R+C$。已证与 G3 等价，且 ε 的取值无关紧要。 |
 | [G3Primes.lean](CollatzLean/G3Primes.lean) | [G3.2 的素数分解](G3.2-primes.md)。无条件的 3 进下界、公共因子间隔界和单素数统一上界。另证窗口上界成立时总占比趋零。 |
 | [G3Closure.lean](CollatzLean/G3Closure.lean) | [闭合方程与大素数平方](G3.2-closure.md)。分子整除检验、平移公式和由大小条件恢复精确闭合。 |
 | [G3Rotation.lean](CollatzLean/G3Rotation.lean) | [切口之间的进位传播](G3.2-rotation.md)。进位的接合、跨圈差、素数幂提升与多个素数的共同周期。 |

@@ -67,6 +67,11 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [G8Arcs.lean](CollatzLean/G8Arcs.lean) | [五组候选的两段轨道检验](G8-arcs.md) 商环同余的整数提升、两段下降原理与[有限计算](g8_arcs.py)。第一组本地排除，第二、三组依赖外部步数界，第四、五组未决。 |
 | [G8Multi.lean](CollatzLean/G8Multi.lean) | [三次及以上非零进位](G8-multi.md) 末项区间、三次进位的线性配置数上界与[有限计算](g8_three_check.py)。第一组排除三次，四至八次有局部集中条件。 |
 | [G8Integer.lean](CollatzLean/G8Integer.lean) | [假设存在整数循环](G8-integer.md) 两个乘积、缩放差的精确分母、非互质循环的分组高度下界与[整数检验](g8_integer.py)。 |
+| [G8Marked.lean](CollatzLean/G8Marked.lean) | [abc 预印本与 G3、G7、G8](G8-abc.md) 三切口二阶差分、旋转分子导数的平均公因数、固定窗口的高度不等式及[整数检验](g8_marked.py)。区分初等推导与采用预印本定理的条件结论。 |
+| [G378.lean](CollatzLean/G378.lean) | G3、G7、G8 的统一入口。用 `lake build CollatzLean.G378` 构建。三个原始命题均待证。 |
+| [G3Marked.lean](CollatzLean/G3Marked.lean) | 从标记乘积的局部根基下界和长循环上的正比例下界推出 G3。两条下界均作为显式前提。 |
+| [G7Overlap.lean](CollatzLean/G7Overlap.lean) | 证明笔记式 (6) 的有序对版本，给出真实轨道的 B(3)、J₁(3) 的整数表示与奇公共因子整除定理。 |
+| [G8Jets.lean](CollatzLean/G8Jets.lean) | 从真实循环的 Horner 多项式推导相邻奇数切口展开式和三切口二阶整除定理，见笔记式 (1)、(2)。 |
 | [G8Split.lean](CollatzLean/G8Split.lean) | [G8 四块分解](G8-split.md)：B = J + 秩一阵、J 的核 (1,5,…,5^R)；下取整进位的步进恒等式、范围、奇偶，整圈进位加权分子等于 −r₀；代入真实旋转后得到失配分子上界和「满秩 ⇔ 存在奇数进位」（`full_iff_odd_carry`）；单失配时进位必为 −1（`last_carry_of_single`）。影子引理（强制轨道闭式、尾巴每圈乘 3/4、闭合方程 `shadow_eps_cycle` 与显式衰减 `shadow_eps_bound`）；W 族对所有 k 的余数 `W_rem_mod`（c mod D = 3^{R−3}）；一般整数循环的影子引理（`forced_catC`，`shadow_eps_C`，`shadow_eps_C_bound`，`tail_floor`）。笔记含无穷单失配族 W_k 的证明和平凡循环稳定影子族的分类（1 处失配只有 W，2 处失配恰 15 个不可约族，另有 3 个过渡族；S≤22 的少失配串 38 条中 33 条属于这些族；不经过 1、2 的孤立环：1 处失配没有，2 处失配 S≤34 只有 8 条）。待 CI 编译。 |
 | `CollatzLean/ChristoffelClosedForm.lean` | 机械词（Christoffel 词）常数项的闭式：0 < R < S、gcd(R,S) = 1 时，任何满足 x^R = 2、x^S = 3 的交换环里 c·(x − 1) = x^{R(S−1) − (a mod S)}（`mechanical_wRem_mul_sub_one`；奇数步的 θ 指数恰好是 R 个连续整数，几何和乘 x − 1 得 x^K(x^R − 1) = x^K）。推论 `mechanical_wRem_coprime`：D > 0 时 gcd(c, D) = 1（`mechanical_word_G_one` 的另一个直接证明，并给出 c 模 D 的逆元 (θ − 1)·θ^{−K}）。**CI 已编译通过** |
 | `CollatzLean/FareyMediant.lean` | Farey 中项拼接：R₂S₁ = R₁S₂ + 1（Farey 相邻）、R₁ < S₁、R₂ < S₂ 时，中项 (R₁+R₂)/(S₁+S₂) 的 Christoffel 词（截距 0 的机械词）= Christoffel(S₁,R₁) 接 Christoffel(S₂,R₂)（`mechanical_mediant_append`；由两条取整恒等式 ⌊iR/S⌋ = ⌊iR₁/S₁⌋（i ≤ S₁）、⌊(S₁+j)R/S⌋ = R₁ + ⌊jR₂/S₂⌋（j ≤ S₂）得到）。推论：常数项的 Farey 递推 c(中项) = 3^{R₂}·c(S₁,R₁) + 2^{S₁}·c(S₂,R₂)（`mechanical_mediant_wRem`）。**CI 已编译通过** |

@@ -97,3 +97,4 @@ import CollatzLean.G3_3
 import CollatzLean.G3Primes
 import CollatzLean.G3Closure
 import CollatzLean.G3Rotation
+import CollatzLean.G9

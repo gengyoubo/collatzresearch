@@ -284,3 +284,58 @@ Vandermonde 把切口差用乘积联合起来，本质上是单对下界的几�
 两者都只贡献多项式量级。和第 7、8 节合起来看，**对同一组单对下界取任何平均（$L^0$、$L^2$），都不会超过最好的一组**。要越过高熵障碍，所需的信息不能是“单对下界的函数”。
 
 复核：`python -B g9_vandermonde_check.py`，约 1 分钟。
+
+## 12. 矩阵形式 $M\mathbf n=\mathbf b$
+
+复核脚本为 [g9_matrix_check.py](g9_matrix_check.py)。令 $(P\mathbf n)_i=n_{i+1}$，$H=\operatorname{diag}(b_i)$。由于 $3^{b}=1+2b$，循环条件就是
+$$
+M\mathbf n=\mathbf b,\qquad M=2P-I-2H=2P-\Lambda,\quad \Lambda=\operatorname{diag}(3^{b_i}).
+$$
+这个方程有三层：线性层、算术层和非线性层。
+
+### 12.1 线性层（对 $q$ 齐次）
+
+* **行列式。** $|\det M|=|D|$。因为 $\det(\Lambda-xP)=\prod\lambda_i-x^S$，代入 $x=2$ 即得。
+* **伴随矩阵就是闭游走。** 整数行向量 $\tilde y_j=2^j3^{R-b_0-r'_j}$（$r'_j$ 为 $b_1,\dots,b_j$ 中 1 的个数）满足 $\tilde yM=\pm D\,e_0$，所以它是 $\operatorname{adj}M$ 的第 0 行。由此 $n_0=\langle\tilde y,\mathbf b\rangle/D=c/D$，这就是 Cramer 法则，也是 [G9-wedge](G9-wedge.md) 的 $R$ 维形式在 $S$ 维的版本（消去偶位置即回到 $R$ 维）。
+* **规范变换与谱。** 令 $g_t=3^{\,r_t-Rt/S}$，$G=\operatorname{diag}(g_t)$，$\mu=2\cdot3^{-R/S}=e^{\Delta/S}$。则
+$$
+G^{-1}(\Lambda^{-1}2P)\,G=\mu P ,
+$$
+  所以在规范 $\tilde{\mathbf n}=G^{-1}\mathbf n$ 下，方程变成**循环矩阵**方程 $(\mu P-I)\tilde{\mathbf n}=\beta$，其中 $\beta_t=b_t/(3g_t)$。它的特征值是 $\mu\omega^k-1$：
+  - $k=0$ 的模态被放大 $1/(\mu-1)\approx S/\Delta$ 倍；
+  - 其余模态只被放大约 $S/(2\pi|k|)$ 倍。
+  
+  这就是 [G10](G10.md) 第 1 节两侧公式的来源。
+* **刚性（新的精确形式）。** 由 $(\mu P-I)^{-1}=\sum_{k<S}\mu^kP^k/(e^\Delta-1)$，且 $1\le\mu^k\le e^\Delta$，得
+$$
+\boxed{\ A\ \le\ \frac{n_t}{g_t}\ \le\ A\,e^\Delta,\qquad A=\frac{1}{e^\Delta-1}\sum_t\frac{b_t}{3g_t}.\ }
+$$
+  也就是说，循环点在因子 $e^\Delta$ 以内与规范 $g_t=2^{(\log_23)(r_t-Rt/S)}$ 成正比。这是 [G9-inner](G9-inner.md) 式 (1) 的两侧精确版。
+
+### 12.2 算术层
+
+* **Smith 标准形**为 $\operatorname{diag}(1,\dots,1,|D|)$。删去第 0 列和最后一行的子式是 $2^{S-1}$，删去最后一行和最后一列的子式是 $\pm3^{r}$，两者互素。所以 $\operatorname{coker}M\cong\mathbb Z/D$，它由闭游走函数 $\varphi(\mathbf v)=\langle\tilde y,\mathbf v\rangle\bmod D$ 实现，即第 9.3 节的游走。
+* **整数循环** $\Leftrightarrow\mathbf b\in M\mathbb Z^S\Leftrightarrow\varphi(\mathbf b)=0\Leftrightarrow D\mid c$。
+* **奇数形式。** 由 $M\mathbf 1=\mathbf 1-2\mathbf b$，向量 $\mathbf u=2\mathbf n+\mathbf 1$ 满足 $M\mathbf u=\mathbf 1$，即 $2u_{i+1}=3^{b_i}u_i+1$。所以 $D\mid c\Leftrightarrow\mathbf 1\in M\mathbb Z^S$。这时条件只剩“全 1 向量落在像格里”，而矩阵 $M$ 由串决定。
+
+### 12.3 非线性层
+
+$M$ 依赖于 $\mathbf b$，而 $\mathbf b=\mathbf n\bmod2$。所以循环就是不动点方程 $\mathbf n=M(\mathbf n\bmod2)^{-1}(\mathbf n\bmod2)$。这一层是 2 进自洽性。对有理循环 $x=n/q$（$q$ 为奇数），$\mathbf b\equiv\mathbf x\bmod2$ 在 $\mathbb Z_{(2)}$ 中照样成立，所以它也过不了 $3x+q$ 筛子（$3x+q$ 时为 $M\mathbf n=q\mathbf b$、$M(2\mathbf n+q\mathbf 1)=q\mathbf 1$）。
+
+### 12.4 数据
+
+* 300 个随机串（$S\le28$，其中 $S\le14$ 的另算 Smith 标准形），以及 344 个 $3x+q$ 循环（$q\le201$，$S\le60$）。以下各项全部精确成立：$|\det M|=|D|$、Smith 标准形、$\tilde yM=\pm De_0$、$M\mathbf n=\mathbf b$、$M\mathbf u=\mathbf 1$、刚性区间（60 位精度）。
+* 刚性的紧度：$\log(\max_t/\min_t\,n_t/g_t)\,/\,\Delta$ 的中位数为 0.43，最大 0.86。区间 $[A,Ae^\Delta]$ 没有浪费太多。
+
+### 12.5 判断
+
+$M\mathbf n=\mathbf b$ 把前面各节统一了起来：
+* 行列式、伴随矩阵就是 $D$ 和 Cramer 法则（G9-wedge）；
+* 余核 $\mathbb Z/D$ 与闭游走就是第 9 节；
+* 规范变换下的循环矩阵谱就是 G10 的公式，而刚性区间是 G9-inner 式 (1) 的精确版。
+
+三层中，线性层对 $q$ 齐次，非线性层是 2 进的，两者都过不了 $3x+q$ 筛子。能区分整数循环的只有算术层 $\mathbf 1\in M\mathbb Z^S$，它就是 $D\mid c$。所以这个形式本身不产生新约束。
+
+规范循环矩阵这个视角的作用是把 G10 的公式和 G9-inner 的式 (1) 做成精确的两侧版本。要注意，刚性条件“$n_t/n_u$ 在 $e^{\pm\Delta}$ 以内等于 $3^{a}/2^{k}$”（$a$、$k$ 为两切口间的 1 的个数与步数）只是说 $+1$ 项累计的贡献不超过 $e^\Delta$ 倍。它与动力学 $n_{u+k}=(3^an_u+c')/2^k$ 等价，**不是**新的丢番图信息。
+
+复核：`python -B g9_matrix_check.py`，约 1 分钟。

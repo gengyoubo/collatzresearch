@@ -385,3 +385,9 @@ open Collatz
 #print axioms Collatz.LatticeGcd.pow_det_eq_one
 #print axioms Collatz.LatticeGcd.gcd_dvd_pow_sub_one
 #print axioms Collatz.LatticeGcd.gcd_eq_one_of_det_one
+#print axioms Collatz.G9_3.iff_G9
+#print axioms Collatz.G9_3.mechanical_agree_excluded
+#print axioms Collatz.G9_3.floor_pieceMech_zero
+#print axioms Collatz.G9_3.floor_mechHamming_zero
+#print axioms Collatz.G9_3.pieceMech_zero_iff
+#print axioms Collatz.G9_3.main_iff

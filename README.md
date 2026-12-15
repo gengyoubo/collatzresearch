@@ -63,6 +63,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [G8.lean](CollatzLean/G8.lean) | [命题 G8](G8.md) 本原循环串的接合矩阵最终满秩猜想，与 G3 等价。另保留[旧版互质窗口命题](G8-coprime.md)。 |
 | [G9.lean](CollatzLean/G9.lean) | [G9](G9.md) 与 G3、G8 等价。[整除条件与不等式](G9-inequality.md)给出四次增长率的条件等价和窗口计数矛盾。 |
 | [G9Width.lean](CollatzLean/G9Width.lean) | [G9 大跨度与小间隙](G9-width.md)。给定偶数步数的弧长估计及矛盾条件。子空间定理部分为纸笔推导。 |
+| [G9_3.lean](CollatzLean/G9_3.lean) | [G9.3](G9.3.md)：整除 ⇒ 复杂度受限。`G9_3 κ B` 与 `ComplexityFloor κ B`（分段 `PieceMech`、汉明 `MechHamming`）；`iff_G9`：下界成立时 G9.3 ⇔ G9；无条件的 `floor_pieceMech_zero`、`floor_mechHamming_zero`（大的整除串不是单个机械词），故 `pieceMech_zero_iff`；`main_iff`：在纸面门槛 `InnerThreshold`（1.93√R）下 G9.3 ⇔ G9（待 CI 编译确认）。 |
 | [G10.lean](CollatzLean/G10.lean) | [G10](G10.md)：循环最小元的超多项式下界（原 G2.F）。`G10_iff_G3_of_rhin`：Rhin 下 G10 ⇔ G3；`eq_one_of_G2F`：旧 `G2F` 已排除一切非平凡循环（待 CI 编译确认）。m ≍ 1/(3Δπ_max)；在 Rhin 下与 G3、G9 等价；有理循环说明必须用整数性。 |
 | [G8_1.lean](CollatzLean/G8_1.lean) | [命题 G8.1](G8.1.md) 窄带内必有负进位。给出满秩与出现 −1 进位的等价关系，并把 G3 拆为窄带与补区间两个命题。 |
 | [G8SmallGap.lean](CollatzLean/G8SmallGap.lean) | [当 δ 趋于零时的进位分布](G8-small-gap.md) 非零进位覆盖区间的端点公式和下界、两次非零进位的整数条件。附[整数筛查](g8_small_gap.py)。 |

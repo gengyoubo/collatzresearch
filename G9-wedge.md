@@ -1,6 +1,10 @@
 # G9　用外积（楔积）判别 D | c
 
-想法：若 $D\mid c$，则可写“向量 $c=k\cdot$ 向量 $D$”，于是 $c\wedge D=0$ 恰好对应 $D\mid c$。本文把它落实成严格的形式，并计算相应的楔积。复核脚本为 [g9_wedge_check.py](g9_wedge_check.py)。
+固定一个奇数起点，记整圈分子为 $c=c(w)$，$D=2^S-3^R>0$。目标是构造两个整数向量，满足
+$$
+\boxed{\quad D\mid c\iff\exists k\in\mathbb Z,\quad \vec c=k\vec D.\quad}
+$$
+所有坐标共用**同一个整数标量** $k=c/D$。若从整数循环的最小元起算，则 $k=m$。第 1.1 节给出一种具体构造。第 2 节另用 $\mathbf c_{\rm rot}$ 表示各奇数切口的原始旋转分子，避免把整条轨道误作 $k$。复核脚本为 [g9_wedge_check.py](g9_wedge_check.py)。
 
 ## 0. 直接照搬的两个问题
 
@@ -9,7 +13,7 @@
    - 若嵌入 $\iota:\mathbb Z\to\mathbb Z^n$ 是加法的，则 $\iota(n)=n\,v$，所有像都平行，问题回到第 1 点。
    - 若嵌入不是加法的（例如按二进制或三进制展开成数字向量），$c=kD$ 推不出 $\iota(c)\parallel\iota(D)$。
 
-所以必须找一种提升，让“平行”和“系数为整数”同时有意义。循环本身恰好提供了这样的提升，$k$ 就是循环里的奇数点 $x=c/D$。
+若 $\vec D$ 是本原整数向量（坐标的最大公因数为 1），则 $\vec c\wedge\vec D=0$ 已足以保证比例为整数。事实上，取整数向量 $u$ 使 $\langle u,\vec D\rangle=1$，便有 $k=\langle u,\vec c\rangle$。还须保证这个比例恰为 $c/D$，且整除时确实平行。
 
 ## 1. 二维：转移矩阵的特征向量
 
@@ -27,7 +31,7 @@ $$
 $$
 所以 $D\mid c\iff f(w)=1$，即两个整特征向量构成 $\mathbb Z^2$ 的幺模基。等价说法有：
 
-* **特征线过格点 $(k,1)$。** $(c,D)\wedge(k,1)=c-kD=0$。这就是“$c=kD$ 时外积为零”的准确版本，其中 $k=x$ 是不动点。
+* **特征线过格点 $(k,1)$。** 存在 $k\in\mathbb Z$ 使 $(c,D)\wedge(k,1)=c-kD=0$。此时 $k$ 为固定切口的不动点，$(c,D)=D(k,1)$。下面另外构造以 $k$ 为比例的向量对。
 * **幺幂共轭可对角化。** $U_k=\begin{pmatrix}1&k\\0&1\end{pmatrix}$ 满足 $U_k^{-1}AU_k=\begin{pmatrix}3^R&c-kD\\0&2^S\end{pmatrix}$。所以 $D\mid c$ 当且仅当 $A$ 可以用整的 $U_k$ 化成 $\mathrm{diag}(3^R,2^S)$。
 * **扩张分裂。** $(\mathbb Z^2,A)$ 是 $\mathbb Z[t]$-模扩张 $0\to\mathbb Z_{(3^R)}\to\cdot\to\mathbb Z_{(2^S)}\to0$，它的扩张类就是 $c\bmod D$，所在的群为 $\mathrm{Ext}^1\cong\mathbb Z/D$。存在循环当且仅当这个扩张分裂。
 * **导子。** 在序 $\{(u,v):u\equiv v\bmod D\}$ 的超序 $\{(u,v):u\equiv v\bmod f\}$ 中，$f(w)$ 就是该模乘子环的导子。完整的 $GL_2(\mathbb Z)$ 共轭类由 $f(w)$ 和 $c/g\bmod f$ 的单位类决定。存在循环当且仅当导子为 1。
@@ -36,14 +40,42 @@ $$
 
 **拼接是上同调律。** $c(uv)=3^{R_v}c(u)+2^{S_u}c(v)$，这正是上三角矩阵乘积右上角的递推。
 
-## 2. $R$ 维：循环方程的格
+### 1.1 固定起点，用窗口构造 $\vec c=k\vec D$
 
-把循环写成线性方程组 $Mx=\mathbf 1$，其中 $M$ 是循环双对角矩阵，对角元为 $2^{a_i}$，次对角元为 $-3$，$\det M=\pm D$。由 Cramer 法则，$x_i=c_i/D$，其中 $c_i$ 是旋转分子。
+从指定切口读周期延拓串的前 $L$ 位，记此前缀为 $u$，含 $r$ 个 1。令 $a_L$ 为 $[0,2^L)$ 内唯一满足
+$$
+3^r a_L+c(u)\equiv0\pmod{2^L}
+$$
+的整数。它可由前缀独立计算，无需预设整除。由 [WindowError.lean](CollatzLean/WindowError.lean) 的窗口恒等式，$c=Da_L+2^L E_L$，其中 $E_L\in\mathbb Z$。定义
+$$
+\vec c_L=(c,a_L),\qquad \vec D=(D,1),\qquad
+\vec c_L\wedge\vec D=c-Da_L=2^L E_L .
+$$
+当 $c<D\,2^L$ 时，
+$$
+\boxed{D\mid c\iff\vec c_L\wedge\vec D=0
+\iff\vec c_L=k\vec D\quad\text{对某个 }k\in\mathbb Z.}
+$$
+若 $D\mid c$，则 $k=c/D\equiv a_L\pmod{2^L}$，因为 $D$ 是奇数。两者同在 $[0,2^L)$，故 $k=a_L$。反向直接读第一坐标。第二坐标确保比例为整数。长度条件不能随意删去，窗口过短时 $a_L$ 只给出 $k$ 的低位。
+
+不假设 G10 也能取 $L=2S$，因为 $c\le3^S-2^S<2^{2S}$。若反设 G10 失败，从最小元起算且 $m\le R^B$，只需 $L=\lfloor B\log_2R\rfloor+1$，此时
+$$
+\vec c_L=(c,m)=m(D,1)=m\vec D.
+$$
+这是对窗口误差归零的向量表述。要证明 G10，还需独立排除充分长本原串上这种小整数比例。
+
+## 2. $R$ 维：各旋转分子的公共因子
+
+从固定切口 $i=0$ 开始编号，$x_i$ 为各奇数点，$c_i$ 为相应的旋转分子，$c_0=c$。以 $a_i$ 表示相邻奇数点的间隔（与第 1.1 节的窗口解码值分开使用）。按 $(Mx)_{i+1}=2^{a_i}x_{i+1}-3x_i$ 排列行，下标模 $R$，则 $Mx=\mathbf1$，$\det M=D$。由 Cramer 法则，
+$$
+\mathbf c_{\rm rot}:=(c_0,\ldots,c_{R-1})^{\mathsf T}
+=\operatorname{adj}(M)\mathbf1=D(x_0,\ldots,x_{R-1})^{\mathsf T}.
+$$
 
 * $\mathbb Z^R/M\mathbb Z^R\cong\mathbb Z/D$ 是循环群。原因：$M$ 的 $(R-1)$ 阶子式中有 $3^{R-1}$ 和 $2^{S-a_i}$，二者互素，所以 Smith 标准形为 $(1,\dots,1,D)$。
 * 全 1 向量在商群中的阶等于 $f(w)$。存在循环当且仅当 $\mathbf 1\in M\mathbb Z^R$。
 
-这里的“$c=kD$”是向量形式 $c=D\,x$，$k$ 就是整条奇数点向量 $x$。高维版本与二维版本给出同一个不变量 $f$。
+这里的 $D$ 是公共标量，各坐标的商为各自的 $x_i$。只有选定起点的 $x_0$ 对应第 1.1 节的 $k$。在整数循环上，$Mx=\mathbf1$ 推出 $\gcd_i x_i=1$，故 $\gcd_i c_i=D$。通常不能写成 $\mathbf c_{\rm rot}=k(D,\ldots,D)^{\mathsf T}$，那会强迫所有奇数点相等。
 
 ## 3. 计算：两种“接近零”
 
@@ -73,7 +105,7 @@ $$
 
 ## 4. 判断
 
-* 想法可以严格化。准确的形式是“转移矩阵 $A(w)$ 的两个整特征向量的楔积 $f(w)=D/\gcd(c,D)$ 等于 1”，或者等价地说“$\mathbf 1$ 落在循环方程的格 $M\mathbb Z^R$ 中”。$k$ 就是循环的奇数点。
+* 第 1.1 节在窗口足够长时给出 $\vec c_L=k\vec D$，其中 $k=x_0$。同一整除条件还等价于 $f(w)=1$ 及 $\mathbf1\in M\mathbb Z^R$。注意两个楔积的判据不同，$\vec c_L\wedge\vec D$ 要等于零，而本原特征向量的楔积绝对值要等于一。
 * **它与 $D\mid c$ 等价，本身不带来新约束。** 局部地看，$f(w)=\prod_pp^{\,v_p(D)-\min(v_p(c),v_p(D))}$，每个素数因子就是 [G9-witness](G9-witness.md) 的局部见证。$f(w)>1$ 当且仅当至少有一个吸收不了的素数幂。
 * **它提供的新语言：** 幺模特征基、扩张分裂、导子。若要从中得到杠杆，可能的方向是用拼接的上同调律 $c(uv)=3^{R_v}c(u)+2^{S_u}c(v)$ 控制 $f$ 在拼接下的变化。例如证明长串的扩张类不能在所有素数处同时消失，这正是 G9.B 的联合相容性问题。
 * 第 3 节说明，任何只看大小的论证（例如 $|c/D-k|$ 有多小）都不会奏效，因为 $\delta=1$ 很常见。论证必须利用 $D$ 的素因子结构。

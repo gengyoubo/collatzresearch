@@ -6,9 +6,10 @@
    Z^R / M Z^R 循环、阶 D；全 1 向量在商中的阶 = D/g。用 Smith 标准形核对。
 3. 每个循环范围 (S,R)：一次模 D 位掩码 DP 得到全部 c(w) mod D 的像，
    求最小楔积 f_min = D / max gcd(r, D) 与最近距离 delta = min |c - kD|。
-4. 内积版（旋转 90°）与外积版：<u, J v> = u ^ v；R 维里旋转 90° 即余子式向量（adj M 的行），
+4. 内积版（旋转 90°）与外积版：<u, J v> = -(u ^ v)；R 维里旋转 90° 即余子式向量（adj M 的行），
    <cof_i, 1> = D x_i，<cof_i, m_j> = D delta_ij。相邻旋转判据：D | c 当且仅当所有 c_t 模 D 同余。
 5. 3x+q 检验：w 是 3x+q 的循环串当且仅当 f(w) | q；有理循环 c/D 的约化分母就是 f(w)。
+6. 固定切口：从前缀解码 a_L，核对 (c, a_L) = k (D, 1) 的整数比例和窗口长度条件。
 运行：python -B g9_wedge_check.py [SMAX]
 """
 import math
@@ -28,6 +29,30 @@ def cval(w):
             c += 2 ** t * 3 ** (R - 1 - j)
             j += 1
     return c
+
+
+def check_fixed_scalar(max_s=12):
+    """第 1.1 节。只用前缀解码，覆盖整除、非整除和短窗口。"""
+    checked = 0
+    for s in range(1, max_s + 1):
+        for bits in range(1, 1 << s, 2):
+            w = [(bits >> j) & 1 for j in range(s)]
+            D = 2**s - 3**sum(w)
+            if D <= 0:
+                continue
+            c = cval(w)
+            for length in (0, s, 2*s):
+                prefix = (w * 2)[:length]
+                modulus = 1 << length
+                a = -cval(prefix) * pow(3, -sum(prefix), modulus) % modulus
+                wedge = c - D*a
+                assert wedge % modulus == 0
+                assert (wedge == 0) == (c % D == 0 and c < D*modulus)
+                if wedge == 0:
+                    k = c // D
+                    assert (c, a) == (k*D, k)
+                checked += 1
+    return checked
 
 
 def check_identities(trials=300):
@@ -99,7 +124,7 @@ def check_dual(trials=200):
             bad += 1
         x = adj * Matrix([1] * R)
         cs = [cval(w[t:] + w[:t]) for t in range(S) if w[t]]
-        if sorted(abs(v) for v in x) != sorted(cs):
+        if M.det() != D or list(x) != cs:
             bad += 1
         allc = [cval(w[t:] + w[:t]) % D for t in range(S)]
         if (len(set(allc)) == 1) != (cval(w) % D == 0):
@@ -153,6 +178,7 @@ def residues(mask, m):
 
 
 def main(SMAX=26):
+    print(f"固定整数比例与窗口楔积：{check_fixed_scalar()} 组通过")
     bad = check_identities()
     print(f"恒等式核对（300 个随机串：转移矩阵、楔积 = D/g、Z^R/MZ^R 循环、全 1 的阶 = D/g）：{'全部成立' if bad == 0 else f'{bad} 处失败'}")
     print(f"内积/外积对偶、余子式向量、相邻旋转判据（200 个随机串）：{'全部成立' if check_dual() == 0 else '有失败'}")

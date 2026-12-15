@@ -339,3 +339,73 @@ $M\mathbf n=\mathbf b$ 把前面各节统一了起来：
 规范循环矩阵这个视角的作用是把 G10 的公式和 G9-inner 的式 (1) 做成精确的两侧版本。要注意，刚性条件“$n_t/n_u$ 在 $e^{\pm\Delta}$ 以内等于 $3^{a}/2^{k}$”（$a$、$k$ 为两切口间的 1 的个数与步数）只是说 $+1$ 项累计的贡献不超过 $e^\Delta$ 倍。它与动力学 $n_{u+k}=(3^an_u+c')/2^k$ 等价，**不是**新的丢番图信息。
 
 复核：`python -B g9_matrix_check.py`，约 1 分钟。
+
+## 13. 谱理论与整数格的结合
+
+复核脚本为 [g9_spectral_lattice_check.py](g9_spectral_lattice_check.py)。沿用第 12 节的记号：$M=2P-\Lambda$，规范 $g_t=3^{r_t-Rt/S}$，$\mu=e^{\Delta/S}$，$Q_t=2^{-t}3^{r_t}$。
+
+### 13.1 两个规范：实的近零向量与 $D$ 进的零向量
+
+在不同的位上看 $M$：
+
+| 位 | 右（近）零向量 | 左（近）零向量 | “特征值” |
+|---|---|---|---|
+| $\mathbb R$ | $g_t=Q_t\,\mu^t$（把 $Q_t$ 看成实数 $3^{r_t}/2^t$） | $1/(\lambda_tg_t)$ | $M g=(\mu-1)\Lambda g$，$\mu-1\approx\Delta/S$ |
+| $\mathbb Q_p$，$p^e\,\|\,D$ | $Q_t\bmod p^e$ | 闭游走 $\tilde y$ | $MQ\equiv0$，$\tilde yM\equiv0$，恰好为 0 |
+| $\mathbb Q_2$，$\mathbb Q_3$ | 无 | 无 | $\det M=\pm D$ 与 6 互素，$M$ 在这两处可逆 |
+
+两者是同一个向量的两种实现：在 $\mathbb Z/D$ 中有 $2^S\equiv3^R$，所以 $Q$ 恰好闭合；在 $\mathbb R$ 中闭合差一个因子 $e^\Delta$，于是每步用 $\mu=e^{\Delta/S}$ 补偿，得到 $g$。**实的“小特征值” $\mu-1$ 和 $D$ 进的“零特征值”来自同一个多项式 $\mu^S=2^S3^{-R}$。**
+
+### 13.2 一维坍缩：Smith 形与谱对齐
+
+* **格的一侧：** Smith 形为 $\operatorname{diag}(1,\dots,1,|D|)$，余核是循环群 $\mathbb Z/D$。
+* **谱的一侧：** 只有一个模态是小的（$\mu-1$），其余 $S-1$ 个模态 $\mu\omega^k-1$ 都是非退化的。
+
+两侧对齐，并由同一个左向量 $\tilde y$ 配对。精确地说，对固定串的 $M$ 与**任意**整数向量 $v$，
+$$
+\boxed{\ M^{-1}v\equiv\langle\tilde y,v\rangle\cdot\xi\pmod{\mathbb Z^S},\qquad D\xi_t\equiv Q_t\cdot D\xi_0\pmod D .\ }
+$$
+也就是说，$M^{-1}v$ 的分数部分只取决于一个数 $\langle\tilde y,v\rangle\bmod D$，方向总是 $D$ 进零向量 $Q$。取 $v=\mathbf b$ 时，这个数就是 $c$（差一个单位），所以：
+* **实的一侧：** $c$ 决定大小，$n_t\in[Ag_t,Ag_te^\Delta]$；
+* **格的一侧：** $c$ 决定整数性，$D\mid c$。
+
+其余 $S-1$ 维既不放大也不带算术条件。**谱与格结合后，整个问题坍缩为一个整数 $c(\mathbf b)$：它的实大小由近零模态给出，它模 $D$ 的余数由同一个模态的 $D$ 进版本给出。**（200 个随机串，每个 5 个随机 $v$，全部成立。）
+
+### 13.3 非正规性：真正的放大由跨度 $W$ 控制
+
+$M$ 不是正规矩阵，因为 $M=\Lambda G(\mu P-I)G^{-1}$，而 $G$ 的条件数是 $g_{\max}/g_{\min}=3^{W}$（$W$ 为深度 $r_t-Rt/S$ 的跨度）。所以最小奇异值远小于特征值给出的值：
+
+| $S$ | 串 | $\sigma_{\min}/[(\mu-1)\lvert\Lambda g\rvert/\lvert g\rvert]$ | $\sigma_2\cdot S$ |
+|---|---|---|---|
+| 100 | 随机 | 0.066 | 3.4 |
+| 400 | 随机 | $1.4\times10^{-4}$ | 0.97 |
+| 100–400 | 机械 | 0.824（恒定） | 约 10 |
+
+拟合 60 个随机串得 $\log\bigl(\sigma_{\min}/(\mu-1)\bigr)\approx-0.80\,W\ln3+2.5$。机械串的 $W$ 有界，所以 $M$ 近乎正规，谱隙约为 $2\pi/S$ 量级。这说明 [G10](G10.md) 中 $\pi_{\max}$（即 $W$）的作用就是 $M$ 的非正规性。需要注意：对串自身的 $\mathbf b$，各分量是相干的，第 12.1 节的刚性区间 $[A,Ae^\Delta]$ 仍然精确成立；伪谱的放大只出现在“最坏的右端项”上。
+
+### 13.4 余核的特征：Fourier 与计数
+
+余核 $\mathbb Z/D$ 的特征给出精确的计数公式：
+$$
+N_0(S,R)=\#\{\mathbf b:D\mid c\}=\frac1D\sum_{k\bmod D}T_k,\qquad T_k=\sum_{\mathbf b}e\!\left(\frac{k\,c(\mathbf b)}{D}\right).
+$$
+其中 $T_0=\binom SR$ 就是启发式的主项 $\binom SR/D$。$T_k$ 是 $(t,r)$ 格点游走上的转移算子乘积，所以这里又是谱理论，只不过是特征扭曲的转移算子的谱。
+
+$S\le20$、$S/R$ 接近 $\log_23$ 的 12 组数据：
+
+| 量 | 结果 |
+|---|---|
+| Parseval 与反演公式 | 全部精确成立，且 $N_0=0$ |
+| $\max_{k\ne0}\lvert T_k\rvert/\binom SR$ | 0.17–0.41，没有偏大的特征 |
+| $\mathrm{rms}_{k\ne0}\lvert T_k\rvert/\sqrt{\binom SR}$ | 0.85–1.00，正好是平方根抵消，与随机一致 |
+
+**局限。** 要证明 $N_0=0$，需要 $\sum_{k\ne0}T_k=-\binom SR$ **精确**成立：这是 $D-1$ 个大小约 $\sqrt{\binom SR}$ 的项相消到小于 $D$ 的精度。任何绝对值上界（大筛法、Parseval）最多给出 $N_0\le\binom SR/D+O\bigl(\sqrt{\binom SR}\bigr)$，而 $\sqrt{\binom SR}\gg1$，所以不能把计数压到 0。特征和路线因此只能证明“很少”，不能证明“没有”。这与 [G9-witness](G9-witness.md) 中普遍见证稀少的结论是同一件事。
+
+### 13.5 判断
+
+* **结合是精确的。** 实的近零向量与 $D$ 进的零向量是同一个 $Q$，Smith 形与谱都坍缩到一维，并由同一个 $\tilde y$ 配对。整个问题就是“一个整数 $c$ 的大小与它模 $D$ 的余数”。
+* **非正规性是新看到的现象。** 真实的放大是 $(\mu-1)^{-1}3^{0.8W}$，而不是 $S/\Delta$；跨度 $W$ 正是 G10 中 $\pi_{\max}$ 的来源。
+* **特征和给出精确的计数公式，但只能证明“稀少”。** 对 G9 本身（$N_0=0$），需要精确相消，任何谱半径或大筛估计都做不到。
+* 所以，“谱 + 格”能把问题压缩到一维，并解释 $\Delta$、$W$、$D$ 各自的角色，但**不能单独越过**第 10 节所说的障碍。唯一剩下的自由度是 $c(\mathbf b)\bmod D$ 在串族上的分布，而它在数据上与随机无法区分。
+
+复核：`python -B g9_spectral_lattice_check.py`，约 1 分钟。

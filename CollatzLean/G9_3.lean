@@ -17,7 +17,8 @@ import CollatzLean.MechanicalWord
 * `G9 → G9_3 κ B`（空真）；`ComplexityFloor κ B → (G9_3 κ B ↔ G9)`；
 * 无条件地，`B = 0` 时两种复杂度的下界都成立（机械词只给平凡循环），
   因而 `G9_3 PieceMech 0 ↔ G9`、`G9_3 MechHamming 0 ↔ G9`；
-* 在纸面门槛 `InnerThreshold`（G9-inner 门槛表 + G9-wedge 第 6 节，未形式化）下，
+* 每个循环 00 对强制切换相位，固定相位的前缀差偏离常数的次数控制汉明距离。
+* 在纸面门槛 `InnerThreshold`（G9-inner 门槛表，未形式化）下，
   主表述 `G9_3 PieceMech sqrt193 ↔ G9`。 -/
 
 namespace Collatz
@@ -53,11 +54,96 @@ def ComplexityFloor (κ : (ℕ → Bool) → ℕ → ℕ → Prop) (B : ℕ → 
 /-- `⌊1.93·⌊√R⌋⌋`，不超过 `1.93√R`。 -/
 def sqrt193 (R : ℕ) : ℕ := 193 * Nat.sqrt R / 100
 
-/-- 纸面结果（未形式化）：G9-inner 的门槛表给出 `R ≥ 10^8` 时段数 `> 1.93√R`，
-G9-wedge 第 6 节给出非平凡循环 `R ≥ 72 057 431 991`。 -/
+/-- 纸面结果（未形式化）。G9-inner 的门槛表给出 `R ≥ 10^8` 时段数 `> 1.93√R`。 -/
 def InnerThreshold : Prop := ComplexityFloor PieceMech sqrt193
 
 namespace G9_3
+
+/-- 计入跨越末位和首位的 00，以第二个 0 的位置为索引。 -/
+def zeroPairs (w : ℕ → Bool) (S : ℕ) : ℕ :=
+  ((Finset.range S).filter fun i => w ((i + S - 1) % S) = false ∧ w i = false).card
+
+/-- 密度至少一半时，每个 00 的中间都要换截距。 -/
+theorem zeroPairs_le {w : ℕ → Bool} {S p : ℕ} (hr : wOdd w S < S)
+    (hh : S ≤ 2 * wOdd w S) (hp : PieceMech w S p) : zeroPairs w S ≤ p := by
+  obtain ⟨φ, hag, hφ⟩ := hp
+  apply le_trans _ hφ
+  apply Finset.card_le_card
+  intro i hi
+  obtain ⟨hmem, hprev, hnow⟩ := Finset.mem_filter.mp hi
+  have hiS := Finset.mem_range.mp hmem
+  let j := (i + S - 1) % S
+  have hj : j < S := Nat.mod_lt _ (by omega)
+  refine Finset.mem_filter.mpr ⟨hmem, ?_⟩
+  change φ j ≠ φ i
+  intro he
+  change w j = false at hprev
+  rw [hag j hj, he] at hprev
+  rw [hag i hiS] at hnow
+  have hnext : mechanicalWord S (wOdd w S) (φ i) (j+1) = false := by
+    by_cases hz : i = 0
+    · have hj0 : j = S-1 := by simp [j, hz, Nat.mod_eq_of_lt (show S-1 < S by omega)]
+      rw [hj0, Nat.sub_add_cancel (by omega : 1 ≤ S)]
+      rw [hz] at hnow ⊢
+      simpa [mechanicalWord, Nat.add_mod] using hnow
+    · have hj1 : j = i-1 := by
+        dsimp [j]
+        rw [show i+S-1 = i-1+S by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+      rw [hj1, Nat.sub_add_cancel (by omega : 1 ≤ i)]
+      exact hnow
+  let R := wOdd w S
+  have h₀ : (j*R + φ i) % S < S-R := by
+    simpa only [R, mechanicalWord, decide_eq_false_iff_not, not_le] using hprev
+  have h₁ : ((j+1)*R + φ i) % S < S-R := by
+    simpa only [R, mechanicalWord, decide_eq_false_iff_not, not_le] using hnext
+  change R < S at hr
+  change S ≤ 2*R at hh
+  rw [show (j+1)*R + φ i = (j*R + φ i)+R by ring, ← Nat.mod_add_mod,
+      Nat.mod_eq_of_lt (by omega : (j*R + φ i) % S + R < S)] at h₁
+  omega
+
+/-- 若前缀计数差在 S 个切口中只有 E 处偏离给定常数，则汉明距离至多 2E。 -/
+theorem hamming_of_prefix_exceptions {w : ℕ → Bool} {S a E : ℕ} (hr : wOdd w S < S)
+    (z : ℤ)
+    (h : ((Finset.range S).filter fun i =>
+      (wOdd w i : ℤ) - wOdd (mechanicalWord S (wOdd w S) a) i ≠ z).card ≤ E) :
+    MechHamming w S (2*E) := by
+  let v := mechanicalWord S (wOdd w S) a
+  let f (i : ℕ) : ℕ := if (wOdd w i : ℤ) - wOdd v i ≠ z then 1 else 0
+  have hf : (∑ i ∈ Finset.range S, f i) ≤ E := by
+    simpa only [f, v, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul, mul_one] using h
+  have hend : f S = f 0 := by
+    have he : wOdd v S = wOdd w S := mechanical_word_wOdd hr a
+    simp [f, he, wOdd]
+  have hs : (∑ i ∈ Finset.range S, f (i+1)) = ∑ i ∈ Finset.range S, f i := by
+    have he := Finset.sum_range_succ' f S
+    rw [Finset.sum_range_succ, hend] at he
+    omega
+  refine ⟨a, ?_⟩
+  change ((Finset.range S).filter fun i => w i ≠ v i).card ≤ 2*E
+  have hcard : ((Finset.range S).filter fun i => w i ≠ v i).card =
+      ∑ i ∈ Finset.range S, (if w i ≠ v i then (1 : ℕ) else 0) := by
+    rw [← Finset.sum_filter]
+    simp
+  rw [hcard]
+  calc
+    _ ≤ ∑ i ∈ Finset.range S, (f i + f (i+1)) := by
+      apply Finset.sum_le_sum
+      intro i _
+      by_cases hi : w i = v i
+      · simp [hi]
+      have hbit : bit (w i) ≠ bit (v i) := fun he => hi (bit_inj he)
+      by_cases hz : (wOdd w i : ℤ) - wOdd v i = z
+      · have hz' : (wOdd w (i+1) : ℤ) - wOdd v (i+1) ≠ z := by
+          simp only [wOdd, Nat.cast_add]
+          omega
+        have hnext : f (i+1) = 1 := by simp [f, hz']
+        rw [hnext]
+        split <;> omega
+      · have hnow : f i = 1 := by simp [f, hz]
+        rw [hnow]
+        split <;> omega
+    _ ≤ 2*E := by rw [Finset.sum_add_distrib, hs]; omega
 
 variable {κ : (ℕ → Bool) → ℕ → ℕ → Prop} {B B' : ℕ → ℕ}
 

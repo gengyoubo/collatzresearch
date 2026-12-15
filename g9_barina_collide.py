@@ -2,13 +2,13 @@
 
 链条：x_i >= e^{-Delta} 2^{d_i} x_min（两侧权重界相除），
       Delta = sum ln(1 + 1/(3x_i)) < e^Delta * sum 2^{-d_i} / (3 x_min)，
-      深度 M - m_i 模 R 两两不同余（m_i = R s_i - S i ≡ -S i），故 sum 2^{-d_i} <= R/(2 ln 2) + g/2。
-于是 S/R - log2 3 < kappa / (3 B ln 2)，kappa = 1/(2 ln 2) ≈ 0.7213（粗版 kappa = 1，Hercher Thm 27 为 3/4）。
-1. 在 3x+q 循环上核对三步（3x+q 中 x 换成 x/q）；
-2. 求区间 (log2 3, log2 3 + kappa/(3 B ln 2)) 中分母最小的分数，即 R 的下界。
+      深度分子模 R 的每个可达剩余类出现 g 次，故 sum 2^{-d_i} <= R/(2 ln 2) + g/2。
+有限期系数为 exp(Delta)*(1/(2 ln 2)+g/(2R))。先用浮点数找候选下界，
+再用有理数外包区间核实有限期修正后的下界。
 运行：python -B g9_barina_collide.py
 """
 import math
+from fractions import Fraction as F
 
 import mpmath as mp
 
@@ -56,21 +56,53 @@ def simplest(lo, hi):
     return int(n) * p + q, p
 
 
+def log_bounds(n, terms=64):
+    """ln n = 2 atanh((n-1)/(n+1))，用几何级数控制尾项。"""
+    x = F(n-1, n+1)
+    lo = 2*sum(x**(2*j+1)/(2*j+1) for j in range(terms))
+    return lo, lo+2*x**(2*terms+1)/((2*terms+1)*(1-x*x))
+
+
+def certify(B, crude, target):
+    """排除粗界内分母 < crude 和修正界内分母 < target 的所有分数。"""
+    l2, h2 = log_bounds(2)
+    l3, h3 = log_bounds(3)
+    left = l3/h2
+
+    def exclude(k, threshold):
+        right = h3/l2+k/(3*B*l2)
+        nearest = ((left+right)/2).limit_denominator(threshold-1)
+        if left <= nearest <= right:
+            raise ArithmeticError((B, threshold, nearest))
+
+    exclude(1, crude)
+    if target >= 3*B:
+        raise ValueError("有限期修正要求 target < 3B")
+    corrected = (1/(2*l2)+F(1, 2*crude))/(1-F(target, 3*B))
+    exclude(corrected, target)
+
+
 def main():
     tot, bad, worst = check_chain()
-    print(f"3x+q 循环（q <= 201）{tot} 个：比值下界、深度两两不同余、深度和界、Delta 不等式"
+    print(f"3x+q 循环（q <= 201）{tot} 个：比值下界、深度剩余类、深度和界、Delta 不等式"
           f"{'全部成立' if bad == 0 else f'失败 {bad}'}；sum 2^-d 与界 R/(2ln2)+g/2 之比最大 {worst:.3f}")
     mp.mp.dps = 80
     a = mp.log(3, 2)
     L2 = mp.log(2)
-    print("\n验证界 B 与 R 的下界（S/R ∈ (log2 3, log2 3 + kappa/(3 B ln 2))）：")
+    print("\n验证界 B 与 R 的下界（第一、三列用精确分数复核）：")
     for e in (40, 60, 68, 71, 72):
         B = mp.mpf(2) ** e
         row = []
-        for name, k in (("粗版 1", 1), ("Hercher 3/4", mp.mpf(3) / 4), ("本文 1/(2ln2)", 1 / (2 * L2))):
+        candidates = []
+        for name, k in (("粗版 1", 1), ("Hercher 3/4", mp.mpf(3) / 4), ("含有限期修正", 1 / (2 * L2))):
             S, R = simplest(a, a + k * (1 + mp.mpf(10) ** -15) / (3 * B * L2))
+            candidates.append(R)
             row.append(f"{name}: R >= {R:,}")
+        certify(2**e, candidates[0], candidates[-1])
         print(f"  B = 2^{e}：" + "；".join(row))
+    certify(F(13316, 10000)*2**71, 72057431991, 137528045312)
+    print("含修正项，B >= 1.3316 * 2^71 时 R >= 137,528,045,312")
+    print("以下为忽略修正项时的临界值估算")
     for S, R in ((114208327604, 72057431991), (217976794617, 137528045312)):
         dl = mp.mpf(S) / R - a
         kth = dl * 3 * mp.mpf(2) ** 71 * L2

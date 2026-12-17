@@ -59,6 +59,104 @@ def InnerThreshold : Prop := ComplexityFloor PieceMech sqrt193
 
 namespace G9_3
 
+/-! ### Young 反函数不等式后的代数估计
+
+见 G9.3-young.md。这里只核对从两侧代价到带外点数的步骤，
+没有把连续积分或离散排序估计当作已形式化的定理。 -/
+
+/-- 单侧的实数下界。 -/
+theorem young_side_real {e p : ℝ} (he : 0 ≤ e) :
+    e^2 ≤ 2*(p^2 + (max 0 (e-p))^2) := by
+  rcases le_total p e with hp | hp
+  · rw [max_eq_right (by linarith : 0 ≤ e-p)]
+    nlinarith only [sq_nonneg (2*p-e)]
+  · rw [max_eq_left (by linarith : e-p ≤ 0)]
+    nlinarith
+
+/-- 两个方向合起来，同时保留越过多层的余项 T。 -/
+theorem young_band_energy {V e p n T : ℝ} (he : 0 ≤ e)
+    (h : p^2+n^2+(max 0 (e-n))^2+(max 0 (e-p))^2+T ≤ V) :
+    e^2+T ≤ V ∧ (p+n)^2+2*T ≤ 2*V := by
+  constructor
+  · linarith only [h, young_side_real (p := p) he, young_side_real (p := n) he]
+  · nlinarith only [h, sq_nonneg (p-n), sq_nonneg (max 0 (e-p)),
+      sq_nonneg (max 0 (e-n))]
+
+/-- 单侧整数估计。相邻整数之积非负给出额外的一阶项。 -/
+theorem young_side_int {e p : ℤ} (he : 0 ≤ e) :
+    e*(e+1) ≤ 2*(p^2 + (max 0 (e-p))*(max 0 (e-p)+1)) := by
+  rcases le_total p e with hp | hp
+  · rw [max_eq_right (by omega : 0 ≤ e-p)]
+    have hh : 0 ≤ (2*p-e)*(2*p-e-1) := by
+      by_cases h0 : 2*p ≤ e
+      · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+      · exact mul_nonneg (by omega) (by omega)
+    nlinarith only [hh]
+  · rw [max_eq_left (by omega : e-p ≤ 0)]
+    have hh : 0 ≤ e*(e-1) := by
+      by_cases h0 : e = 0
+      · simp [h0]
+      · exact mul_nonneg he (by omega)
+    nlinarith
+
+/-- 互质情形的两侧离散估计。 -/
+theorem young_band_energy_int {V e p n : ℤ} (he : 0 ≤ e)
+    (h : p^2+n^2+(max 0 (e-n))*(max 0 (e-n)+1) +
+      (max 0 (e-p))*(max 0 (e-p)+1) ≤ V) : e*(e+1) ≤ V := by
+  linarith only [h, young_side_int (p := p) he, young_side_int (p := n) he]
+
+/-! ### 高度带不等式的数值部分
+
+对应 G9.3-band.md 的 (3)、(4)、(6)。这里把步数、窗口覆盖和点的大小界
+当作输入，尚未形式化从整除到这些输入的全部过程。 -/
+
+/-- 峰顶出游的往返步数控制高出带上沿的距离。A 已除以 R。 -/
+theorem band_peak_bound {A R b u d E J : ℝ}
+    (hR : 0 < R) (hb : 0 < b) (hu : A ≤ u) (hd : R*A ≤ b*d)
+    (hlen : u+d ≤ E-J+2) :
+    A ≤ b/(R+b)*(E-J+2) := by
+  rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity : 0 < R+b)]
+  nlinarith only [hd, mul_le_mul_of_nonneg_left hu hb.le,
+    mul_le_mul_of_nonneg_left hlen hb.le]
+
+/-- 带内窗口或全程在带内，或跨过某条出带边。每条边至多影响 k 个起点。 -/
+theorem band_window_count (inside clean exits : Finset ℕ) (cross : ℕ → Finset ℕ)
+    (k : ℕ) (hclean : clean.card ≤ k+1)
+    (hcross : ∀ i ∈ exits, (cross i).card ≤ k)
+    (hcover : inside ⊆ clean ∪ exits.biUnion cross) :
+    inside.card ≤ 1 + (exits.card+1)*k := by
+  have he : (exits.biUnion cross).card ≤ exits.card*k := by
+    calc
+      _ ≤ ∑ i ∈ exits, (cross i).card := Finset.card_biUnion_le
+      _ ≤ ∑ _i ∈ exits, k := Finset.sum_le_sum hcross
+      _ = _ := by simp
+  have hc := (Finset.card_le_card hcover).trans
+    (Finset.card_union_le clean (exits.biUnion cross))
+  rw [Nat.add_mul, one_mul]
+  omega
+
+/-- 消掉出游次数 J 后得到的平方形式。t 表示 b/S。 -/
+theorem band_square_bound {S E J k B t : ℝ}
+    (ht : 0 < t) (hj : 0 ≤ J)
+    (hcount : S-E ≤ 1+(J+1)*k) (hk : k ≤ B+t*(E-J+2)) :
+    4*(t*(S+2)+B+1) ≤ (t*(E+3)+B+2)^2 := by
+  have h : S-E ≤ 1+(J+1)*(B+t*(E-J+2)) :=
+    hcount.trans (add_le_add_right (mul_le_mul_of_nonneg_left hk (by linarith)) _)
+  nlinarith only [mul_le_mul_of_nonneg_left h ht.le,
+    sq_nonneg ((t*(J+1)+1)-(t*(E-J+2)+B+1))]
+
+/-- 带外点数的显式下界。 -/
+theorem band_outside_lower {S E J k B t : ℝ}
+    (ht : 0 < t) (hj : 0 ≤ J) (he : 0 ≤ E) (hb : 0 ≤ B)
+    (hcount : S-E ≤ 1+(J+1)*k) (hk : k ≤ B+t*(E-J+2)) :
+    (2*Real.sqrt (t*(S+2)+B+1)-B-2)/t-3 ≤ E := by
+  have hs := band_square_bound ht hj hcount hk
+  have hr : Real.sqrt (t*(S+2)+B+1) ≤ (t*(E+3)+B+2)/2 := by
+    apply Real.sqrt_le_iff.mpr
+    exact ⟨by positivity, by nlinarith only [hs]⟩
+  rw [sub_le_iff_le_add, div_le_iff₀ ht]
+  linarith
+
 /-- 计入跨越末位和首位的 00，以第二个 0 的位置为索引。 -/
 def zeroPairs (w : ℕ → Bool) (S : ℕ) : ℕ :=
   ((Finset.range S).filter fun i => w ((i + S - 1) % S) = false ∧ w i = false).card

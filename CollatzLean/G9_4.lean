@@ -367,6 +367,191 @@ theorem upper_of_block_rank {ι : Type*} {s : Finset ι} {K N R : ι → ℝ}
   apply lt_of_mul_lt_mul_left _ (sq_nonneg (S:ℝ))
   linarith
 
+/-! ### 多切口共享指标，见 G9.4-shared.md -/
+
+/-- (1,1/M) 与 (1,M) 的外积。四个坐标按行排列。 -/
+theorem dyadic_pair {M : ℝ} (hm : 0 < M) :
+    (1:ℝ) * 1 - M * (1/M) = 0 ∧
+    (1:ℝ) + 0 + 0 = 1 ∧ M + (-M) + 0 = 0 ∧
+    (1:ℝ)/M + 0 + (-(1/M)) = 0 ∧ (1/M) * M = 1 := by
+  simp [hm.ne']
+
+/-- 保留 15N/16 以上的标签。余下的标签以相邻两项配对。 -/
+theorem shared_rounding (N : ℕ) (hn : 0 < N) :
+    let s := 15*N/16 + 1
+    s ≤ N ∧ 16*s ≥ 15*N+1 ∧ (s+1)/2 = 15*N/32 + 1 ∧
+      32*((s+1)/2) ≤ 15*N+32 := by
+  dsimp
+  omega
+
+/-- 每对的平方误差为 1/P，P = 4^q。 -/
+theorem shared_error {N s pairs P : ℝ} (hn : 0 < N)
+    (hs : 15*N+1 ≤ 16*s) (hp : pairs ≤ N/2) (hq : 8*N < P) :
+    N-s+pairs/P < N/16 := by
+  have h : pairs/P < 1/16 := (div_lt_iff₀ (by linarith : 0 < P)).mpr (by linarith)
+  linarith
+
+/-- 从中心区与尾部的组合估计得到原有的加权秩门槛。
+    C 是加权秩除以周期平方，a 是相对加宽量，t 是相对带外权重。 -/
+theorem shared_budget {C a t : ℝ} (ha : 0 ≤ a) (ht : 0 ≤ t)
+    (hc : C ≤ (2001/1000)*(15/128*a^2+a/262144) + (606/100)*t*(1+t))
+    (h : (a ≤ 1/225 ∧ t = 0) ∨ (a ≤ 1/256 ∧ t ≤ 1/6000000)) :
+    C < 3/640000 := by
+  rcases h with ⟨h1, rfl⟩ | ⟨h1,h2⟩
+  · nlinarith [pow_le_pow_left₀ ha h1 2]
+  · nlinarith [pow_le_pow_left₀ ha h1 2, pow_le_pow_left₀ ht h2 2]
+
+/-! ### 整数切口、带外权重与加权秩，见 G9.4-tails.md -/
+
+/-- 平移后的逐切口恒等式。对全部 t 相乘并约去循环乘积即可得到 λ。 -/
+theorem tail_product_step (x : ℕ) :
+    4 * T x + 1 = 3 ^ (x % 2) * (2*x + 1) := by
+  rcases Nat.mod_two_eq_zero_or_one x with hx | hx
+  · rw [T_of_even hx, hx, pow_zero]
+    omega
+  · rw [T_of_odd hx, hx, pow_one]
+    omega
+
+/-- 保留两个端点的因子，对任意有限轨道相乘。 -/
+theorem tail_product_arc (x S : ℕ) :
+    (3:ℝ)^oddCount S x * (4*x+1) *
+      (∏ t ∈ Finset.range S, (4*(T^[t] x : ℝ)+2)/(4*(T^[t] x : ℝ)+1)) =
+    2^S * (4*(T^[S] x : ℝ)+1) := by
+  induction S with
+  | zero => simp [oddCount]
+  | succ S ih =>
+    rw [Finset.prod_range_succ, oddCount, pow_add, pow_succ,
+      Function.iterate_succ_apply']
+    have he : (4:ℝ)*(T (T^[S] x) : ℝ)+1 =
+        (3:ℝ)^(T^[S] x % 2) * (2*(T^[S] x : ℝ)+1) := by
+      exact_mod_cast tail_product_step (T^[S] x)
+    rw [he]
+    generalize (∏ t ∈ Finset.range S, (4*(T^[t] x : ℝ)+2)/(4*(T^[t] x : ℝ)+1)) = P at *
+    field_simp
+    linear_combination (4*(T^[S] x : ℝ)+2) * ih
+
+theorem tail_product {x S : ℕ} (h : T^[S] x = x) :
+    (∏ t ∈ Finset.range S, (4*(T^[t] x : ℝ)+2)/(4*(T^[t] x : ℝ)+1)) =
+    2^S / (3:ℝ)^oddCount S x := by
+  have he := tail_product_arc x S
+  rw [h] at he
+  apply (eq_div_iff (by positivity : (3:ℝ)^oddCount S x ≠ 0)).mpr
+  apply mul_right_cancel₀ (by positivity : (4:ℝ)*x+1 ≠ 0)
+  linarith
+
+/-- 以 B 为中心点上限，A 和 C 为两侧上限。相邻两条边的余差强制 B 下调。 -/
+theorem tail_neighbor {a x c A B C p q u w : ℝ}
+    (ha : a ≤ A) (hx : x ≤ B) (hc : c ≤ C) (hp : 0 ≤ p) (hq : 0 < q)
+    (hl : 2*x = p*a+u) (hr : 2*c = q*x+w) :
+    max 0 (max ((2*B-p*A-u)/2) (-(2*C-q*B-w)/q)) ≤ B-x := by
+  refine max_le (by linarith) (max_le ?_ ?_)
+  · linarith [mul_le_mul_of_nonneg_left ha hp]
+  · apply (div_le_iff₀ hq).mpr
+    linarith
+
+/-- 与最小可行点 A 相比，实际点 X 占用的非负乘积余量。 -/
+theorem tail_ratio {A X : ℝ} (ha : 0 ≤ A) (hx : A ≤ X) :
+    0 ≤ 2*(X-A)/((4*A+1)*(2*X+1)) ∧
+    (4*A+2)/(4*A+1) / ((4*X+2)/(4*X+1)) =
+      1 + 2*(X-A)/((4*A+1)*(2*X+1)) := by
+  have h : 0 ≤ X := ha.trans hx
+  constructor
+  · exact div_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr hx)) (by positivity)
+  · field_simp
+    ring
+
+/-- 所有排序后的位置只能共享一份乘积余量。 -/
+theorem tail_slack {ι : Type*} (s : Finset ι) (p : ι → ℝ)
+    (hp : ∀ i, 0 ≤ p i) :
+    1 + ∑ i ∈ s, p i ≤ ∏ i ∈ s, (1+p i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi, Finset.prod_insert hi]
+    have hn : 0 ≤ ∑ j ∈ s, p j := Finset.sum_nonneg fun j _ => hp j
+    nlinarith [mul_nonneg (hp i) hn, mul_le_mul_of_nonneg_left ih (hp i)]
+
+/-- 将带外代价减去同一个乘子乘以所用余量，然后逐项取上界。 -/
+theorem tail_dual {ι : Type*} {s : Finset ι} {p cost cap : ι → ℝ}
+    {P r : ℝ} (hp : ∀ i, 0 ≤ p i) (hr : 0 ≤ r)
+    (hprod : ∏ i ∈ s, (1+p i) = P)
+    (hc : ∀ i ∈ s, cost i - r * p i ≤ cap i) :
+    ∑ i ∈ s, cost i ≤ r*(P-1) + ∑ i ∈ s, cap i := by
+  have h := tail_slack s p hp
+  rw [hprod] at h
+  have hu := Finset.sum_le_sum hc
+  rw [Finset.sum_sub_distrib, ← Finset.mul_sum] at hu
+  linarith [mul_le_mul_of_nonneg_left h hr]
+
+/-- 对数等式保留了乘积的全部信息，故乘子可以取任意符号。 -/
+theorem tail_log_dual {ι : Type*} {s : Finset ι} {f cost cap : ι → ℝ}
+    {P r : ℝ} (hp : ∀ i ∈ s, 0 < f i) (hprod : ∏ i ∈ s, f i = P)
+    (hc : ∀ i ∈ s, cost i - r * Real.log (f i) ≤ cap i) :
+    ∑ i ∈ s, cost i ≤ r * Real.log P + ∑ i ∈ s, cap i := by
+  have hu := Finset.sum_le_sum hc
+  rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Real.log_prod
+    (fun i hi => (hp i hi).ne'), hprod] at hu
+  linarith
+
+/-- 若已知端点在带内，跨界时相差 m 的两个候选中至少一个在带内。 -/
+theorem tail_crossing {h m n r : ℤ} (hr : 0 ≤ r) (hm : r ≤ m)
+    (hn : 0 ≤ n) (hl : 0 ≤ h) (hu : h < m+n) :
+    ((0 ≤ h-r ∧ h-r < m+n) ∨ (0 ≤ h-r+m ∧ h-r+m < m+n)) ∧
+    ((0 ≤ h+r ∧ h+r < m+n) ∨ (0 ≤ h+r-m ∧ h+r-m < m+n)) := by
+  omega
+
+/-- 宽度恰好为 m 时，给定折回估计即可用完整单位矩阵过秩门槛。 -/
+theorem tail_fold_budget {t P mu F : ℝ} (ht : t ≤ 1/110000)
+    (hm : mu ≤ 61/50) (hP : 0 ≤ P) (hp : P ≤ mu + 3/2*t)
+    (hf : F ≤ P^2) : 9/64 * (F - mu^2) < 3/640000 := by
+  have hu : P ≤ mu + 3/220000 := by linarith
+  nlinarith [pow_le_pow_left₀ hP hu 2]
+
+/-- 中心带两端各多留一个高度。已代入 m ≥ 1539 及 9^(1/m) ≤ 101/100。 -/
+theorem tail_fold_two {t P mu F : ℝ} (ht : t ≤ 1/150000)
+    (hm : mu ≤ 61/50) (hP : 0 ≤ P)
+    (hp : P ≤ mu + 64/(9*1539^2) + 303/200*t)
+    (hf : F ≤ P^2) : 9/64 * (F - mu^2) < 3/640000 := by
+  apply tail_fold_budget (t := 1/110000) le_rfl hm hP _ hf
+  linarith
+
+/-- 给定互异窗口的码长估计，相位开销不超过 81/8 + (L-32)/16。 -/
+theorem tail_floor_of_code {L N r a t : ℝ}
+    (hl : 32 ≤ L) (hn : 0 ≤ N) (hN : N ≤ 16*L+12)
+    (hr : r ≤ 81/8+(L-32)/16) (ha : a ≤ 1/225)
+    (hc : t ≤ 1/256 → L ≤ r + N*(a+1/175+(8+1/175)*t)) :
+    1/256 < t := by
+  by_contra! ht
+  have he : a+1/175+(8+1/175)*t ≤ 1/24 := by linarith
+  linarith [hc ht, mul_le_mul_of_nonneg_left he hn]
+
+/-- 给定偏移量的概率编码估计，推出加强的角度下界。码长以比特计。 -/
+theorem gibbs_floor_of_code {L N r v F M : ℝ}
+    (hl : 32 ≤ L) (hn : 0 ≤ N) (hN : N ≤ 16*L+12)
+    (hr : r ≤ 11+(L-32)/16) (hv : M + 64/9*v ≤ F)
+    (hc : F ≤ M + 1/900 → L ≤ r + N*((80*v+3/200)/(69/100))) :
+    M + 1/900 < F := by
+  by_contra! hu
+  have he : (80*v+3/200)/(69/100) ≤ 1/25 := by linarith
+  linarith [hc hu, mul_le_mul_of_nonneg_left he hn]
+
+/-- 给定奇偶配对恒等式和逐块秩下界，得到全部允许精度下的加权下界。 -/
+theorem weighted_rank_floor {ι : Type*} {s : Finset ι} {K N R : ι → ℝ}
+    {S F M : ℝ} (hs : 0 < S)
+    (he : S^2 * (F-M) = 64/9 * ∑ i ∈ s, K i * N i)
+    (hk : ∀ i ∈ s, 0 ≤ K i)
+    (hr : ∀ i ∈ s, 45/128 * N i ≤ R i)
+    (hf : M + 1/900 < F) :
+    45/819200 * S^2 < ∑ i ∈ s, K i * R i := by
+  have h : 45/128 * ∑ i ∈ s, K i * N i ≤ ∑ i ∈ s, K i * R i := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i hi
+    rw [mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (hr i hi) (hk i hi)
+  linarith [mul_lt_mul_of_pos_left hf (pow_pos hs 2)]
+
 end G9_4
 end
 end Collatz

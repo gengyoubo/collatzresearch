@@ -103,7 +103,7 @@ $$
 $$
 消元得到公因数同时整除行列式乘 $U$ 和乘 $V$，再用 $\gcd(U,V)=1$。故若两个值都被 $D$ 整除，至少有一个本原线性式高度 $\ge(\ln D-\ln2)/2$（这里要求两个线性式在去掉内容后仍给出该整除）。而反设 $m\le R^B$ 下，$\Delta\ge\ln(1+1/(3m))$ 给 $D/A\ge1/(3m+1)$，故 $\ln D=H-O(\ln R)$。这与两个高度都是 $o(H)$ 冲突。允许重合的线性式则违反无重因子条件。
 
-**在 abc 假设下还能看出什么。** 取固定个数 $t$ 的本原整线性式 $L_i$，两两不成比例，$a_i b_i\ne0$，$h(L_i)=o(H)$。记 $N_i=L_i(A,B')\ne0$。在 $a_i A+b_i B'=N_i$ 中，前两项的公因数整除 $|a_i b_i|$，除去后再按符号重排，最大项至少 $A/|a_i b_i|$，根基至多 $6|a_i b_i|\operatorname{rad}|N_i|$。由项目中的 [ABC 假设](CollatzLean/G4ABC.lean) 先固定 $\varepsilon$ 再取极限，得 $\ln\operatorname{rad}|N_i|=H+o(H)$。行列式又把两两共享的对数限制在 $o(H)$。于是
+**在 abc 假设下还能看出什么。** 取固定个数 $t$ 的本原整线性式 $L_i$，两两不成比例，$a_i b_i\ne0$，$h(L_i)=o(H)$。记 $N_i=L_i(A,B')\ne0$。在 $a_i A+b_i B'=N_i$ 中，前两项的公因数整除 $|a_i b_i|$，除去后再按符号重排，最大项至少 $A/|a_i b_i|$，根基至多 $6|a_i b_i|\operatorname{rad}|N_i|$。使用 abc 假设，先固定 $\varepsilon$ 再取极限，得 $\ln\operatorname{rad}|N_i|=H+o(H)$。行列式又把两两共享的对数限制在 $o(H)$。于是
 $$
 \ln\operatorname{rad}\left|AB'\prod_{i=1}^t N_i\right|=tH+o(H).
 $$

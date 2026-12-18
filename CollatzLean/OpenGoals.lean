@@ -5,7 +5,7 @@ import CollatzLean.Tree
 /-!
 # 第 7 节：待证清单
 
-这里把待证目标 G1–G4 写成 Lean 命题（`def … : Prop`）。
+这里把待证目标 G1–G3 写成 Lean 命题（`def … : Prop`）。
 **这些命题本身没有被证明**：文件里没有 `sorry`，也没有把它们当作公理。
 已经证明的只是它们和「无发散轨道」「无非平凡循环」之间的关系：
 
@@ -14,7 +14,6 @@ import CollatzLean.Tree
 | G1 | `G1` | `G1 → NoDivergentOrbit`（`noDivergentOrbit_of_G1`） |
 | G2 | `G2` | `G2 → NoNontrivialCycle`；反方向 `G2_of_noNontrivialCycle` 与 `G2_iff_noNontrivialCycle` 在 `WordCycles.lean` |
 | G3 | `G3` | `G2 → G3`（`G3_of_G2`，G3 较弱）；局部—整体框架下 G3 ⇔ 误差项小（`G3_1.lean` 的 `G3_iff_localGlobal`）；验证界 ⇒ 循环长度下界（`CycleLength.lean`） |
-| G4 | `G4` | 无（ABC 猜想 ⇒ G4 见 `G4ABC.lean` 的 `G4_of_ABC`；Rhin 型下界下 G4 ⇔ 平方满部分 o(S)，`G4_iff_G4E`）；拆分 G4.A（Yu 型界 ⇒ 已证）、G4.B（未证）见 `G4Small.lean` |
 | G7 | `G7`（`G7.lean`） | B(t) = ∏(1 + xᵢt)，J_p = (S − (t−1)·d/dt)^p B；J_p(3)/B(3) ≤ K·R^{p−δ}。**G7 ⇔ G3**（`G7_iff_G3`，无条件），因为 ((log₂3 − 1)R)^p ≤ J_p(3)/B(3) ≤ (2R)^p |
 
 `NoNontrivialCycle ∧ NoDivergentOrbit ↔ CollatzConjecture` 见 `Cycles.lean`（`noCycle_and_noDiv_iff_conjecture`），
@@ -117,23 +116,6 @@ theorem G3_of_G2 (h : G2) : G3 :=
     rcases noNontrivialCycle_of_G2 h n k hn hk hper with h' | h'
     · exact absurd h' h1
     · exact absurd h' h2⟩
-
-/-! ## G4：ABC 猜想的 Collatz 特殊形式
-
-取 a = 3^R、b = D = 2^S − 3^R、c = 2^S。R, S ≥ 1 时 D 是奇数且 3 ∤ D，所以
-rad(abc) = 6·rad(D)，ABC 猜想直接给出 G4（`G4ABC.lean` 的 `G4_of_ABC`）。
--/
-
-/-- G4：对任意 ε > 0，存在 K_ε > 0，使所有满足 3^R < 2^S ≤ (16/5)^R 的正整数 R、S 都有
-2^S ≤ K_ε·(6·rad(2^S − 3^R))^(1+ε)。
-
-rad 在 ℕ 中计算后再转成实数：写成 `((radical n : ℕ) : ℝ)`。若写成 `(radical n : ℝ)`，
-Lean 会在 ℝ 中计算 radical（域中非零元的 radical 是 1），命题就变成 2^S ≤ K·6^{1+ε}，是假命题。 -/
-def G4 : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧ ∀ R S : ℕ, 1 ≤ R → 1 ≤ S → 3 ^ R < 2 ^ S →
-    (2 : ℝ) ^ S ≤ (16 / 5 : ℝ) ^ R →
-    (2 : ℝ) ^ S ≤
-      K * (6 * ((UniqueFactorizationMonoid.radical (2 ^ S - 3 ^ R : ℕ) : ℕ) : ℝ)) ^ (1 + ε)
 
 /-- G1 ∧ G2 ⇒ 考拉兹猜想。 -/
 theorem conjecture_of_G1_G2 (h1 : G1) (h2 : G2) : CollatzConjecture :=

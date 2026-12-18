@@ -18,3 +18,8 @@ open Collatz
 #print axioms Collatz.G9_4.strict_floor_of_code
 #print axioms Collatz.G9_4.eventually_iff_G9
 #print axioms Collatz.G9_4.iff_G2
+#print axioms Collatz.G9_4.collision_cost
+#print axioms Collatz.G9_4.block_rank_bound
+#print axioms Collatz.G9_4.upper_of_block_rank
+#print axioms Collatz.G9_4.word100_iff
+#print axioms Collatz.G9_4.count_five_bound

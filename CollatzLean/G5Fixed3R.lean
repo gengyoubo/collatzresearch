@@ -27,7 +27,7 @@ y → +∞ 时 dist → 0，y → y₀⁺ 时 dist → +∞；参考直线有斜
    和 S 的单位（Δ₂ = Δ·log₂3）来量。
 7. ε = R^{−k}（`linear_approx_poly_3R`）：R ≥ 1，S ln2 > R ln3 + k ln R + 1 ⇒ 0 < S ln2 − ln D < R^{−k}。
 8. 计数：固定 R，临界区 {S : y₀ < S ≤ y_c} 的整数个数 ≤ Δ₂ + 1（`card_critSet3_le`）；
-   G4 区域内 S 的个数 ≥ c'·R − 1，c' = log₂(16/15) > 0（`card_regionSet3_ge`、`b16_sub_y0`）；
+   指数约束区域内 S 的个数 ≥ c'·R − 1，c' = log₂(16/15) > 0（`card_regionSet3_ge`、`b16_sub_y0`）；
    比例 O(1/R)（`crit3_ratio_bound`）。
 9. 完全幂（`perfect_power_log_form_3R`）。
 
@@ -314,7 +314,7 @@ theorem linear_approx_poly_3R {R : ℕ} (hR : 1 ≤ R) {k : ℝ} (hk : 0 < k) {S
 noncomputable def critSet3 (R : ℕ) (ε : ℝ) : Finset ℕ :=
   (range (⌊yc R ε⌋₊ + 1)).filter (fun S => y0 R < (S : ℝ) ∧ (S : ℝ) ≤ yc R ε)
 
-/-- 固定 R 的 G4 区域 {S : 3^R < 2^S ≤ (16/5)^R}（这样的 S ≤ 2R）。 -/
+/-- 固定 R 的 指数约束区域 {S : 3^R < 2^S ≤ (16/5)^R}（这样的 S ≤ 2R）。 -/
 def regionSet3 (R : ℕ) : Finset ℕ :=
   (range (2 * R + 1)).filter (fun S => 3 ^ R < 2 ^ S ∧ 5 ^ R * 2 ^ S ≤ 16 ^ R)
 
@@ -363,7 +363,7 @@ theorem card_critSet3_le {R : ℕ} {ε : ℝ} (hε : 0 < ε) :
     have := Delta2_pos hε
     linarith
 
-/-- **G4 区域内的 S 至少有 b(R) − y₀(R) − 1 个**。 -/
+/-- **指数约束区域内的 S 至少有 b(R) − y₀(R) − 1 个**。 -/
 theorem card_regionSet3_ge (R : ℕ) : b16 R - y0 R - 1 ≤ ((regionSet3 R).card : ℝ) := by
   have hsub : Ioc ⌊y0 R⌋₊ ⌊b16 R⌋₊ ⊆ regionSet3 R := by
     intro S hS

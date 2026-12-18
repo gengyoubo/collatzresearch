@@ -300,6 +300,73 @@ theorem iff_G2 (hf : AngleFloor) : G9_4 ↔ G2 := by
   have ht := (theta_iff hs hw hl hr).mpr hd
   exact (h _ _ hs hw hl hr ht).not_ge (hf _ _ hs hw hl hr ht)
 
+/-! ### 算术张量几何的矩阵情形，见 G9.4-atg.md -/
+
+/-- 长度为三的窗口 100 恰好读取余数 5。 -/
+theorem word100_iff (x : ℕ) :
+    x % 2 = 1 ∧ T x % 2 = 0 ∧ T (T x) % 2 = 0 ↔ x % 8 = 5 := by
+  constructor
+  · rintro ⟨hx,hy,hz⟩
+    rw [T_of_even hy, T_of_odd hx] at hz
+    rw [T_of_odd hx] at hy
+    omega
+  · intro h
+    have hx : x % 2 = 1 := by omega
+    have hy : T x % 2 = 0 := by rw [T_of_odd hx]; omega
+    refine ⟨hx,hy,?_⟩
+    rw [T_of_even hy, T_of_odd hx]
+    omega
+
+/-- 交叉配对给出 hpair 后，即使允许非严格的上界，模 8 计数仍有严格限制。 -/
+theorem count_five_bound {N S K energy : ℝ} (hs : 0 < S)
+    (hk : 2 < K) (hpair : K * (N*(N+1)/2) ≤ energy)
+    (hupper : energy ≤ 9/640000*S^2) : N < 3/800*S := by
+  by_contra! hge
+  have hp : 0 < N := lt_of_lt_of_le (by positivity) hge
+  have hj : 0 < N*(N+1)/2 := by positivity
+  nlinarith [mul_lt_mul_of_pos_right hk hj, pow_le_pow_left₀ (by positivity) hge 2]
+
+/-- 目标列中一个是 1，一个是 0。若近似矩阵两行相同且另一误差为偶数，
+    对应实误差的差是奇整数。两项至少耗费 1/2 的平方误差。 -/
+theorem collision_cost {u v : ℝ} {k : ℤ} (h : u - v = 1 + 2 * (k : ℝ)) :
+    1/2 ≤ u^2 + v^2 := by
+  have h' : (1:ℝ) ≤ (u-v)^2 := by
+    rw [h]
+    rcases le_or_gt 0 k with hk | hk
+    · have ht : (0:ℝ) ≤ k := by exact_mod_cast hk
+      nlinarith
+    · have ht : (k:ℝ) ≤ -1 := by exact_mod_cast (show k ≤ -1 by omega)
+      nlinarith [sq_nonneg ((k:ℝ)+1)]
+  nlinarith [sq_nonneg (u+v)]
+
+/-- ATG 定理 2.1 的数值推论。q ≥ 2，b ≤ q，实误差相对范数 ≤ 1/4。
+    用 1/2 上界对数损失，外部秩定理仅作为参数。 -/
+theorem block_rank_bound {N R b q : ℝ} (hn : 0 ≤ N) (hr : 0 ≤ R)
+    (hq : 2 ≤ q) (hb : b ≤ q)
+    (h : 15/16 * N * (q - 1/2) ≤ R * (q+b)) : N ≤ 3 * R := by
+  apply le_of_mul_le_mul_right _ (show 0 < q by linarith)
+  nlinarith [mul_nonneg hn (sub_nonneg.mpr hq), mul_le_mul_of_nonneg_left hb hr,
+    mul_nonneg hr (show 0 ≤ q by linarith)]
+
+/-- 配对恒等式和各块的秩下界给出充分条件。加权秩上界 hcost 尚待证明。 -/
+theorem upper_of_block_rank {ι : Type*} {s : Finset ι} {K N R : ι → ℝ}
+    {w : ℕ → Bool} {S : ℕ}
+    (he : (S:ℝ)^2 * (secSq w S - mu S (wOdd w S)^2) =
+      64/9 * ∑ i ∈ s, K i * N i)
+    (hk : ∀ i ∈ s, 0 ≤ K i)
+    (hr : ∀ i ∈ s, N i ≤ 3 * R i)
+    (hcost : (∑ i ∈ s, K i * R i) < 3/640000 * (S:ℝ)^2) :
+    secSq w S < target w S := by
+  have hs : (∑ i ∈ s, K i * N i) ≤ 3 * ∑ i ∈ s, K i * R i := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i hi
+    rw [mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (hr i hi) (hk i hi)
+  unfold target
+  apply lt_of_mul_lt_mul_left _ (sq_nonneg (S:ℝ))
+  linarith
+
 end G9_4
 end
 end Collatz

@@ -27,7 +27,7 @@ G5.1 固定 S，把 R 换成实变量 x，研究
    R ln3 < S ln2 − k ln S − 1 ⇒ 0 < S ln2 − ln(2^S − 3^R) < S^{−k}。
 7. 计数（`critSet`、`regionSet`）：固定 S，
    * 临界区 {R : x_c ≤ R < x₀} 的整数个数 < Δ(ε) + 1（`card_critSet_lt`）；
-   * G4 区域 3^R < 2^S、5^R·2^S ≤ 16^R 内的 R 个数 ≥ c·S − 1，
+   * 指数约束区域 3^R < 2^S、5^R·2^S ≤ 16^R 内的 R 个数 ≥ c·S − 1，
      c = ln2·(1/ln3 − 1/ln(16/5)) > 0（`card_regionSet_ge`、`x0_sub_a16`）；
    * 于是 #临界 · (cS − 1) ≤ (Δ + 1) · #区域（`crit_ratio_bound`），比例是 O(1/S)。
 8. 完全幂（`perfect_power_log_form`）：线性近似区内若 2^S − 3^R = X^n，
@@ -311,13 +311,13 @@ theorem linear_approx_poly {S : ℕ} (hS : 1 ≤ S) {k : ℝ} (hk : 0 < k) {R : 
     linarith
   exact int_approx hε hRx
 
-/-! ## 7. 计数：临界区 O(1)，G4 区域 Θ(S) -/
+/-! ## 7. 计数：临界区 O(1)，指数约束区域 Θ(S) -/
 
 /-- 固定 S 的临界区整数点 {R : x_c(S, ε) ≤ R < x₀(S)}。 -/
 noncomputable def critSet (S : ℕ) (ε : ℝ) : Finset ℕ :=
   (range (S + 1)).filter (fun R => xc S ε ≤ (R : ℝ) ∧ (R : ℝ) < x0 S)
 
-/-- 固定 S 的 G4 区域 {R : 3^R < 2^S ≤ (16/5)^R}。 -/
+/-- 固定 S 的 指数约束区域 {R : 3^R < 2^S ≤ (16/5)^R}。 -/
 def regionSet (S : ℕ) : Finset ℕ :=
   (range (S + 1)).filter (fun R => 3 ^ R < 2 ^ S ∧ 5 ^ R * 2 ^ S ≤ 16 ^ R)
 
@@ -394,7 +394,7 @@ theorem card_critSet_lt {S : ℕ} {ε : ℝ} (hε : 0 < ε) :
     have := Delta_pos hε
     linarith
 
-/-- **G4 区域内的 R 至少有 x₀(S) − a(S) − 1 个**。 -/
+/-- **指数约束区域内的 R 至少有 x₀(S) − a(S) − 1 个**。 -/
 theorem card_regionSet_ge (S : ℕ) : x0 S - a16 S - 1 ≤ ((regionSet S).card : ℝ) := by
   have hsub : Ico ⌈a16 S⌉₊ ⌈x0 S⌉₊ ⊆ regionSet S := by
     intro R hR

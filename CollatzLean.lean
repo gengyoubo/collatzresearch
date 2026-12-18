@@ -46,13 +46,10 @@ import CollatzLean.TerrasDensity
 import CollatzLean.MasonQ
 import CollatzLean.SteinerFinal
 import CollatzLean.MultiPeak
-import CollatzLean.G4Small
-import CollatzLean.G4Large
 import CollatzLean.G5Fixed2S
 import CollatzLean.G5Fixed3R
 import CollatzLean.G5Glue
 import CollatzLean.G5UT
-import CollatzLean.G4ABC
 import CollatzLean.G3_1
 import CollatzLean.CycleLength
 import CollatzLean.ThetaZeroSum

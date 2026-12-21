@@ -2,7 +2,7 @@
 
 接续 [G9](G9.md)，沿用其记号。复核脚本为 [g9abc_check.py](g9abc_check.py)。先给出三部分共用的一个新等价形式。
 
-G9.A 的三步（构造公共根、非零性、上界）已单独立为[命题 G11](G11.md)，那里把命题 A.1 加强为 $G\mid\operatorname{Res}$（不只 $\operatorname{rad}(G)$，从而不再需要 abc），把命题 A.2 的项数界换成 Mahler 测度界，并给出一个计数障碍说明通用短多项式不够用。
+G9.A 的三步（构造公共根、非零性、上界）已单独立为[命题 G11](G11.md)，那里把命题 A.1 加强为 $G\mid\operatorname{Res}$（不只 $\operatorname{rad}(G)$，从而不再需要 abc），把命题 A.2 的项数界换成 Mahler 测度界，并说明靠估计判定的证书必然失败（$G<D$ 时 $G\le D/5$，估计的损耗必须小于 $\ln5$），上界一步只能靠精确求值。
 
 ## 0. 滤子子集和（$\gcd(S,R)=1$，新）
 

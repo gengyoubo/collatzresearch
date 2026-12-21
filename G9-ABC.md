@@ -2,6 +2,8 @@
 
 接续 [G9](G9.md)，沿用其记号。复核脚本为 [g9abc_check.py](g9abc_check.py)。先给出三部分共用的一个新等价形式。
 
+G9.A 的三步（构造公共根、非零性、上界）已单独立为[命题 G11](G11.md)，那里把命题 A.1 加强为 $G\mid\operatorname{Res}$（不只 $\operatorname{rad}(G)$，从而不再需要 abc），把命题 A.2 的项数界换成 Mahler 测度界，并给出一个计数障碍说明通用短多项式不够用。
+
 ## 0. 滤子子集和（$\gcd(S,R)=1$，新）
 
 记 $\langle R,b\rangle$ 的缺口集为 $\mathrm{Gap}$，共 $(R-1)(b-1)/2$ 个。在其上取偏序 $j\preceq j'\iff j'-j\in\langle R,b\rangle$。
@@ -42,6 +44,8 @@ $$
 \ln|N_w|\le d\ln3+b\ln T .
 $$
 证明：$|N_w|=2^d\prod_i|F(\beta_i)|$，其中 $\beta_i^b=3/2$，于是 $|F(\beta_i)|\le T(3/2)^{d/b}$。
+
+注：$\gcd(S,R)=1$ 时这两条都可以加强，见[命题 G11](G11.md) 的命题 1（$G\mid\operatorname{Res}$）与命题 2（$\ln|\operatorname{Res}|\le d\ln5+b\ln M(F)$，$M$ 为 Mahler 测度）。
 
 **推论 A.3（大素数证书）。** 若 $D$ 有大素数 $P$，即 $\ln P>0.504S$，且 $d\ln3+b\ln T<\ln P$，则 $P\nmid G$，所以 $G<D$。若是整数循环，则 $\operatorname{rad}D\le3^dT^b$。在论文定理 A 下 $\operatorname{rad}D=D^{1-o(1)}$，于是 $d\ln3+b\ln T\ge(1-o(1))S\ln2$。
 

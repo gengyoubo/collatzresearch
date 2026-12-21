@@ -83,6 +83,7 @@ import CollatzLean.G8
 import CollatzLean.G8Split
 import CollatzLean.G2Lambda
 import CollatzLean.G2LambdaGcd
+import CollatzLean.G2Stage
 import CollatzLean.G8_1
 import CollatzLean.G8SmallGap
 import CollatzLean.G8TwoSided

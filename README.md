@@ -339,7 +339,7 @@ G2 ⇔ 无非平凡循环（Lean 已证）
 | [G2-fixed-divisor](G2-fixed-divisor.md) | 固定分母、固定模数与大公因数的例外；文献中熵猜想（按 v3 量词）的反例族 | — |
 | [G2-coprime-prefix](G2-coprime-prefix.md) | 互素步数下的最小点前缀 | — |
 | [G2-height-time](G2-height-time.md) | 高度首次非正的时间能否小于周期：给出反例 | — |
-| [G2-suffix](G2-suffix.md) | 后缀分子与模 3 反推；精确可达性的等价定理 | [G2Suffix](CollatzLean/G2Suffix.lean)（2026-12-22 起接入根模块，待 CI 编译确认） |
+| [G2-suffix](G2-suffix.md) | 后缀分子与模 3 反推；精确可达性的等价定理 | [G2Suffix](CollatzLean/G2Suffix.lean)（2026-12-22 接入根模块，CI 已通过，仅依赖三条标准公理） |
 
 **方法检验与汇总**
 

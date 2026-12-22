@@ -14,8 +14,11 @@ theorem common_root_dvd {M : ℕ} (x : ZMod M) (f g : Polynomial ℤ)
   obtain ⟨p, q, _, _, h⟩ :=
     Polynomial.exists_mul_add_mul_eq_C_resultant f g le_rfl le_rfl (Or.inr hn)
   have h' := congrArg (eval₂ (Int.castRingHom (ZMod M)) x) h
+  -- 不用完整的 simp：它会先用 `C_eq_intCast` 把 `C r` 改成 `↑r`，之后 `eval₂_C` 就用不上了。
+  simp only [eval₂_add, eval₂_mul, hf, hg, zero_mul, mul_zero, add_zero, eval₂_C,
+    eq_intCast] at h'
   rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-  simpa [eval₂_add, eval₂_mul, hf, hg] using h'.symm
+  exact h'.symm
 
 variable {A : Type*} [CommRing A]
 

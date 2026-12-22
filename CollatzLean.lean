@@ -84,6 +84,13 @@ import CollatzLean.G8Split
 import CollatzLean.G2Lambda
 import CollatzLean.G2LambdaGcd
 import CollatzLean.G2Stage
+import CollatzLean.G2Stage4
+import CollatzLean.G2TripleDot
+import CollatzLean.G2CutTest
+import CollatzLean.G2EllipseLift
+import CollatzLean.G2MirrorGcd
+import CollatzLean.G2NormDot
+import CollatzLean.G2PlusOne
 import CollatzLean.G8_1
 import CollatzLean.G8SmallGap
 import CollatzLean.G8TwoSided

@@ -404,6 +404,8 @@ theorem exceptional_descent_dvd_of_denominator_factor (c : PeakCycle m) (i : Fin
     q ∣ 2 ^ c.b i - 1 := by
   have hm : 1 ≤ m := Nat.pos_of_ne_zero (NeZero.ne m)
   have h := c.gcd_complementary_carries i hm hq hD
+  -- 实例化 k = 1 后，h 中是 `i + ((1 : ℕ) : Fin m)`，先化成 `i + 1` 再改写。
+  simp only [Nat.cast_one] at h
   rw [Nat.gcd_eq_left (c.dvd_carry (i + 1) (m - 1) q hrest)] at h
   have hd := Nat.gcd_dvd_right q (c.carry i 1)
   rw [h] at hd

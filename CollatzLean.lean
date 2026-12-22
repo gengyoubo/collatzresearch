@@ -93,6 +93,8 @@ import CollatzLean.G2NormDot
 import CollatzLean.G2PlusOne
 import CollatzLean.G2Join
 import CollatzLean.G2JoinClosure
+import CollatzLean.G2Suffix
+import CollatzLean.G2Resultant
 import CollatzLean.G8_1
 import CollatzLean.G8SmallGap
 import CollatzLean.G8TwoSided

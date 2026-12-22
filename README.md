@@ -62,7 +62,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [G9Width.lean](CollatzLean/G9Width.lean) | [G9 大跨度与小间隙](G9-width.md)。给定偶数步数的弧长估计及矛盾条件。子空间定理部分为纸笔推导。 |
 | [G9_3.lean](CollatzLean/G9_3.lean) | [G9.3](G9.3.md)：整除 ⇒ 复杂度受限。`G9_3 κ B` 与 `ComplexityFloor κ B`（分段 `PieceMech`、汉明 `MechHamming`）；`iff_G9`：下界成立时 G9.3 ⇔ G9；无条件的 `floor_pieceMech_zero`、`floor_mechHamming_zero`（大的整除串不是单个机械词），故 `pieceMech_zero_iff`；`main_iff`：在纸面门槛 `InnerThreshold`（1.93√R）下 G9.3 ⇔ G9（待 CI 编译确认）。 |
 | [G9_4.lean](CollatzLean/G9_4.lean) | [G9.4](G9.4.md) 同向时的严格角度上界（待证）。Lean 证明中心化判据、若干估计及附带反向界前提的 G2、G9 等价关系。[算术张量几何](G9.4-atg.md) 给出秩条件与重复窗口的限制。[检查入口](CheckG9_4.lean) |
-| [G10.lean](CollatzLean/G10.lean) | [G10](G10.md)：循环最小元的超多项式下界（原 G2.F）。`G10_iff_G3_of_rhin`：Rhin 下 G10 ⇔ G3；`eq_one_of_G2F`：旧 `G2F` 已排除一切非平凡循环（待 CI 编译确认）。m ≍ 1/(3Δπ_max)；在 Rhin 下与 G3、G9 等价；有理循环说明必须用整数性。 |
+| [G10.lean](CollatzLean/G10.lean) | [G10](G10.md)：循环最小元的超多项式下界（原 G2.F）。`G10_iff_G3_of_rhin`：Rhin 下 G10 ⇔ G3；`eq_one_of_G2F`：旧 `G2F` 已排除一切非平凡循环（待 CI 编译确认）。m ≍ 1/(3Δπ_max)；在 Rhin 下与 G3、G9 等价；有理循环说明必须用整数性。与截断 Vojta 不等式的对照见 [G10-Vojta](G10-Vojta.md)，短窗口对数误差的反证尝试见 [G10-V](G10-V.md)。 |
 | （尚无 Lean 文件） | [命题 G11](G11.md)：结式证书的零化多项式。**最初的代价版（deg f·ln5 + b·ln M(f) < ln D，M 为 Mahler 测度）是假的**：四个 D/G = 19、29、43、47 的串上穷举无解。修正为精确版 G11′：存在 f，deg f < b = S−R，f(θ) ≡ 0 (mod G)，0 < \|Res(f, 2X^b−3)\| < D；G11′ ⇒ G2 的 gcd(S,R) = 1 一支，在这四个串上成立。已证：G \| Res（强于 [G9-ABC](G9-ABC.md) 命题 A.1 的 rad(G) \| Res，从而不再需要 abc）；Mahler 测度界（S ≤ 18 的 5851 个旋转类里满足代价门槛的从 32 个升到 140 个）；恒等式 \|Res(3X^{2R−S}−4, 2X^{S−R}−3)\| = D。反证法说明 G < D 时 G ≤ D/5，靠估计的证书必败，上界一步必须精确求值。对 G11′ 再用反证法：𝔓_D = (3β^{2R−S}−4) 是主理想，于是 ¬G11′ ⟺ 串是循环 或 类群障碍；3x+5 的两个长 27 的圈上 D/G = 5，障碍很可能出现（5 上方素理想的类阶为 1 或 5，数值上非主，待 PARI/GP 确认），若确认则 G11′ 也是假的。而让 g 自由选又使它退化为 G < D 本身（θ = 3^u·2^v 是模 D 的有理数，取一次的 g 与常数 f = G 即可），剩下的只有构造性版本：不预先知道 G，由串直接造出 f。**构造性版本也不是新入口**：它逐串强于 G11′；Res ≠ 0 与 \|Res\| < D 两半总有一半就是 G2——带余除法的余数接近 D，但非零即 G2；半模多项式 F 非零可证（F(0) = 1），结式中位数却是 D^2.35。唯一走通过的是 Steiner 的 1-圈定理（g 一次，f = 2^b − 1）。另得：𝔓_D 对一切 R 都是主理想（命题 4′）；G11′ 在 S ≤ 18 的 5851 个类上全部成立；换成 X^17 − 2 后 (27,17) 的障碍消失，但证书退化为 5 ∤ c。[复核脚本](g11_check.py) |
 | [G8_1.lean](CollatzLean/G8_1.lean) | [命题 G8.1](G8.1.md) 窄带内必有负进位。给出满秩与出现 −1 进位的等价关系，并把 G3 拆为窄带与补区间两个命题。 |
 | [G8SmallGap.lean](CollatzLean/G8SmallGap.lean) | [当 δ 趋于零时的进位分布](G8-small-gap.md) 非零进位覆盖区间的端点公式和下界、两次非零进位的整数条件。附[整数筛查](g8_small_gap.py)。 |
@@ -296,7 +296,59 @@ G2 ⇔ 无非平凡循环（Lean 已证）
 | 3n+q，q = D | 前三个箭头完全相同，不动点变为 q·c/D | 每个串都给出整数循环 |
 | 2-adic 整数 / 有理数 | 同上 | 每个串都有循环点 |
 
-所以第四步（整数性矛盾）必须用到：D > 0、分子恰好是 c（不是 q·c）、并且只在 R 很大时生效。
+所以第四步（整数性矛盾）必须用到：D > 0、分子恰好是 c（不是 q·c）、并且只在 R 很大时生效。按 q 逐个代入的系统检验、各类思路的归结见 [G2-relativize](G2-relativize.md)。
+
+### 分阶段排除与近期笔记（2026-12 中下旬）
+
+下表收录尚未接入上文各节的笔记。各阶段按 δ 与 Rδ 的范围逐段证明 5G ≤ D（即 q ≥ 5）；第四阶段的剩余情形对应 Rδ ≥ 3、δ < 1/2 且 R 无界。
+
+**阶段链**
+
+| 笔记 | 内容 | Lean |
+|---|---|---|
+| [G2-stage2](G2-stage2.md) | 第二、三阶段：以 2^55、2^71 的收敛验证为外部输入，δ ≥ 7/8 或 δ ≥ 1/2 ⇒ 5G ≤ D | [G2Stage](CollatzLean/G2Stage.lean)、[G2StageCert](CollatzLean/G2StageCert.lean)、[G2StageData](CollatzLean/G2StageData.lean) |
+| [G2-stage4](G2-stage4.md) | 第四阶段的有限范围：在 Bařina 2^71 验证下，R < 216172295973 且 Rδ ≥ 3 ⇒ 5G ≤ D；以及筛选方法的局限 | [G2Stage4](CollatzLean/G2Stage4.lean)、[G2Stage4Logs](CollatzLean/G2Stage4Logs.lean) |
+| [G2-lambda6](G2-lambda6.md) | 本原奇偶串的统一界 ΛG < 6D | [G2Lambda](CollatzLean/G2Lambda.lean)、[G2LambdaGcd](CollatzLean/G2LambdaGcd.lean) |
+
+**三块内积链**（S = 3s，R = 3r，P = 3^r，Q = 2^s，d = Q − P，H = P² + PQ + Q²）
+
+| 笔记 | 内容 | Lean |
+|---|---|---|
+| [G2-triple-dot](G2-triple-dot.md) | 从常数项到三块内积：L = H(X₂ − X₀)，M = d(X₀ + X₁ + X₂)；是否存在切口使 0 < \|L\| < H | [G2TripleDot](CollatzLean/G2TripleDot.lean) |
+| [G2-join](G2-join.md) | 把奇步的加一项分到两个三块投影 | [G2Join](CollatzLean/G2Join.lean) |
+| [G2-join-closure](G2-join-closure.md) | 三刀闭合与整数格点：E(u,v,w) < 7H（等长时 < 28H）⇒ q ≥ 5；切口的存在性未证 | [G2JoinClosure](CollatzLean/G2JoinClosure.lean) |
+| [G2-mirror-gcd](G2-mirror-gcd.md) | 两个方向的 gcd 乘积 h₊h₋ = t²·gcd(H/t, E/t²) 与第四阶段上界 | [G2MirrorGcd](CollatzLean/G2MirrorGcd.lean) |
+| [G2-norm-dot](G2-norm-dot.md) | 约分后的椭圆内积 | [G2NormDot](CollatzLean/G2NormDot.lean) |
+| [G2-ellipse-lift](G2-ellipse-lift.md) | 椭圆格点条件留下的公共小数部分 | [G2Ellipse](CollatzLean/G2Ellipse.lean)、[G2EllipseLift](CollatzLean/G2EllipseLift.lean) |
+| [G2-cut-test](G2-cut-test.md) | 选切口不能使 \|L\| < H：给出每种切法都有 \|L\| > H 的本原串 | [G2CutTest](CollatzLean/G2CutTest.lean) |
+
+**110 切口与前缀链**
+
+| 笔记 | 内容 | Lean |
+|---|---|---|
+| [G2-plus-one](G2-plus-one.md) | 加一项放进相邻奇步：gcd(X, Y) = G；连续奇步转偶步的切口给出 G = gcd(A, B)、q = 3U − 2V | [G2PlusOne](CollatzLean/G2PlusOne.lean) |
+| [G2-tail-factor](G2-tail-factor.md) | 110 后缀给出的 gcd | — |
+| [G2-prefix-lcm](G2-prefix-lcm.md) | 前缀最小公倍数 K = lcm_i gcd(V, X_i)，G ≤ B/K；判据 B < KD ⇒ 5G ≤ D | — |
+| [G2-prefix-multiplicity](G2-prefix-multiplicity.md) | 前缀之间的素数幂重数 | — |
+| [G2-interval-bound](G2-interval-bound.md) | 中间子串的加权乘积 Ω^L ∣ H^s·W_L 与重复损失；损失约 S^{5/3} 比特，第四阶段不够用 | — |
+
+**互素参数下的前缀与后缀**（gcd(S, R) = 1）
+
+| 笔记 | 内容 | Lean |
+|---|---|---|
+| [G2-fixed-divisor](G2-fixed-divisor.md) | 固定分母、固定模数与大公因数的例外；文献中熵猜想（按 v3 量词）的反例族 | — |
+| [G2-coprime-prefix](G2-coprime-prefix.md) | 互素步数下的最小点前缀 | — |
+| [G2-height-time](G2-height-time.md) | 高度首次非正的时间能否小于周期：给出反例 | — |
+| [G2-suffix](G2-suffix.md) | 后缀分子与模 3 反推；精确可达性的等价定理 | [G2Suffix](CollatzLean/G2Suffix.lean)（2026-12-22 起接入根模块，待 CI 编译确认） |
+
+**方法检验与汇总**
+
+| 笔记 | 内容 |
+|---|---|
+| [G2-relativize](G2-relativize.md) | 相对化检验：把 q = 5、7、13 代入检验新思路；"(S,R) 必互素"不成立于 3x+q；gcd、lcm、取模三种组合都归结为在理想 (c, D) 中找可证非零且小于 D 的元素 |
+| [G-integrality](G-integrality.md) | 整数性 D ∣ c 在项目中的用法汇总（截至 2026-12-18） |
+
+未归入笔记的 Lean 文件：[G2Resultant](CollatzLean/G2Resultant.lean)，合数模下的结式整除与一个高度多项式例子，与 [G11](G11.md) 的结式路线相关（2026-12-22 起接入根模块，待 CI 编译确认）。
 
 ### 文献核查（2026-12）
 

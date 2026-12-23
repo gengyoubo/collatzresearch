@@ -1,0 +1,72 @@
+== (1) either-or dichotomy on windows with tl & alt (D>0 objects) ==
+  i_trivial              {'zero': 1}
+  iii_3x+q               {'small': 27}
+  iv_rational_D>0        {'small': 327}
+  v_mx+1                 {'zero': 1, 'neither': 4}
+  vi_BM_D>0              {'small': 4}
+  'neither' windows: 4
+     ('5x+1 min 17', 5, 2, 1.754, 0.813, '1')
+     ('7x+1 min 1', 1, 0, 0.429, 0.25, '1')
+     ('181x+1 min 27', 8, 1, 16.738, 2.317, '1')
+     ('181x+1 min 35', 8, 1, 16.738, 3.004, '1')
+
+== (2) glue invariant q_s = D/G (signed) and m ==
+  i_trivial              [((3, 1), 1)]
+  ii_neg3x+1             [((3, -1), 3)]
+  iii_3x+q               [((3, ('|q|>=10', 1)), 556), ((3, 5), 5), ((3, 7), 1)]
+  iii_3x-q               [((3, ('|q|>=10', -1)), 73)]
+  iv_rational_D<0        [((3, ('|q|>=10', -1)), 1245)]
+  iv_rational_D>0        [((3, ('|q|>=10', 1)), 7546), ((3, 5), 3), ((3, 7), 1)]
+  v_mx+1                 [((5, 1), 3), ((181, 1), 2), ((7, 1), 1)]
+  vi_BM_D<0              [((3, ('|q|>=10', -1)), 152)]
+  vi_BM_D>0              [((3, ('|q|>=10', 1)), 146), ((3, 5), 2)]
+  q_s == realisation constant d for all primitive integer-cycle families: False
+  objects with (m, q_s) == (3, +1): ['3x+1 {1,2}']
+
+== (3) carry sequences (N=|D|) for named cycles ==
+  3x+1 {1,2}       m=3 D=1 sigma=+1 b_w=1
+     w    = 10
+     k_t  = [1, 2]
+     rho_t= [0, 0]
+     kap_t= [0, 0]
+  3x+1 cycle -17   m=3 D=-139 sigma=-1 b_w=1
+     w    = 11110111000
+     k_t  = [17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34]
+     rho_t= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     kap_t= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  3x+13 min 131    m=3 D=2428309 sigma=+1 b_w=13
+     w    = 111100111111011011010000
+     k_t  = [10, 15, 23, 36, 55, 27, 13, 21, 32, 48, 73, 111, 167, 83, 125, 189, 94, 142, 214, 107, 161, 80, 40, 20]
+     rho_t= [186793, 1494344, 2241516, 933965, 186793, 1307551, 1867930, 373586, 560379, 2054723, 1867930, 373586, 560379, 1494344, 2241516, 933965, 1681137, 1307551, 747172, 373586, 560379, 1494344, 747172, 373586]
+     kap_t= [-1, 0, 2, 1, -1, -1, 2, 0, -1, 1, 2, 0, -1, 0, 2, -1, 1, 1, 0, 0, -1, 0, 0, 0]
+     N=G=186793: k_t=[131, 203, 311, 473, 716, 358, 179, 275, 419, 635, 959, 1445, 2174, 1087, 1637, 2462]  kappa all 0: True  recursion const D/G=13
+  rat 00101        m=3 D=23 sigma=+1 b_w=23
+     w    = 00101
+     k_t  = [1, 0, 0, 0, 0]
+     rho_t= [5, 14, 7, 22, 11]
+     kap_t= [-1, 0, -1, 0, 1]
+     N=G=1: k_t=[28, 14, 7, 22, 11]  kappa all 0: True  recursion const D/G=23
+  rat 00111101     m=3 D=13 sigma=+1 b_w=13
+     w    = 00111101
+     k_t  = [69, 34, 17, 26, 40, 61, 92, 46]
+     rho_t= [11, 12, 6, 9, 7, 4, 6, 3]
+     kap_t= [-1, 0, 0, 1, 1, 0, 0, -1]
+     N=G=1: k_t=[908, 454, 227, 347, 527, 797, 1202, 601]  kappa all 0: True  recursion const D/G=13
+  5x+1 min 1       m=5 D=7 sigma=+1 b_w=1
+     w    = 11000
+     k_t  = [1, 3, 8, 4, 2]
+     rho_t= [0, 0, 0, 0, 0]
+     kap_t= [0, 0, 0, 0, 0]
+
+== (4) 2-adic precision needed to see integrality/sign from the a-layer ==
+  i_trivial              n=1  mean preperiod 1.0  mean period 1.0  mean log2|x0| 0.00  frac(preperiod <= ceil(log2|x0|)+2) 1.000
+  ii_neg3x+1             n=3  mean preperiod 2.7  mean period 1.0  mean log2|x0| 2.14  frac(preperiod <= ceil(log2|x0|)+2) 1.000
+  iii_3x+q               n=562  mean preperiod 1.5  mean period 103.2  mean log2|x0| -2.17  frac(preperiod <= ceil(log2|x0|)+2) 0.998
+  iii_3x-q               n=73  mean preperiod 6.4  mean period 87.8  mean log2|x0| 3.78  frac(preperiod <= ceil(log2|x0|)+2) 0.616
+  iv_rational_D<0        n=1197  mean preperiod 6.7  mean period 38682.3  mean log2|x0| 3.70  frac(preperiod <= ceil(log2|x0|)+2) 0.637
+  iv_rational_D>0        n=7550  mean preperiod 5.7  mean period 6248.5  mean log2|x0| 2.26  frac(preperiod <= ceil(log2|x0|)+2) 0.498
+  vi_BM_D<0              n=34  mean preperiod 5.3  mean period 42709.1  mean log2|x0| 2.14  frac(preperiod <= ceil(log2|x0|)+2) 0.529
+  vi_BM_D>0              n=40  mean preperiod 3.6  mean period 16780.3  mean log2|x0| 1.20  frac(preperiod <= ceil(log2|x0|)+2) 0.850
+
+== (5) Phi1-type (3x+P) : carries relative to N=|D|/P part ==
+  3x+13 min 131: D=2428309 P=13 Q=186793  kappa^(Q) all zero: True ; recursion const D/Q=13

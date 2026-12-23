@@ -1,0 +1,30 @@
+(p,r)=(5,3) P=5 N=41 exp=41.0 pos=19 neg=21 zero=1 int=30 med|x|=35 max|x|=747
+   fate within 2p steps: {('0', 'in<=p'): 1, None: 23, ('C1', 'in>p'): 1, ('C1', 'in<=p'): 1, ('C-5', 'in<=p'): 4, ('C-17', 'in<=p'): 4, ('C-5', 'in>p'): 3, ('C-17', 'in>p'): 2, ('C-1', 'in<=p'): 2}
+(p,r)=(8,5) P=13 N=378 exp=387.8 pos=105 neg=272 zero=1 int=302 med|x|=1.73e+03 max|x|=1.12e+06
+   fate within 2p steps: {('0', 'in<=p'): 1, ('C1', 'in>p'): 3, None: 351, ('C-5', 'in>p'): 2, ('C-17', 'in>p'): 5, ('C-17', 'in<=p'): 11, ('C-5', 'in<=p'): 4, ('C-1', 'in<=p'): 1}
+(p,r)=(11,7) P=-139 N=257 exp=217.1 pos=42 neg=214 zero=1 int=222 med|x|=5.14e+03 max|x|=2.34e+06
+   fate within 2p steps: {('0', 'in<=p'): 1, None: 230, ('C-5', 'in>p'): 3, ('C-17', 'in>p'): 4, ('C-17', 'in<=p'): 15, ('C-5', 'in<=p'): 4}
+(p,r)=(12,8) P=-2465 N=4 exp=2.8 pos=0 neg=3 zero=1 int=4 med|x|=7 max|x|=10
+   fate within 2p steps: {('0', 'in<=p'): 1, ('C-5', 'in<=p'): 3}
+   x*: [Fraction(-10, 1), Fraction(-7, 1), Fraction(-5, 1), Fraction(0, 1)]
+(p,r)=(13,8) P=1631 N=20 exp=25.2 pos=4 neg=15 zero=1 int=13 med|x|=567 max|x|=1.12e+04
+   fate within 2p steps: {('0', 'in<=p'): 1, ('C-5', 'in>p'): 3, None: 4, ('C-17', 'in>p'): 8, ('C-17', 'in<=p'): 1, ('C-5', 'in<=p'): 2, ('C-1', 'in<=p'): 1}
+   x*: [Fraction(-11232, 1), Fraction(-4095, 1), Fraction(-4068, 1), Fraction(-3375, 1), Fraction(-2493, 1), Fraction(-1869, 1), Fraction(-1125, 1), Fraction(-2855, 3), Fraction(-864, 1), Fraction(-567, 1), Fraction(-288, 1), Fraction(-279, 1), Fraction(-195, 1), Fraction(-239, 3), Fraction(-485, 9), Fraction(0, 1), Fraction(970, 27), Fraction(859, 9), Fraction(970, 9), Fraction(488, 3)]
+(p,r)=(14,9) P=-3299 N=31 exp=24.7 pos=5 neg=25 zero=1 int=23 med|x|=70.7 max|x|=1.28e+05
+   fate within 2p steps: {('0', 'in<=p'): 1, None: 5, ('C-17', 'in<=p'): 14, ('C-17', 'in>p'): 6, ('C-5', 'in<=p'): 4, ('C-1', 'in<=p'): 1}
+(p,r)=(16,10) P=6487 N=132 exp=102.1 pos=29 neg=102 zero=1 int=104 med|x|=4.18e+03 max|x|=8.03e+06
+   fate within 2p steps: {('0', 'in<=p'): 1, None: 113, ('C-17', 'in>p'): 3, ('C-17', 'in<=p'): 13, ('C-5', 'in<=p'): 2}
+(p,r)=(17,11) P=-46075 N=26 exp=8.1 pos=0 neg=25 zero=1 int=26 med|x|=657 max|x|=3.86e+04
+   fate within 2p steps: {('0', 'in<=p'): 1, ('C-17', 'in<=p'): 8, ('C-5', 'in<=p'): 4, ('C-17', 'in>p'): 11, ('C-5', 'in>p'): 2}
+   x*: [Fraction(-38556, 1), Fraction(-32157, 1), Fraction(-19926, 1), Fraction(-12960, 1), Fraction(-10719, 1), Fraction(-3942, 1), Fraction(-2214, 1), Fraction(-1971, 1), Fraction(-1314, 1), Fraction(-1197, 1), Fraction(-1134, 1), Fraction(-738, 1), Fraction(-657, 1), Fraction(-558, 1), Fraction(-486, 1), Fraction(-279, 1), Fraction(-243, 1), Fraction(-213, 1), Fraction(-165, 1), Fraction(-123, 1), Fraction(-41, 1), Fraction(-27, 1), Fraction(-20, 1), Fraction(-13, 1), Fraction(-9, 1), Fraction(0, 1)]
+(p,r)=(18,11) P=84997 N=10 exp=9.5 pos=1 neg=8 zero=1 int=9 med|x|=4.05e+03 max|x|=2.55e+04
+   fate within 2p steps: {('0', 'in<=p'): 1, ('C-5', 'in<=p'): 7, ('C-5', 'in>p'): 1, None: 1}
+   x*: [Fraction(-25515, 1), Fraction(-15147, 1), Fraction(-12150, 1), Fraction(-6075, 1), Fraction(-4050, 1), Fraction(-2835, 1), Fraction(-2025, 1), Fraction(-945, 1), Fraction(0, 1), Fraction(919, 81)]
+(p,r)=(19,12) P=-7153 N=5279 exp=5372.3 pos=442 neg=4836 zero=1 int=4783 med|x|=2.12e+06 max|x|=1.06e+12
+   fate within 2p steps: {('0', 'in<=p'): 1, ('C-17', 'in>p'): 12, None: 5253, ('C-17', 'in<=p'): 11, ('C-5', 'in<=p'): 2}
+(p,r)=(20,13) P=-545747 N=5 exp=3.7 pos=0 neg=4 zero=1 int=5 med|x|=13 max|x|=27
+   fate within 2p steps: {('0', 'in<=p'): 1, ('C-5', 'in<=p'): 4}
+   x*: [Fraction(-27, 1), Fraction(-20, 1), Fraction(-13, 1), Fraction(-9, 1), Fraction(0, 1)]
+(p,r)=(21,13) P=502829 N=22 exp=17.4 pos=5 neg=16 zero=1 int=16 med|x|=2.84e+03 max|x|=1.28e+05
+   fate within 2p steps: {('0', 'in<=p'): 1, ('C-5', 'in<=p'): 7, ('C-17', 'in<=p'): 4, ('C-5', 'in>p'): 2, None: 5, ('C-17', 'in>p'): 2, ('C-1', 'in<=p'): 1}
+   x*: [Fraction(-128304, 1), Fraction(-42768, 1), Fraction(-29403, 1), Fraction(-25515, 1), Fraction(-12150, 1), Fraction(-9801, 1), Fraction(-6075, 1), Fraction(-4887, 1), Fraction(-13121, 3), Fraction(-4050, 1), Fraction(-2835, 1), Fraction(-2394, 1), Fraction(-2025, 1), Fraction(-1593, 1), Fraction(-945, 1), Fraction(-441, 1), Fraction(0, 1), Fraction(757, 27), Fraction(2575, 81), Fraction(1711, 27), Fraction(2575, 27), Fraction(3871, 27)]

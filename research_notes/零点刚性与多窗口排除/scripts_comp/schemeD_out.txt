@@ -1,0 +1,17 @@
+m=3 c=-49 S=11 K=7 b=1 xsign=-1 : 2 classes [[(3, 2), (8, 5)], [(5, 3), (6, 4)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {6: [(3, 2), (5, 3)]}
+m=3 c=-25 S=34 K=22 b=25 xsign=-1 : 2 classes [[(5, 3), (29, 19)], [(12, 8), (22, 14)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=3 c=1 S=2 K=1 b=1 xsign=1 : 1 classes [[(1, 0), (1, 1)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=3 c=17 S=31 K=18 b=17 xsign=1 : 1 classes [[(6, 4), (25, 14)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=3 c=23 S=43 K=26 b=23 xsign=1 : 1 classes [[(12, 7), (31, 19)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=3 c=25 S=16 K=8 b=25 xsign=1 : 3 classes [[(3, 1), (13, 7)], [(5, 3), (11, 5)], [(6, 2), (10, 6)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {12: [(5, 3), (6, 2)]}
+m=3 c=25 S=8 K=4 b=25 xsign=1 : 1 classes [[(3, 1), (5, 3)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=3 c=47 S=18 K=7 b=47 xsign=1 : 1 classes [[(7, 4), (11, 3)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=3 c=49 S=38 K=22 b=49 xsign=1 : 2 classes [[(4, 2), (34, 20)], [(9, 6), (29, 16)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {3: [(4, 2), (9, 6)]}
+m=5 c=-41 S=47 K=21 b=41 xsign=-1 : 1 classes [[(8, 4), (39, 17)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=5 c=1 S=5 K=2 b=1 xsign=1 : 1 classes [[(2, 1), (3, 1)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=5 c=9 S=9 K=3 b=9 xsign=1 : 1 classes [[(4, 2), (5, 1)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=5 c=49 S=36 K=12 b=49 xsign=1 : 2 classes [[(3, 0), (33, 12)], [(5, 2), (31, 10)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=7 c=9 S=4 K=1 b=9 xsign=1 : 1 classes [[(2, 0), (2, 1)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=11 c=9 S=8 K=2 b=9 xsign=1 : 1 classes [[(3, 1), (5, 1)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=15 c=49 S=6 K=1 b=49 xsign=1 : 1 classes [[(3, 0), (3, 1)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}
+m=23 c=49 S=11 K=2 b=49 xsign=1 : 1 classes [[(4, 1), (7, 1)]] ; complement-closed=True shift2p-ok=True ; positions shared by >=2 classes: {}

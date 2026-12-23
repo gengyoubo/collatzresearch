@@ -1,0 +1,247 @@
+== all distinct x-unit integer cycles (b=1), S>=2 ==
+
+m=3 c=-49 S=3 K=2 D=-1 xsign=-1 ns=[245, 343, 490]  windows=5 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=---
+   (1,1) Dp=-1 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=---
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=---
+   (2,1) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=---
+   (2,2) Dp=-5 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=---
+
+m=3 c=-49 S=11 K=7 D=-139 xsign=-1 ns=[833, 1225, 1813, 2695, 4018, 2009, 2989, 4459, 6664, 3332, 1666]  windows=65 withzeros=4
+   (1,0) Dp=1 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (1,1) Dp=-1 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (2,1) Dp=1 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (2,2) Dp=-5 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (3,0) Dp=7 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (3,1) Dp=5 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (3,2) Dp=-1 gcd=1 prop=0 par=1 tl=0 alt=0 Z=[6, 9] small=0 signs=------0++0-
+   (3,3) Dp=-19 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (4,0) Dp=15 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (4,1) Dp=13 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (4,2) Dp=7 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (4,3) Dp=-11 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (4,4) Dp=-65 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (5,0) Dp=31 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (5,1) Dp=29 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (5,2) Dp=23 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (5,3) Dp=5 gcd=1 prop=0 par=0 tl=1 alt=1 Z=[6] small=0 signs=------0----
+   (5,4) Dp=-49 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (5,5) Dp=-211 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (6,0) Dp=63 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (6,1) Dp=61 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (6,2) Dp=55 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (6,3) Dp=37 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (6,4) Dp=-17 gcd=1 prop=0 par=0 tl=1 alt=0 Z=[5] small=0 signs=-----0-----
+   (6,5) Dp=-179 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (6,6) Dp=-665 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (7,0) Dp=127 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (7,1) Dp=125 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (7,2) Dp=119 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (7,3) Dp=101 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (7,4) Dp=47 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (7,5) Dp=-115 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (7,6) Dp=-601 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (7,7) Dp=-2059 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (8,0) Dp=255 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (8,1) Dp=253 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (8,2) Dp=247 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (8,3) Dp=229 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (8,4) Dp=175 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (8,5) Dp=13 gcd=1 prop=0 par=1 tl=0 alt=1 Z=[1, 4] small=0 signs=-0++0------
+   (8,6) Dp=-473 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (8,7) Dp=-1931 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (8,8) Dp=-6305 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (9,0) Dp=511 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (9,1) Dp=509 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (9,2) Dp=503 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (9,3) Dp=485 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (9,4) Dp=431 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (9,5) Dp=269 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (9,6) Dp=-217 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (9,7) Dp=-1675 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (9,8) Dp=-6049 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (9,9) Dp=-19171 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (10,0) Dp=1023 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (10,1) Dp=1021 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (10,2) Dp=1015 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (10,3) Dp=997 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (10,4) Dp=943 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (10,5) Dp=781 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (10,6) Dp=295 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----------
+   (10,7) Dp=-1163 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (10,8) Dp=-5537 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (10,9) Dp=-18659 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+   (10,10) Dp=-58025 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----------
+
+m=3 c=1 S=2 K=1 D=1 xsign=1 ns=[1, 2]  windows=2 withzeros=2
+   (1,0) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[0] small=0 signs=0+
+   (1,1) Dp=-1 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[0] small=0 signs=0+
+
+m=5 c=-49 S=2 K=1 D=-1 xsign=-1 ns=[49, 98]  windows=2 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=--
+   (1,1) Dp=-3 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=--
+
+m=5 c=1 S=5 K=2 D=7 xsign=1 ns=[1, 3, 8, 4, 2]  windows=14 withzeros=2
+   (1,0) Dp=1 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++
+   (1,1) Dp=-3 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++
+   (2,1) Dp=-1 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[1, 4] small=0 signs=-0++0
+   (2,2) Dp=-21 gcd=7 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (3,0) Dp=7 gcd=7 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++
+   (3,1) Dp=3 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[0, 3] small=0 signs=0++0-
+   (3,2) Dp=-17 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (3,3) Dp=-117 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (4,0) Dp=15 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++
+   (4,1) Dp=11 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++
+   (4,2) Dp=-9 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (4,3) Dp=-109 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (4,4) Dp=-609 gcd=7 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+
+m=5 c=1 S=7 K=3 D=3 xsign=1 ns=[13, 33, 83, 208, 104, 52, 26]  windows=27 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (1,1) Dp=-3 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (2,0) Dp=3 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (2,1) Dp=-1 gcd=1 prop=0 par=1 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (2,2) Dp=-21 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (3,0) Dp=7 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (3,1) Dp=3 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (3,2) Dp=-17 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (3,3) Dp=-117 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (4,0) Dp=15 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (4,1) Dp=11 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (4,2) Dp=-9 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (4,3) Dp=-109 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (4,4) Dp=-609 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (5,0) Dp=31 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (5,1) Dp=27 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (5,2) Dp=7 gcd=1 prop=0 par=1 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (5,3) Dp=-93 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (5,4) Dp=-593 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (5,5) Dp=-3093 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (6,0) Dp=63 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (6,1) Dp=59 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (6,2) Dp=39 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (6,3) Dp=-61 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (6,4) Dp=-561 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (6,5) Dp=-3061 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (6,6) Dp=-15561 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+
+m=5 c=1 S=7 K=3 D=3 xsign=1 ns=[17, 43, 108, 54, 27, 68, 34]  windows=27 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (1,1) Dp=-3 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (2,0) Dp=3 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (2,1) Dp=-1 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=+++++++
+   (2,2) Dp=-21 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (3,0) Dp=7 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (3,1) Dp=3 gcd=3 prop=0 par=0 tl=1 alt=1 Z=[] small=0 signs=+++++++
+   (3,2) Dp=-17 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (3,3) Dp=-117 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (4,0) Dp=15 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (4,1) Dp=11 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (4,2) Dp=-9 gcd=3 prop=0 par=0 tl=1 alt=0 Z=[] small=0 signs=+++++++
+   (4,3) Dp=-109 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (4,4) Dp=-609 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (5,0) Dp=31 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (5,1) Dp=27 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (5,2) Dp=7 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=+++++++
+   (5,3) Dp=-93 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (5,4) Dp=-593 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (5,5) Dp=-3093 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (6,0) Dp=63 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (6,1) Dp=59 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (6,2) Dp=39 gcd=3 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++++
+   (6,3) Dp=-61 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (6,4) Dp=-561 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (6,5) Dp=-3061 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+   (6,6) Dp=-15561 gcd=3 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++++
+
+m=7 c=1 S=3 K=1 D=1 xsign=1 ns=[1, 4, 2]  windows=5 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=+++
+   (1,1) Dp=-5 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++
+   (2,1) Dp=-3 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=+++
+   (2,2) Dp=-45 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++
+
+m=9 c=-49 S=3 K=1 D=-1 xsign=-1 ns=[49, 196, 98]  windows=5 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=---
+   (1,1) Dp=-7 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=---
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=---
+   (2,1) Dp=-5 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=---
+   (2,2) Dp=-77 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=---
+
+m=15 c=1 S=4 K=1 D=1 xsign=1 ns=[1, 8, 4, 2]  windows=9 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=++++
+   (1,1) Dp=-13 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=1 alt=1 Z=[] small=0 signs=++++
+   (2,1) Dp=-11 gcd=1 prop=0 par=0 tl=1 alt=0 Z=[] small=0 signs=++++
+   (2,2) Dp=-221 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++
+   (3,0) Dp=7 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=++++
+   (3,1) Dp=-7 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=++++
+   (3,2) Dp=-217 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++
+   (3,3) Dp=-3367 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++
+
+m=17 c=-49 S=4 K=1 D=-1 xsign=-1 ns=[49, 392, 196, 98]  windows=9 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=----
+   (1,1) Dp=-15 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=----
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=1 alt=1 Z=[] small=0 signs=----
+   (2,1) Dp=-13 gcd=1 prop=0 par=0 tl=1 alt=0 Z=[] small=0 signs=----
+   (2,2) Dp=-285 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=----
+   (3,0) Dp=7 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=----
+   (3,1) Dp=-9 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=----
+   (3,2) Dp=-281 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=----
+   (3,3) Dp=-4905 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=----
+
+m=31 c=1 S=5 K=1 D=1 xsign=1 ns=[1, 16, 8, 4, 2]  windows=14 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=+++++
+   (1,1) Dp=-29 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=1 alt=1 Z=[] small=0 signs=+++++
+   (2,1) Dp=-27 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (2,2) Dp=-957 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (3,0) Dp=7 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++
+   (3,1) Dp=-23 gcd=1 prop=0 par=0 tl=1 alt=0 Z=[] small=0 signs=+++++
+   (3,2) Dp=-953 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (3,3) Dp=-29783 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (4,0) Dp=15 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=+++++
+   (4,1) Dp=-15 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=+++++
+   (4,2) Dp=-945 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (4,3) Dp=-29775 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+   (4,4) Dp=-923505 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=+++++
+
+m=33 c=-49 S=5 K=1 D=-1 xsign=-1 ns=[49, 784, 392, 196, 98]  windows=14 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=-----
+   (1,1) Dp=-31 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=1 alt=1 Z=[] small=0 signs=-----
+   (2,1) Dp=-29 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----
+   (2,2) Dp=-1085 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----
+   (3,0) Dp=7 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----
+   (3,1) Dp=-25 gcd=1 prop=0 par=0 tl=1 alt=0 Z=[] small=0 signs=-----
+   (3,2) Dp=-1081 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----
+   (3,3) Dp=-35929 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----
+   (4,0) Dp=15 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=-----
+   (4,1) Dp=-17 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=-----
+   (4,2) Dp=-1073 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----
+   (4,3) Dp=-35921 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----
+   (4,4) Dp=-1185905 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=-----
+
+m=63 c=1 S=6 K=1 D=1 xsign=1 ns=[1, 32, 16, 8, 4, 2]  windows=20 withzeros=0
+   (1,0) Dp=1 gcd=1 prop=0 par=1 tl=1 alt=1 Z=[] small=0 signs=++++++
+   (1,1) Dp=-61 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (2,0) Dp=3 gcd=1 prop=0 par=0 tl=1 alt=1 Z=[] small=0 signs=++++++
+   (2,1) Dp=-59 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (2,2) Dp=-3965 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (3,0) Dp=7 gcd=1 prop=0 par=0 tl=1 alt=1 Z=[] small=0 signs=++++++
+   (3,1) Dp=-55 gcd=1 prop=0 par=0 tl=1 alt=0 Z=[] small=0 signs=++++++
+   (3,2) Dp=-3961 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (3,3) Dp=-250039 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (4,0) Dp=15 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=++++++
+   (4,1) Dp=-47 gcd=1 prop=0 par=0 tl=1 alt=0 Z=[] small=0 signs=++++++
+   (4,2) Dp=-3953 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (4,3) Dp=-250031 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (4,4) Dp=-15752945 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (5,0) Dp=31 gcd=1 prop=0 par=0 tl=0 alt=1 Z=[] small=0 signs=++++++
+   (5,1) Dp=-31 gcd=1 prop=0 par=1 tl=1 alt=0 Z=[] small=0 signs=++++++
+   (5,2) Dp=-3937 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (5,3) Dp=-250015 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (5,4) Dp=-15752929 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++
+   (5,5) Dp=-992436511 gcd=1 prop=0 par=0 tl=0 alt=0 Z=[] small=0 signs=++++++

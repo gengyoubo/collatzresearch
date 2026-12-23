@@ -1,0 +1,25 @@
+cycles x partners: 5874
+ q>0=0 twolayer=0 a<1=0 Z=0 S=0: 11
+ q>0=0 twolayer=0 a<1=0 Z=0 S=1: 269
+ q>0=0 twolayer=0 a<1=0 Z=1 S=0: 1
+ q>0=0 twolayer=0 a<1=1 Z=0 S=0: 13
+ q>0=0 twolayer=0 a<1=1 Z=0 S=1: 162
+ q>0=0 twolayer=0 a<1=1 Z=1 S=0: 1
+ q>0=0 twolayer=1 a<1=0 Z=0 S=0: 1
+ q>0=0 twolayer=1 a<1=0 Z=0 S=1: 96
+ q>0=0 twolayer=1 a<1=1 Z=0 S=0: 1
+ q>0=0 twolayer=1 a<1=1 Z=0 S=1: 61
+ q>0=1 twolayer=0 a<1=0 Z=0 S=0: 316
+ q>0=1 twolayer=0 a<1=0 Z=0 S=1: 3947
+ q>0=1 twolayer=0 a<1=1 Z=0 S=0: 4
+ q>0=1 twolayer=0 a<1=1 Z=0 S=1: 210
+ q>0=1 twolayer=1 a<1=0 Z=0 S=1: 688
+ q>0=1 twolayer=1 a<1=0 Z=1 S=0: 1
+ q>0=1 twolayer=1 a<1=1 Z=0 S=1: 91
+ q>0=1 twolayer=1 a<1=1 Z=1 S=0: 1
+integer cycles with a zero:
+  q=-1 n0=17 S=11 K=7 win=(3, 2) twolayer=0 a<1=0 #zeros=2 S=0
+  q=-1 n0=17 S=11 K=7 win=(8, 5) twolayer=0 a<1=1 #zeros=2 S=0
+  q=1 n0=1 S=2 K=1 win=(1, 1) twolayer=1 a<1=0 #zeros=1 S=0
+  q=1 n0=1 S=2 K=1 win=(1, 0) twolayer=1 a<1=1 #zeros=1 S=0
+counterexamples (q>0, twolayer, a<1, no Z, no S):

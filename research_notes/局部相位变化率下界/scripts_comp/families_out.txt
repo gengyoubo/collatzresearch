@@ -1,0 +1,42 @@
+== 3x+1, D<0 (negative cycles = 3x-1 cycles)  (m=3, d=1, S<=18) {'words': 4253, 'HH=0': 3, 'integer': 3, 'E<2m/10': 1073, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 1 S=1 K=1 D=-1 Lam=-0.4055 W=0.000 E=0.0098 err=0.0096 HH=0 V=0.000e+00 |b|^2=0.000e+00 min x=-1  rounding recovers x: True
+   integer cycle: 011 S=3 K=2 D=-1 Lam=-0.1178 W=0.667 E=0.0090 err=0.0067 HH=0 V=3.129e-05 |b|^2=3.129e-05 min x=-5  rounding recovers x: True
+   integer cycle: 00011110111 S=11 K=7 D=-139 Lam=-0.0657 W=1.909 E=0.0374 err=0.0237 HH=0 V=6.077e-06 |b|^2=6.077e-06 min x=-17  rounding recovers x: True
+== 5x+1, D>0  (m=5, d=1, S<=18) {'words': 8405, 'HH=0': 3, 'integer': 3, 'E<2m/10': 1642, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 00011 S=5 K=2 D=7 Lam=+0.2469 W=1.200 E=0.0320 err=0.0216 HH=0 V=4.084e-05 |b|^2=4.084e-05 min x=1  rounding recovers x: True
+   integer cycle: 0000111 S=7 K=3 D=3 Lam=+0.0237 W=1.714 E=0.0073 err=0.0056 HH=0 V=3.478e-07 |b|^2=3.478e-07 min x=13  rounding recovers x: True
+   integer cycle: 0010011 S=7 K=3 D=3 Lam=+0.0237 W=1.143 E=0.0038 err=0.0019 HH=0 V=2.262e-07 |b|^2=2.262e-07 min x=17  rounding recovers x: True
+== 5x+1, D<0  (m=5, d=1, S<=18) {'words': 22636, 'HH=0': 1, 'integer': 1, 'E<2m/10': 3158, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 01 S=2 K=1 D=-1 Lam=-0.2231 W=0.500 E=0.0067 err=0.0062 HH=0 V=6.682e-05 |b|^2=6.682e-05 min x=-1  rounding recovers x: True
+== 3x+5, D>0  (m=3, d=5, S<=18) {'words': 26788, 'HH=0': 4, 'integer': 4, 'E<2m/10': 396, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 01 S=2 K=1 D=1 Lam=+0.2877 W=0.500 E=0.0575 err=0.0517 HH=0 V=6.490e-03 |b|^2=6.490e-03 min x=5  rounding recovers x: True
+   integer cycle: 001 S=3 K=1 D=5 Lam=+0.9808 W=0.667 E=0.3133 err=0.1563 HH=0 V=4.263e-02 |b|^2=4.263e-02 min x=1  rounding recovers x: True
+   integer cycle: 00111 S=5 K=3 D=5 Lam=+0.1699 W=1.200 E=0.1444 err=0.1073 HH=0 V=1.420e-03 |b|^2=1.420e-03 min x=19  rounding recovers x: True
+   integer cycle: 01011 S=5 K=3 D=5 Lam=+0.1699 W=0.800 E=0.1106 err=0.0565 HH=0 V=8.536e-04 |b|^2=8.536e-04 min x=23  rounding recovers x: True
+== 3x+5, D<0  (m=3, d=5, S<=18) {'words': 4253, 'HH=0': 3, 'integer': 3, 'E<2m/10': 86, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 1 S=1 K=1 D=-1 Lam=-0.4055 W=0.000 E=0.0489 err=0.0479 HH=0 V=0.000e+00 |b|^2=0.000e+00 min x=-5  rounding recovers x: True
+   integer cycle: 011 S=3 K=2 D=-1 Lam=-0.1178 W=0.667 E=0.0450 err=0.0336 HH=0 V=7.822e-04 |b|^2=7.822e-04 min x=-25  rounding recovers x: True
+   integer cycle: 00011110111 S=11 K=7 D=-139 Lam=-0.0657 W=1.909 E=0.1871 err=0.1185 HH=0 V=1.519e-04 |b|^2=1.519e-04 min x=-85  rounding recovers x: True
+== 3x+7, D>0  (m=3, d=7, S<=18) {'words': 26788, 'HH=0': 2, 'integer': 2, 'E<2m/10': 203, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 01 S=2 K=1 D=1 Lam=+0.2877 W=0.500 E=0.0804 err=0.0724 HH=0 V=1.272e-02 |b|^2=1.272e-02 min x=7  rounding recovers x: True
+   integer cycle: 0011 S=4 K=2 D=7 Lam=+0.5754 W=1.000 E=0.4918 err=0.3164 HH=0 V=3.113e-02 |b|^2=3.113e-02 min x=5  rounding recovers x: True
+== 3x+7, D<0  (m=3, d=7, S<=18) {'words': 4253, 'HH=0': 3, 'integer': 3, 'E<2m/10': 40, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 1 S=1 K=1 D=-1 Lam=-0.4055 W=0.000 E=0.0684 err=0.0671 HH=0 V=0.000e+00 |b|^2=0.000e+00 min x=-7  rounding recovers x: True
+   integer cycle: 011 S=3 K=2 D=-1 Lam=-0.1178 W=0.667 E=0.0630 err=0.0470 HH=0 V=1.533e-03 |b|^2=1.533e-03 min x=-35  rounding recovers x: True
+   integer cycle: 00011110111 S=11 K=7 D=-139 Lam=-0.0657 W=1.909 E=0.2620 err=0.1659 HH=0 V=2.978e-04 |b|^2=2.978e-04 min x=-119  rounding recovers x: True
+== 3x+13, D>0  (m=3, d=13, S<=18) {'words': 26788, 'HH=0': 9, 'integer': 9, 'E<2m/10': 10, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 01 S=2 K=1 D=1 Lam=+0.2877 W=0.500 E=0.1494 err=0.1345 HH=0 V=4.387e-02 |b|^2=4.387e-02 min x=13  rounding recovers x: True
+   integer cycle: 0001 S=4 K=1 D=13 Lam=+1.6740 W=0.750 E=2.1101 err=0.7005 HH=0 V=4.375e-01 |b|^2=4.375e-01 min x=1  rounding recovers x: True
+   integer cycle: 00011111 S=8 K=5 D=13 Lam=+0.0521 W=1.875 E=0.2912 err=0.2259 HH=0 V=9.003e-04 |b|^2=9.003e-04 min x=211  rounding recovers x: True
+   integer cycle: 00101111 S=8 K=5 D=13 Lam=+0.0521 W=1.500 E=0.2352 err=0.1570 HH=0 V=7.161e-04 |b|^2=7.161e-04 min x=259  rounding recovers x: True
+   integer cycle: 00110111 S=8 K=5 D=13 Lam=+0.0521 W=1.250 E=0.1982 err=0.1160 HH=0 V=5.434e-04 |b|^2=5.434e-04 min x=287  rounding recovers x: True
+   integer cycle: 00111011 S=8 K=5 D=13 Lam=+0.0521 W=1.250 E=0.1736 err=0.0979 HH=0 V=5.236e-04 |b|^2=5.236e-04 min x=251  rounding recovers x: True
+   integer cycle: 00111101 S=8 K=5 D=13 Lam=+0.0521 W=1.500 E=0.2071 err=0.1257 HH=0 V=7.114e-04 |b|^2=7.114e-04 min x=227  rounding recovers x: True
+   integer cycle: 01010111 S=8 K=5 D=13 Lam=+0.0521 W=1.125 E=0.1700 err=0.0847 HH=0 V=4.685e-04 |b|^2=4.685e-04 min x=283  rounding recovers x: True
+   integer cycle: 01011011 S=8 K=5 D=13 Lam=+0.0521 W=0.875 E=0.1454 err=0.0666 HH=0 V=3.492e-04 |b|^2=3.492e-04 min x=319  rounding recovers x: True
+== 3x+13, D<0  (m=3, d=13, S<=18) {'words': 4253, 'HH=0': 3, 'integer': 3, 'E<2m/10': 30, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 1 S=1 K=1 D=-1 Lam=-0.4055 W=0.000 E=0.1271 err=0.1246 HH=0 V=0.000e+00 |b|^2=0.000e+00 min x=-13  rounding recovers x: True
+   integer cycle: 011 S=3 K=2 D=-1 Lam=-0.1178 W=0.667 E=0.1170 err=0.0873 HH=0 V=5.288e-03 |b|^2=5.288e-03 min x=-65  rounding recovers x: True
+   integer cycle: 00011110111 S=11 K=7 D=-139 Lam=-0.0657 W=1.909 E=0.4865 err=0.3081 HH=0 V=1.027e-03 |b|^2=1.027e-03 min x=-221  rounding recovers x: True
+== 3x+1, D>0 (reference)  (m=3, d=1, S<=16) {'words': 7551, 'HH=0': 1, 'integer': 1, 'E<2m/10': 998, 'E<2m/10 & (HH=0)!=(int)': 0} HH=0 but non-integer: []
+   integer cycle: 01 S=2 K=1 D=1 Lam=+0.2877 W=0.500 E=0.0115 err=0.0103 HH=0 V=2.596e-04 |b|^2=2.596e-04 min x=1  rounding recovers x: True

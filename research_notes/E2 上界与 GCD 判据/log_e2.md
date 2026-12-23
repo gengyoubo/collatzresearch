@@ -4,6 +4,8 @@
 
 ## 结论
 
+后续见[允许变号时的二阶差下界](signed_lower.md)，其中给出两层条件下的绝对值和下界及零点与负段的联合约束。
+
 **Lean 入口。** [G2LogE2Cycle.lean](../../CollatzLean/G2LogE2Cycle.lean) 的 `Collatz.G2LogE2.no_narrow_cycle` 直接使用项目的 `T` 和 `oddCount`。在项目根目录运行 `lake build CollatzLean.G2LogE2Cycle`。形式化的具体参数结论只需检查 $0\le t<S$ 的带宽，无须假设最小周期。一般定理仍需短移位改变奇偶串。
 
 取含 0、1 的本原循环字，$\beta=R/S\in(1/2,2/3)$，$\Lambda=S\log2-R\log3>0$。定义

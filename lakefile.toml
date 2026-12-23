@@ -1,7 +1,7 @@
 name = "CollatzLean"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["CollatzLean", "IUTj2Lean"]
+defaultTargets = ["CollatzLean"]
 allowNonModules = true  # 关掉 “imports `Mathlib` ... consider adding `module`” 警告
 
 [leanOptions]
@@ -26,7 +26,3 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "CollatzLean"
-
-[[lean_lib]]
-name = "IUTj2Lean"
-srcDir = "IUTj2Lean"

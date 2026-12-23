@@ -85,6 +85,7 @@ import CollatzLean.G2Lambda
 import CollatzLean.G2LambdaGcd
 import CollatzLean.G2Stage
 import CollatzLean.G2Stage4
+import CollatzLean.G2LogE2Cycle
 import CollatzLean.G2TripleDot
 import CollatzLean.G2CutTest
 import CollatzLean.G2EllipseLift

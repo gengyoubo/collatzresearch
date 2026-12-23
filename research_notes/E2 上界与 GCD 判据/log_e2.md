@@ -4,6 +4,8 @@
 
 ## 结论
 
+**Lean 入口。** [G2LogE2Cycle.lean](../../CollatzLean/G2LogE2Cycle.lean) 的 `Collatz.G2LogE2.no_narrow_cycle` 直接使用项目的 `T` 和 `oddCount`。在项目根目录运行 `lake build CollatzLean.G2LogE2Cycle`。形式化的具体参数结论只需检查 $0\le t<S$ 的带宽，无须假设最小周期。一般定理仍需短移位改变奇偶串。
+
 取含 0、1 的本原循环字，$\beta=R/S\in(1/2,2/3)$，$\Lambda=S\log2-R\log3>0$。定义
 $$h_t=\sum_{j=0}^{t-1}w_j-\beta t,\qquad W=\max h_t-\min h_t.$$
 $W$ 是全宽。取 $1\le p<S,\ q'\ge0$，令
@@ -106,6 +108,24 @@ $$\left|\sum_t z_t/x_t\right|\ge\frac{15}{23}e^{-\Lambda-2|\ell|}\sum_t1/x_t
 与第 1 节上界矛盾。证毕。
 
 ## 5. 复核与边界
+
+### Lean 证明对应关系
+
+以下定理除最终轨道入口外均在 `Collatz.G2LogE2.Orbit` 下。
+
+| 证明内容 | 文件和定理 |
+|---|---|
+| 归一化二阶差、周期抵消、平方上界、倒数和 | [G2LogE2](../../CollatzLean/G2LogE2.lean) 的 `sum_identity`、`sum_upper`、`reciprocal` |
+| 短补伙伴的有理数区间证书 | [G2LogE2Cert](../../CollatzLean/G2LogE2Cert.lean) 的 `short_cert` |
+| 三步内遇到临界点、全周期串接 | [G2LogE2Band](../../CollatzLean/G2LogE2Band.lean) 的 `three` 和 [G2LogE2Chain](../../CollatzLean/G2LogE2Chain.lean) 的 `no_chain` |
+| 仿射坐标与局部下界 | [G2LogE2Affine](../../CollatzLean/G2LogE2Affine.lean) 的 `z_slide`、`table_cost` |
+| 短块分类与有限表 | [G2LogE2Rows](../../CollatzLean/G2LogE2Rows.lean) 的 `three_count` 和 [G2LogE2Table](../../CollatzLean/G2LogE2Table.lean) 的 `checks` |
+| 零点、符号与一般排除 | [G2LogE2Narrow](../../CollatzLean/G2LogE2Narrow.lean) 的 `transfer`、`nonzero`、`narrow_capture` |
+| 指定参数的捕获证书 | [G2LogE2Hit](../../CollatzLean/G2LogE2Hit.lean) 的 `short_hit`、`short_not_integer` |
+
+Lean 直接证明存在临界点，其非零整数 $z=d\widetilde D_2$ 的每个与 6 互素的正因子均小于 $d$。取公共分母 $d=D$，即得到 $F(Z_2)<D$ 的见证。取 $d=1$，因子 1 立即给出矛盾。有限表采用更简单的下界 $1+[U_0[0]=U_2[0]]$，直接核验统一常数 $15/23$，不依赖 Python 输出。数值部分证明 $S(e^U-1)^2<0.65\cdot4\Lambda$ 和 $0.65\le(15/23)e^{-\Lambda-2|\ell|}$，已足够推出结论。
+
+### Python 独立复核
 
 在本目录运行 `python -B verify_log_e2.py`。对数由 $\log x=2\operatorname{atanh}((x-1)/(x+1))$ 的前 60 项和几何尾界夹住，指数用 $e^U\le1/(1-U)$ 与 $e^{-x}\ge1-x$。浮点数只用于展示。脚本核验有限表及数值条件，没有枚举巨大候选类。
 

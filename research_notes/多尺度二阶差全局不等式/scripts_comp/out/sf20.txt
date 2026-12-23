@@ -1,0 +1,69 @@
+C:\Users\gengy\AppData\Local\Temp\claude\s\498294021290\scratchpad\multiscale_comp\signfield.py:87: RuntimeWarning: Mean of empty slice
+  jac = np.nanmean([r['jac'] for r in rs]); cond = np.nanmean([r['cond'] for r in rs])
+111011 words, 60.2s
+== all primitive necklaces 2<=S<=20
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D<0 | 16099 | 286733 | 0.7697 | 0.0000 | 1.000 | 0.4469 | 0.2190 | 7.7542 | 0.0000 | -7.4954 | 258079 | 261270 | 25461 | 0.679 | 0.795
+D>0,25<Q<=1000 | 424 | 5094 | 0.3526 | 0.0000 | 0.800 | 0.5270 | 0.8157 | 0.2053 | 0.0000 | 0.7161 | 2026 | 5013 | 21 | 0.365 | 0.394
+D>0,Q<=25 | 20 | 135 | 0.2644 | 0.0051 | 0.643 | 0.5085 | 0.7382 | 0.1162 | 0.0296 | 1.5967 | 32 | 120 | 1 | 0.431 | 0.255
+D>0,Q=1 | 1 | 5 | 0.0000 | 0.7000 | 0.000 | 0.3000 | 1.0000 | 0.0000 | 1.2444 | 0.2222 | 0 | 0 | 0 | nan | nan
+D>0,Q>1000 | 94467 | 1691994 | 0.3973 | 0.0000 | 0.900 | 0.5288 | 0.8628 | 0.2877 | 0.0000 | 0.1437 | 794040 | 1689367 | 1855 | 0.366 | 0.459
+  p->2p transfer: cells=37711864, violations of exact sign implication=0, mixed-sign triples=29604802 -> outcome (-,0,+) = (11016928, 696974, 17890900)
+== S=18 only
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D<0 | 1724 | 29308 | 0.7087 | 0.0000 | 1.000 | 0.4434 | 0.1536 | 0.7990 | 0.0000 | -0.4930 | 22684 | 29303 | 5 | 0.604 | 0.743
+D>0,25<Q<=1000 | 21 | 357 | 0.4169 | 0.0000 | 0.667 | 0.5308 | 0.8804 | 0.2748 | 0.0000 | 0.0539 | 168 | 351 | 6 | 0.374 | 0.468
+D>0,Q>1000 | 12787 | 217379 | 0.3839 | 0.0000 | 0.889 | 0.5283 | 0.8491 | 0.2640 | 0.0000 | 0.2346 | 93426 | 217146 | 215 | 0.355 | 0.446
+  p->2p transfer: cells=4446792, violations of exact sign implication=0, mixed-sign triples=3490687 -> outcome (-,0,+) = (1277638, 130536, 2082513)
+== S=19 only
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D<0 | 4957 | 89226 | 0.8392 | 0.0000 | 1.000 | 0.4485 | 0.2911 | 22.4050 | 0.0000 | -22.2220 | 82505 | 64058 | 25168 | 0.779 | 0.856
+D>0,25<Q<=1000 | 5 | 90 | 0.4187 | 0.0000 | 0.526 | 0.5123 | 0.8995 | 0.2321 | 0.0000 | -0.0424 | 62 | 90 | 0 | 0.411 | 0.514
+D>0,Q>1000 | 22632 | 407376 | 0.4084 | 0.0000 | 0.895 | 0.5293 | 0.8737 | 0.2939 | 0.0000 | 0.0649 | 203295 | 407056 | 320 | 0.376 | 0.467
+  p->2p transfer: cells=9437148, violations of exact sign implication=0, mixed-sign triples=7193560 -> outcome (-,0,+) = (2704284, 0, 4489276)
+== S=20 only
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D<0 | 6890 | 130910 | 0.7416 | 0.0000 | 1.000 | 0.4484 | 0.1920 | 1.2037 | 0.0000 | -0.8959 | 119590 | 130828 | 82 | 0.634 | 0.772
+D>0,25<Q<=1000 | 27 | 513 | 0.4244 | 0.0000 | 0.650 | 0.5355 | 0.8838 | 0.3375 | 0.0000 | 0.0379 | 291 | 503 | 10 | 0.384 | 0.498
+D>0,Q>1000 | 45460 | 863740 | 0.3969 | 0.0000 | 0.900 | 0.5289 | 0.8627 | 0.3024 | 0.0000 | 0.1293 | 405253 | 862516 | 1224 | 0.362 | 0.463
+  p->2p transfer: cells=19903260, violations of exact sign implication=0, mixed-sign triples=15891203 -> outcome (-,0,+) = (5893774, 523260, 9474169)
+== -1 (S=1, D=-1, Q=1)
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D<0 | 1 | 2 | 0.0000 | 1.0000 | 0.000 | 0.0000 | 0.0000 | 0.0000 | 2.0000 | 0.0000 | 0 | 0 | 0 | nan | nan
+  p->2p transfer: cells=2, violations of exact sign implication=0, mixed-sign triples=0 -> outcome (-,0,+) = (0, 0, 0)
+== -5 (S=3, D=-1, Q=1)
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D<0 | 1 | 8 | 0.7500 | 0.2500 | 1.000 | 0.2500 | 0.3333 | 0.7339 | 0.5000 | -0.7339 | 6 | 0 | 6 | 0.600 | 0.667
+  p->2p transfer: cells=24, violations of exact sign implication=0, mixed-sign triples=0 -> outcome (-,0,+) = (0, 0, 0)
+== -17 (S=11, D=-139, Q=1)
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D<0 | 1 | 10 | 0.9091 | 0.0545 | 1.000 | 0.4000 | 0.3400 | 5.1876 | 0.0751 | -5.1463 | 10 | 0 | 10 | 0.861 | 0.901
+  p->2p transfer: cells=110, violations of exact sign implication=0, mixed-sign triples=12 -> outcome (-,0,+) = (10, 2, 0)
+== 3x+5:1 (S=3, D=5, Q=5)
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D>0,Q<=25 | 1 | 8 | 0.2500 | 0.2500 | 0.333 | 0.2500 | 1.0000 | 0.1071 | 0.5000 | 0.0179 | 3 | 6 | 0 | 0.400 | 0.000
+  p->2p transfer: cells=24, violations of exact sign implication=0, mixed-sign triples=18 -> outcome (-,0,+) = (6, 0, 12)
+== 3x+5:19 (S=5, D=5, Q=5)
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D>0,Q<=25 | 1 | 4 | 0.2000 | 0.0000 | 0.400 | 0.5000 | 0.6667 | 0.0650 | 0.0000 | 0.9113 | 0 | 4 | 0 | 0.333 | 0.000
+  p->2p transfer: cells=20, violations of exact sign implication=0, mixed-sign triples=10 -> outcome (-,0,+) = (0, 0, 10)
+== 3x+5:23 (S=5, D=5, Q=5)
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D>0,Q<=25 | 1 | 4 | 0.1000 | 0.0000 | 0.200 | 0.5000 | 0.6000 | 0.0126 | 0.0000 | 0.9186 | 0 | 4 | 0 | 0.333 | 0.000
+  p->2p transfer: cells=20, violations of exact sign implication=0, mixed-sign triples=6 -> outcome (-,0,+) = (0, 0, 6)
+== 3x+5:187 (S=27, D=5077565, Q=5)
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D>0,Q<=25 | 1 | 26 | 0.0598 | 0.0000 | 0.407 | 0.5128 | 0.5405 | 0.1095 | 0.0000 | 20.1512 | 0 | 12 | 0 | 0.058 | 0.075
+  p->2p transfer: cells=702, violations of exact sign implication=0, mixed-sign triples=106 -> outcome (-,0,+) = (22, 0, 84)
+== 3x+5:347 (S=27, D=5077565, Q=5)
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D>0,Q<=25 | 1 | 26 | 0.0684 | 0.0000 | 0.481 | 0.5385 | 0.5259 | 0.0738 | 0.0000 | 20.1750 | 0 | 12 | 0 | 0.062 | 0.146
+  p->2p transfer: cells=702, violations of exact sign implication=0, mixed-sign triples=108 -> outcome (-,0,+) = (22, 0, 86)
+== 3x+1:1 (S=2, D=1, Q=1)
+group | words | (word,p) cells | negI frac | zeroI frac | maxrun/S (max) | negU frac | sign(I)=sign(D2U) | N/T mean | Z/T mean | sum g/T mean | sum g<0 cells | captured cells | uncaptured&has neg | jaccard | P(neg p+q|neg p,q)
+D>0,Q=1 | 1 | 5 | 0.0000 | 0.7000 | 0.000 | 0.3000 | 1.0000 | 0.0000 | 1.2444 | 0.2222 | 0 | 0 | 0 | nan | nan
+  p->2p transfer: cells=10, violations of exact sign implication=0, mixed-sign triples=0 -> outcome (-,0,+) = (0, 0, 0)
+
+real	1m4.392s
+user	0m0.015s
+sys	0m0.015s

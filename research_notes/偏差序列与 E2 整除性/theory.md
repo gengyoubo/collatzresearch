@@ -1,5 +1,7 @@
 # 偏差序列 $h_j$ 与 E2 整除性 $(2^p-3^r)^2\mid C_p(w)$：理论与小范围穷举
 
+后续研究见[错位 E2 窗口的联合算术与长重叠刚性](joint_e2.md)，对应 Q3、Q5 的开放问题。
+
 标签：【证】纸笔证明；【算】精确计算（注明范围）；【启】启发式；【猜】猜想。脚本都在 scratch 目录 `C:\Users\gengy\AppData\Local\Temp\claude\s\498294021290\scratchpad\hdiv_theory\`（`verify.py`、`theta.py`、`sq.py`、`checks2.py`、`enum.py`、`detail.py`、`big.py`、`equi.py`，均以 `python -I` 运行，每个少于 5 分钟）。
 
 **记号。** 窗口 $(p,r)$，字 $W=U_0U_1$，长 $2p$。$s_0<s_1<\dots<s_{N-1}$ 是 $W$ 中 1 的位置（从 0 起），$N_0,N_1$ 是两半的 1 的个数。$P=P_p=2^p-3^r$，$B_p=P^2$，$u=2^p3^{-r}=2^{\delta}$，$\delta=p-r\log_23$。偏差序列采用用户的定义 $h_j=s_j-\lfloor j\log_23+\beta\rfloor$，与项目中 $c=\sum2^{s_j}3^{R-1-j}$ 的 $s_j$ 记号一致（[G2-GCD.md](../../G2-GCD.md)，[奇偶串的算术不变量/computation_invariants.md](../奇偶串的算术不变量/computation_invariants.md) 问题 3 里的 $k_j=s_j-s_j^{\rm Chr}$ 是同一个对象）。证明里更方便的是窗口自身的斜率 $p/r$：$h^{(p/r)}_j=s_j-\lfloor jp/r+\beta\rfloor$，以及整数"高度" $e_j=rs_j-pj$（格点 $(s_j,j)$ 到方向 $(p,r)$ 直线的带符号距离乘以常数）。两种 $h$ 只差一个固定的修正序列 $\lfloor jp/r+\beta\rfloor-\lfloor j\log_23+\beta\rfloor$。$j<2r$ 时 $|j\delta/r|\le2|\delta|$，所以 $|\delta|<1/2$ 时修正取值在 $\{0,\operatorname{sgn}\delta\}$ 中。

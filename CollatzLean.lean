@@ -114,3 +114,6 @@ import CollatzLean.G9Width
 import CollatzLean.G10
 import CollatzLean.G9_3
 import CollatzLean.G9_4
+import CollatzLean.ZeroDichotomy
+import CollatzLean.TwoLayerTable
+import CollatzLean.SecondDiffStep

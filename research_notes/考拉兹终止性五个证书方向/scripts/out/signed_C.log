@@ -1,0 +1,27 @@
+C:\Users/gengy/AppData/Local/Temp/claude/s/648587965014/scratchpad/yah/repo/prover\natural.py:138: SyntaxWarning: "\c" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\c"? A raw string is also an option.
+  return '\cdot' if x == 0 else f'{x:{l}d}'
+C:\Users/gengy/AppData/Local/Temp/claude/s/648587965014/scratchpad/yah/repo/prover\decoder.py:85: SyntaxWarning: "\g" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\g"? A raw string is also an option.
+  print('>' if interp[r][2] else '\gtrsim', end='\n', file=file)
+C:\Users/gengy/AppData/Local/Temp/claude/s/648587965014/scratchpad/yah/repo/prover\arctic.py:170: SyntaxWarning: "\c" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\c"? A raw string is also an option.
+  return '\cdot' if x == 0 else f'{(x - self.negwidth - 1):{l}d}'
+C:\Users/gengy/AppData/Local/Temp/claude/s/648587965014/scratchpad/yah/repo/prover\tropical.py:160: SyntaxWarning: "\c" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\c"? A raw string is also an option.
+  return '\cdot' if x == self.width else f'{x:{l}d}'
+=== Part C: SAT search with YAH encoder + pysat ===
+T   rev=False dp=False natural dim=1 values<8 neg=0: UNSAT  (571 vars, 0.0s)
+T   rev=False dp=False natural dim=2 values<5 neg=0: UNSAT  (1939 vars, 0.2s)
+T   rev=False dp=False natural dim=3 values<4 neg=0: UNSAT  (4421 vars, 6.2s)
+T   rev=True  dp=False natural dim=1 values<8 neg=0: UNSAT  (592 vars, 0.0s)
+T   rev=True  dp=False natural dim=2 values<5 neg=0: UNSAT  (2019 vars, 0.2s)
+T   rev=True  dp=False natural dim=3 values<4 neg=0: UNSAT  (4610 vars, 6.6s)
+Tp  rev=False dp=False natural dim=1 values<8 neg=0: UNSAT  (571 vars, 0.0s)
+Tp  rev=False dp=False natural dim=2 values<5 neg=0: UNSAT  (1939 vars, 0.2s)
+Tp  rev=False dp=False natural dim=3 values<4 neg=0: UNSAT  (4421 vars, 6.5s)
+Tp  rev=True  dp=False natural dim=1 values<8 neg=0: UNSAT  (592 vars, 0.0s)
+Tp  rev=True  dp=False natural dim=2 values<5 neg=0: UNSAT  (2019 vars, 0.4s)
+Tp  rev=True  dp=False natural dim=3 values<4 neg=0: UNSAT  (4610 vars, 8.5s)
+T   rev=False dp=True  arctic  dim=1 values<6 neg=2: SAT  (669 vars, 0.0s)
+T   rev=True  dp=True  arctic  dim=1 values<6 neg=2: SAT  (599 vars, 0.0s)
+T   rev=False dp=True  arctic  dim=2 values<4 neg=2: UNSAT  (2414 vars, 0.1s)
+T   rev=True  dp=True  arctic  dim=2 values<4 neg=2: UNSAT  (2127 vars, 0.1s)
+T   rev=False dp=True  arctic  dim=3 values<3 neg=1: UNSAT  (4916 vars, 0.1s)
+T   rev=True  dp=True  arctic  dim=3 values<3 neg=1: UNSAT  (4305 vars, 0.1s)

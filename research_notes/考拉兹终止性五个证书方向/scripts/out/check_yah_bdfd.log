@@ -1,0 +1,11 @@
+T minus ad->: N3:bd>=fd=False,gd>=fd=False,bd>=gd=True
+T minus bd->: N1:bd>=fd=False,gd>=fd=True,bd>=gd=False
+T minus ae->: N4:bd>=fd=False,gd>=fd=False,bd>=gd=True | N4:bd>=fd=False,gd>=fd=False,bd>=gd=True | N4:bd>=fd=True,gd>=fd=True,bd>=gd=True
+T minus af->: N1:bd>=fd=True,gd>=fd=True,bd>=gd=True | N1:bd>=fd=True,gd>=fd=True,bd>=gd=True | N1:bd>=fd=True,gd>=fd=True,bd>=gd=True
+T minus ag->: N1:bd>=fd=False,gd>=fd=False,bd>=gd=True | N1:bd>=fd=True,gd>=fd=True,bd>=gd=True
+T minus be->: A3:bd>=fd=False,gd>=fd=False,bd>=gd=True | A3:bd>=fd=False,gd>=fd=False,bd>=gd=True | A3:bd>=fd=False,gd>=fd=False,bd>=gd=True
+T minus bf->: A4:bd>=fd=False,gd>=fd=False,bd>=gd=True | A4:bd>=fd=False,gd>=fd=False,bd>=gd=True | A4:bd>=fd=True,gd>=fd=True,bd>=gd=True
+T minus bg->: A2:bd>=fd=False,gd>=fd=False,bd>=gd=True | A2:bd>=fd=True,gd>=fd=True,bd>=gd=True | A2:bd>=fd=False,gd>=fd=False,bd>=gd=True
+T minus ce->: N2:bd>=fd=True,gd>=fd=True,bd>=gd=True | N2:bd>=fd=True,gd>=fd=True,bd>=gd=True
+T minus cf->: N3:bd>=fd=False,gd>=fd=False,bd>=gd=True | N3:bd>=fd=True,gd>=fd=True,bd>=gd=True
+T minus cg->: A4:bd>=fd=False,gd>=fd=False,bd>=gd=True | A4:bd>=fd=False,gd>=fd=False,bd>=gd=True

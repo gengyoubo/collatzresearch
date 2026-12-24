@@ -1,0 +1,44 @@
+Exception in thread Thread-15:
+Exception in thread Thread-16:
+Exception in thread Thread-17:
+Traceback (most recent call last):
+  File "C:\Users\gengy\scoop\apps\python\current\Lib\threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+Traceback (most recent call last):
+  File "C:\Users\gengy\scoop\apps\python\current\Lib\threading.py", line 1385, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gengy\scoop\apps\python\current\Lib\threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\gengy\AppData\Local\Temp\claude\s\648587965014\scratchpad\yah\venv\Lib\site-packages\pysat\solvers.py", line 2430, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+  File "C:\Users\gengy\scoop\apps\python\current\Lib\threading.py", line 1385, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+Exception in thread Thread-18:
+  File "C:\Users\gengy\AppData\Local\Temp\claude\s\648587965014\scratchpad\yah\venv\Lib\site-packages\pysat\solvers.py", line 2430, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+  File "C:\Users\gengy\scoop\apps\python\current\Lib\threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\gengy\scoop\apps\python\current\Lib\threading.py", line 1385, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gengy\AppData\Local\Temp\claude\s\648587965014\scratchpad\yah\venv\Lib\site-packages\pysat\solvers.py", line 2430, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "C:\Users\gengy\scoop\apps\python\current\Lib\threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\gengy\scoop\apps\python\current\Lib\threading.py", line 1385, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gengy\AppData\Local\Temp\claude\s\648587965014\scratchpad\yah\venv\Lib\site-packages\pysat\solvers.py", line 2430, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.

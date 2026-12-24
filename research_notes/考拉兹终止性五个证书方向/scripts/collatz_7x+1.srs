@@ -1,0 +1,26 @@
+(VAR)
+(RULES
+  a d -> d
+  b d -> i d
+  a e -> e a
+  a f -> e b
+  a g -> f a
+  a h -> f b
+  a i -> g a
+  a j -> g b
+  a k -> h a
+  b e -> h b
+  b f -> i a
+  b g -> i b
+  b h -> j a
+  b i -> j b
+  b j -> k a
+  b k -> k b
+  c e -> c b b
+  c f -> c a a a
+  c g -> c a a b
+  c h -> c a b a
+  c i -> c a b b
+  c j -> c b a a
+  c k -> c b a b
+)

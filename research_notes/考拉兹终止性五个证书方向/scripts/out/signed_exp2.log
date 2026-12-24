@@ -1,0 +1,81 @@
+--- rev=False: DP system ---
+  a# e |-> a#
+  a# f |-> b#
+  a# g |-> a#
+  b# e |-> b#
+  b# f |-> a#
+  b# g |-> b#
+  c# e |-> c# b
+  c# e |-> b#
+  c# f |-> c# a a
+  c# f |-> a# a
+  c# f |-> a#
+  c# g |-> c# a b
+  c# g |-> a# b
+  c# g |-> b#
+  a d ->= d
+  b d ->= g d
+  a e ->= e a
+  a f ->= e b
+  a g ->= f a
+  b e ->= f b
+  b f ->= g a
+  b g ->= g b
+  c e ->= c b
+  c f ->= c a a
+  c g ->= c a b
+  arctic dim1: removes ['c# e |-> b#', 'c# f |-> a# a', 'c# f |-> a#', 'c# g |-> a# b', 'c# g |-> b#']
+  arctic dim1: removes ['b# g |-> b#']
+  arctic dim1: removes ['b# e |-> b#']
+  arctic dim1: removes ['a# f |-> b#', 'a# g |-> a#']
+  arctic dim1: removes ['b# f |-> a#']
+  arctic dim1: removes ['a# e |-> a#']
+  arctic dim1: UNSAT; remaining strict: ['c# e |-> c# b', 'c# f |-> c# a a', 'c# g |-> c# a b']
+  arctic dim2: removes ['c# e |-> b#', 'c# f |-> a# a', 'c# f |-> a#', 'c# g |-> a# b', 'c# g |-> b#']
+  arctic dim2: removes ['a# f |-> b#']
+  arctic dim2: removes ['b# f |-> a#']
+  arctic dim2: removes ['b# g |-> b#']
+  arctic dim2: removes ['a# e |-> a#', 'a# g |-> a#']
+  arctic dim2: removes ['b# e |-> b#']
+  arctic dim2: UNSAT; remaining strict: ['c# e |-> c# b', 'c# f |-> c# a a', 'c# g |-> c# a b']
+--- rev=True: DP system ---
+  d# a |-> d#
+  d# b |-> d# g
+  d# b |-> g#
+  e# a |-> e#
+  f# a |-> e#
+  g# a |-> f#
+  e# b |-> f#
+  f# b |-> g#
+  g# b |-> g#
+  d a ->= d
+  d b ->= d g
+  e a ->= a e
+  f a ->= b e
+  g a ->= a f
+  e b ->= b f
+  f b ->= a g
+  g b ->= b g
+  e c ->= b c
+  f c ->= a a c
+  g c ->= b a c
+  arctic dim1: removes ['d# b |-> g#']
+  arctic dim1: UNSAT; remaining strict: ['d# a |-> d#', 'd# b |-> d# g', 'e# a |-> e#', 'f# a |-> e#', 'g# a |-> f#', 'e# b |-> f#', 'f# b |-> g#', 'g# b |-> g#']
+  arctic dim2: removes ['d# b |-> g#']
+  arctic dim2: removes ['g# a |-> f#']
+  arctic dim2: removes ['f# b |-> g#']
+  arctic dim2: removes ['f# a |-> e#']
+  arctic dim2: removes ['e# b |-> f#']
+  arctic dim2: UNSAT; remaining strict: ['d# a |-> d#', 'd# b |-> d# g', 'e# a |-> e#', 'g# b |-> g#']
+--- T' minus one rule: still looping? ---
+  T' \ {ad->d}: no loop from these starts
+  T' \ {bd->fd}: no loop from these starts
+  T' \ {ae->ea}: LOOPS
+  T' \ {af->eb}: no loop from these starts
+  T' \ {ag->fa}: LOOPS
+  T' \ {be->fb}: LOOPS
+  T' \ {bf->ga}: no loop from these starts
+  T' \ {bg->gb}: LOOPS
+  T' \ {ce->cb}: no loop from these starts
+  T' \ {cf->caa}: LOOPS
+  T' \ {cg->cab}: no loop from these starts

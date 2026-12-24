@@ -1,0 +1,5 @@
+{"problem": "collatz-T-02", "params": "natural d=1 rw=2", "changed": [], "chains": 4, "capped": false, "time": 0.01, "stats": {"transfers@1rounds": 4}, "Pprime_loop": null, "Pprime_same_params": "QED"}
+{"problem": "collatz-T-05", "params": "natural d=1 rw=2", "changed": ["bd ->= gd   =>   bd ->= fd"], "chains": 12, "capped": false, "time": 0.01, "stats": {"fails_on_Pprime@2rounds": 12}, "Pprime_loop": ["cgad", "cabad"]}
+{"problem": "collatz-T-04", "params": "natural d=1 rw=3", "changed": ["bd ->= gd   =>   bd ->= fd"], "chains": 200000, "capped": true, "time": 163.01, "stats": {"transfers@3rounds": 200000}, "Pprime_loop": null, "Pprime_same_params": "QED"}
+{"problem": "collatz-T-05", "params": "natural d=1 rw=3", "changed": ["bd ->= gd   =>   bd ->= fd"], "chains": 3498, "capped": false, "time": 1.53, "stats": {"fails_on_Pprime@2rounds": 3498}, "Pprime_loop": ["cgad", "cabad"]}
+{"problem": "collatz-T-04", "params": "natural d=1 rw=4", "changed": ["bd ->= gd   =>   bd ->= fd"], "chains": 200000, "capped": true, "time": 200.64, "stats": {"transfers@3rounds": 200000}, "Pprime_loop": null, "Pprime_same_params": "QED"}

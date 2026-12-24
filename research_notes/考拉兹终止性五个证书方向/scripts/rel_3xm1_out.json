@@ -1,0 +1,618 @@
+[
+ {
+  "problem": "collatz-C-0mod4",
+  "strict": [
+   "bad->|bd",
+   "bd->|gad"
+  ],
+  "kind": [
+   "C"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-C-2mod4",
+  "strict": [
+   "aad->|ad",
+   "bd->|gad"
+  ],
+  "kind": [
+   "C"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-C-2mod8",
+  "strict": [
+   "aaad->|aad",
+   "baad->|bad",
+   "bbad->|bbd",
+   "bd->|gad"
+  ],
+  "kind": [
+   "C"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-C-4mod8",
+  "strict": [
+   "aaad->|aad",
+   "abad->|abd",
+   "bbad->|bbd",
+   "bd->|gad"
+  ],
+  "kind": [
+   "C"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-C-6mod8-2",
+  "strict": [
+   "abad->|abd",
+   "baad->|bad",
+   "bd->|gad"
+  ],
+  "kind": [
+   "C"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-C-6mod8",
+  "strict": [
+   "aaad->|aad",
+   "abad->|abd",
+   "baad->|bad",
+   "bd->|gad"
+  ],
+  "kind": [
+   "C"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-S-3mod4",
+  "strict": [
+   "aad->|ed",
+   "bad->|d"
+  ],
+  "kind": "S",
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": []
+ },
+ {
+  "problem": "collatz-T-01",
+  "strict": [
+   "ce|->cb",
+   "cf|->caa",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": null,
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-02",
+  "strict": [
+   "ce|->cb",
+   "cf|->caa",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": null,
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-03",
+  "strict": [
+   "ce|->cb",
+   "cf|->caa",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": "cgad",
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-04",
+  "strict": [
+   "ce|->cb",
+   "cf|->caa",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": null,
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-05",
+  "strict": [
+   "ce|->cb",
+   "cf|->caa",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": "cgad",
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-06",
+  "strict": [
+   "ce|->cb",
+   "cf|->caa",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": "cgad",
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-07",
+  "strict": [
+   "ce|->cb",
+   "cf|->caa",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": null,
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-08",
+  "strict": [
+   "ce|->cb",
+   "cf|->caa",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": "cgad",
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-09",
+  "strict": [
+   "cf|->caa",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": null,
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-10",
+  "strict": [
+   "ce|->cb",
+   "cg|->cab"
+  ],
+  "minus1_loop_witness": "cgad",
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-11",
+  "strict": [
+   "ce|->cb",
+   "cf|->caa"
+  ],
+  "minus1_loop_witness": null,
+  "minus1_nodes": 173,
+  "plus1_loop_witness": null
+ },
+ {
+  "problem": "collatz-T-1mod4",
+  "strict": [
+   "ad->|d",
+   "bbd->|gbd"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-T-1or5mod8",
+  "strict": [
+   "ad->|d",
+   "abbd->|fabd",
+   "bbbd->|gbbd"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-T-1or7mod8",
+  "strict": [
+   "ad->|d",
+   "abbd->|fabd",
+   "babd->|gaad"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-T-3mod4",
+  "strict": [
+   "ad->|d",
+   "abd->|fad"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-T-3mod8-2",
+  "strict": [
+   "ad->|d",
+   "aabd->|ebad",
+   "bbbd->|gbbd"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "collatz-T-3mod8",
+  "strict": [
+   "ad->|d",
+   "aabd->|ebad",
+   "babd->|gaad",
+   "bbbd->|gbbd"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "OPEN-T-1mod8",
+  "strict": [
+   "ad->|d",
+   "abbd->|fabd",
+   "babd->|gaad",
+   "bbbd->|gbbd"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "OPEN-T-5mod8",
+  "strict": [
+   "ad->|d",
+   "aabd->|ebad",
+   "abbd->|fabd",
+   "bbbd->|gbbd"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "OPEN-T-7mod8",
+  "strict": [
+   "ad->|d",
+   "aabd->|ebad",
+   "abbd->|fabd",
+   "babd->|gaad"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "OPEN-T-5or7mod8",
+  "strict": [
+   "ad->|d",
+   "aabd->|ebad",
+   "abbd->|fabd"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": [],
+  "same_cycles": [],
+  "same_susp": []
+ },
+ {
+  "problem": "OPEN-C-0mod8",
+  "strict": [
+   "abad->|abd",
+   "baad->|bad",
+   "bbad->|bbd",
+   "bd->|gad"
+  ],
+  "kind": [
+   "C"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [
+   [
+    5,
+    7,
+    10,
+    14,
+    20
+   ]
+  ],
+  "conj_susp": [],
+  "same_cycles": [
+   [
+    5,
+    7,
+    10,
+    14,
+    20
+   ]
+  ],
+  "same_susp": []
+ },
+ {
+  "problem": "OPEN-collatz-S1",
+  "strict": [
+   "bad->|d",
+   "bd->|gd"
+  ],
+  "kind": "S",
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": []
+ },
+ {
+  "problem": "OPEN-collatz-S2",
+  "strict": [
+   "aad->|ed",
+   "bd->|gd"
+  ],
+  "kind": "S",
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [],
+  "conj_susp": []
+ },
+ {
+  "problem": "FULL-collatz-S",
+  "strict": [
+   "aad->|ed",
+   "bad->|d",
+   "bd->|gd"
+  ],
+  "kind": "S",
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [
+   [
+    17,
+    23,
+    25,
+    37,
+    41,
+    55,
+    61,
+    91
+   ]
+  ],
+  "conj_susp": []
+ },
+ {
+  "problem": "FULL-collatz-T",
+  "strict": [
+   "ad->|d",
+   "bd->|gd"
+  ],
+  "kind": [
+   "T"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [
+   [
+    5,
+    7,
+    10
+   ],
+   [
+    17,
+    25,
+    34,
+    37,
+    41,
+    55,
+    61,
+    68,
+    82,
+    91,
+    136
+   ]
+  ],
+  "conj_susp": [],
+  "same_cycles": [
+   [
+    5,
+    7,
+    10
+   ],
+   [
+    17,
+    25,
+    34,
+    37,
+    41,
+    55,
+    61,
+    68,
+    82,
+    91,
+    136
+   ]
+  ],
+  "same_susp": []
+ },
+ {
+  "problem": "FULL-collatz-C8",
+  "strict": [
+   "aaad->|aad",
+   "abad->|abd",
+   "baad->|bad",
+   "bbad->|bbd",
+   "bd->|gad"
+  ],
+  "kind": [
+   "C"
+  ],
+  "plus1_cycles": [],
+  "plus1_susp": [],
+  "conj_cycles": [
+   [
+    5,
+    7,
+    10,
+    14,
+    20
+   ],
+   [
+    17,
+    25,
+    34,
+    37,
+    41,
+    50,
+    55,
+    61,
+    68,
+    74,
+    82,
+    91,
+    110,
+    122,
+    136,
+    164,
+    182,
+    272
+   ]
+  ],
+  "conj_susp": [],
+  "same_cycles": [
+   [
+    5,
+    7,
+    10,
+    14,
+    20
+   ],
+   [
+    17,
+    25,
+    34,
+    37,
+    41,
+    50,
+    55,
+    61,
+    68,
+    74,
+    82,
+    91,
+    110,
+    122,
+    136,
+    164,
+    182,
+    272
+   ]
+  ],
+  "same_susp": []
+ }
+]

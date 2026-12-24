@@ -1,0 +1,159 @@
+[
+ {
+  "status": "UNSAT",
+  "rounds": 0,
+  "problem": "T-1mod4'same",
+  "params": "natural d=2 rw=4",
+  "strict": [
+   "ad ->| d",
+   "bbd ->| gad"
+  ]
+ },
+ {
+  "status": "UNSAT",
+  "rounds": 1,
+  "problem": "T-1mod4'conj",
+  "params": "natural d=2 rw=4",
+  "strict": [
+   "ad ->| d",
+   "abd ->| ebd"
+  ]
+ },
+ {
+  "status": "QED",
+  "rounds": 2,
+  "problem": "T-1mod4'conj+1",
+  "params": "natural d=3 rw=4",
+  "strict": [
+   "ad ->| d",
+   "abd ->| ebd"
+  ]
+ },
+ {
+  "status": "QED",
+  "rounds": 2,
+  "problem": "T-3mod4'same",
+  "params": "natural d=3 rw=5",
+  "strict": [
+   "ad ->| d",
+   "abd ->| ebd"
+  ]
+ },
+ {
+  "status": "QED",
+  "rounds": 2,
+  "problem": "T-3mod4'conj",
+  "params": "natural d=3 rw=5",
+  "strict": [
+   "ad ->| d",
+   "bbd ->| gad"
+  ]
+ },
+ {
+  "status": "TIMEOUT>60s",
+  "problem": "T-3mod4'conj+1",
+  "params": "natural d=4 rw=5",
+  "strict": [
+   "ad ->| d",
+   "bbd ->| gad"
+  ]
+ },
+ {
+  "status": "TIMEOUT>60s",
+  "problem": "T-3mod8'same",
+  "params": "natural d=3 rw=11",
+  "strict": [
+   "ad ->| d",
+   "aabd ->| eabd",
+   "babd ->| fbbd",
+   "bbbd ->| gbad"
+  ]
+ },
+ {
+  "status": "TIMEOUT>60s",
+  "problem": "T-3mod8'conj",
+  "params": "natural d=3 rw=11",
+  "strict": [
+   "ad ->| d",
+   "aabd ->| eabd",
+   "abbd ->| faad",
+   "bbbd ->| gbad"
+  ]
+ },
+ {
+  "status": "TIMEOUT>60s",
+  "problem": "T-3mod8'conj+1",
+  "params": "natural d=4 rw=11",
+  "strict": [
+   "ad ->| d",
+   "aabd ->| eabd",
+   "abbd ->| faad",
+   "bbbd ->| gbad"
+  ]
+ },
+ {
+  "status": "UNSAT",
+  "rounds": 1,
+  "problem": "T-1or5mod8'same",
+  "params": "natural d=2 rw=4",
+  "strict": [
+   "ad ->| d",
+   "abbd ->| faad",
+   "bbbd ->| gbad"
+  ]
+ },
+ {
+  "status": "UNSAT",
+  "rounds": 2,
+  "problem": "T-1or5mod8'conj",
+  "params": "natural d=2 rw=4",
+  "strict": [
+   "ad ->| d",
+   "aabd ->| eabd",
+   "babd ->| fbbd"
+  ]
+ },
+ {
+  "status": "QED",
+  "rounds": 3,
+  "problem": "T-1or5mod8'conj+1",
+  "params": "natural d=3 rw=4",
+  "strict": [
+   "ad ->| d",
+   "aabd ->| eabd",
+   "babd ->| fbbd"
+  ]
+ },
+ {
+  "status": "QED",
+  "rounds": 3,
+  "problem": "T-1or7mod8'same",
+  "params": "natural d=3 rw=7",
+  "strict": [
+   "ad ->| d",
+   "abbd ->| faad",
+   "babd ->| fbbd"
+  ]
+ },
+ {
+  "status": "QED",
+  "rounds": 3,
+  "problem": "T-1or7mod8'conj",
+  "params": "natural d=3 rw=7",
+  "strict": [
+   "ad ->| d",
+   "abbd ->| faad",
+   "babd ->| fbbd"
+  ]
+ },
+ {
+  "status": "TIMEOUT>60s",
+  "problem": "T-1or7mod8'conj+1",
+  "params": "natural d=4 rw=7",
+  "strict": [
+   "ad ->| d",
+   "abbd ->| faad",
+   "babd ->| fbbd"
+  ]
+ }
+]

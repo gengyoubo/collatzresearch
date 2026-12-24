@@ -151,7 +151,7 @@ theorem mu_lt_two_lam : Real.log 2 < 2 * Real.log (3 / 2) := by
 theorem approx_lam_mu {δ : ℝ} (hδ : 0 < δ) :
     ∃ a b : ℕ, |((a : ℝ) + 1) * Real.log (3 / 2) - ((b : ℝ) + 1) * Real.log 2| < δ := by
   have hμ := mu_pos
-  have hλ := lam_pos
+  have hlam := lam_pos
   have h2 := mu_lt_two_lam
   obtain ⟨n, hn⟩ := exists_nat_gt (Real.log 2 / δ)
   obtain ⟨j, k, hk0, -, hjk⟩ :=
@@ -182,13 +182,13 @@ theorem approx_lam_mu {δ : ℝ} (hδ : 0 < δ) :
     refine div_le_div_of_nonneg_left hμ.le (by norm_num) ?_
     push_cast; linarith
   -- k ≥ 1，并且 j ≥ 1
-  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk0
+  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast (show (1 : ℤ) ≤ k by omega)
   have hj1 : 1 ≤ j := by
     by_contra hj
     push_neg at hj
     have hj0 : (j : ℝ) ≤ 0 := by exact_mod_cast (show j ≤ 0 by omega)
     have hge : Real.log (3 / 2) ≤ (k : ℝ) * Real.log (3 / 2) - j * Real.log 2 := by
-      nlinarith [mul_nonneg (sub_nonneg.2 hk1) hλ.le, mul_nonneg (neg_nonneg.2 hj0) hμ.le]
+      nlinarith [mul_nonneg (sub_nonneg.2 hk1) hlam.le, mul_nonneg (neg_nonneg.2 hj0) hμ.le]
     have := le_abs_self ((k : ℝ) * Real.log (3 / 2) - j * Real.log 2)
     linarith
   obtain ⟨a, ha⟩ : ∃ a : ℕ, k = (a : ℤ) + 1 := ⟨(k - 1).toNat, by omega⟩
@@ -207,7 +207,7 @@ theorem chain_steps {G : ℝ → ℝ} {e T0 : ℝ}
     (hdn : ∀ t ≥ T0, G t ≤ G (t - Real.log 2) + e) :
     ∀ a b : ℕ, ∀ t, T0 + b * Real.log 2 ≤ t →
       G t ≤ G (t + a * Real.log (3 / 2) - b * Real.log 2) + (a + b) * e := by
-  have hλ := lam_pos
+  have hlam := lam_pos
   have hμ := mu_pos
   have up : ∀ a : ℕ, ∀ t ≥ T0, G t ≤ G (t + a * Real.log (3 / 2)) + a * e := by
     intro a
@@ -217,7 +217,7 @@ theorem chain_steps {G : ℝ → ℝ} {e T0 : ℝ}
       intro t ht
       have h1 := ih t ht
       have ha : (0 : ℝ) ≤ a * Real.log (3 / 2) :=
-        mul_nonneg (Nat.cast_nonneg a) hλ.le
+        mul_nonneg (Nat.cast_nonneg a) hlam.le
       have h2 := hup (t + a * Real.log (3 / 2)) (by linarith)
       have e1 : t + ((a + 1 : ℕ) : ℝ) * Real.log (3 / 2) =
           t + a * Real.log (3 / 2) + Real.log (3 / 2) := by push_cast; ring
@@ -242,7 +242,7 @@ theorem chain_steps {G : ℝ → ℝ} {e T0 : ℝ}
       linarith
   intro a b t ht
   have hb : (0 : ℝ) ≤ b * Real.log 2 := mul_nonneg (Nat.cast_nonneg b) hμ.le
-  have ha : (0 : ℝ) ≤ a * Real.log (3 / 2) := mul_nonneg (Nat.cast_nonneg a) hλ.le
+  have ha : (0 : ℝ) ≤ a * Real.log (3 / 2) := mul_nonneg (Nat.cast_nonneg a) hlam.le
   have h1 := up a t (by linarith)
   have h2 := down b (t + a * Real.log (3 / 2)) (by linarith)
   linarith
@@ -255,7 +255,7 @@ theorem almost_periodic {G : ℝ → ℝ} {t₀ : ℝ} (hU : UniformContinuousOn
     ∀ ε > 0, ∃ T1, ∀ t ≥ T1,
       |G (t + Real.log (3 / 2)) - G t| < ε ∧ |G (t - Real.log 2) - G t| < ε := by
   intro ε hε
-  have hλ := lam_pos
+  have hlam := lam_pos
   have hμ := mu_pos
   rw [Metric.uniformContinuousOn_iff] at hU
   obtain ⟨δ, hδ, hδU⟩ := hU (ε / 2) (by linarith)
@@ -333,7 +333,7 @@ theorem approx_monotone {k X₀ : ℕ} {F : ℕ → ℝ} {G : ℝ → ℝ} {t₀
     ∀ e > 0, ∃ T0, ∀ t ≥ T0,
       G t ≤ G (t + Real.log (3 / 2)) + e ∧ G t ≤ G (t - Real.log 2) + e := by
   intro e he
-  have hλ := lam_pos
+  have hlam := lam_pos
   have hμ := mu_pos
   rw [Metric.uniformContinuousOn_iff] at hU
   obtain ⟨δ, hδ, hδU⟩ := hU (e / 2) (by linarith)
@@ -379,7 +379,7 @@ theorem approx_monotone {k X₀ : ℕ} {F : ℕ → ℝ} {G : ℝ → ℝ} {t₀
     intro x hx
     have : (X₀ : ℝ) ≤ x := by linarith
     exact_mod_cast this
-  have hres0 : (M * q) % 2 ^ (k + 1) = 0 := Nat.mul_mod_right _ _
+  have hres0 : (M * q) % 2 ^ (k + 1) = 0 := by rw [← hM]; exact Nat.mul_mod_right _ _
   have hres1 : (M * q + (M - 1)) % 2 ^ (k + 1) = 2 ^ (k + 1) - 1 := by
     rw [← hM, Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by omega)]
   constructor
@@ -427,7 +427,7 @@ theorem dG_small {k X₀ : ℕ} {F : ℕ → ℝ} {G : ℝ → ℝ} {t₀ : ℝ}
     (hH : ∀ x, X₀ ≤ x → 0 ≤ dpot k F G x) :
     ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |G (Real.log (T n)) - G (Real.log n)| < ε := by
   intro ε hε
-  have hλ := lam_pos
+  have hlam := lam_pos
   have hμ := mu_pos
   obtain ⟨T1, hT1⟩ := almost_periodic hU (approx_monotone hU hH) (ε / 2) (by linarith)
   have hU' := hU

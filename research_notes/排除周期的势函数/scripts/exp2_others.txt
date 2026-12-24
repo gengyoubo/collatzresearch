@@ -1,0 +1,126 @@
+[3x+-1] G0 N=16384 S=all(|S|=16383) rows=16384 dim=7 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=7 oddmass=0.6312 maxx=13369 mean_t1=1.01 frac(x>N/2)=0.335 T-closed-frac=0.00 top5=[(np.float64(-0.369), 26), (np.float64(-0.332), 13369), (np.float64(-0.151), 2231), (np.float64(-0.076), 2485), (np.float64(-0.037), 59)]
+[3x+-1] G0 N=16384 S=odd(|S|=8191) rows=16384 dim=7 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=4 oddmass=0.6667 maxx=82 mean_t1=1.33 frac(x>N/2)=0.000 T-closed-frac=0.25 top5=[(np.float64(-0.333), 5), (np.float64(-0.333), 7), (np.float64(-0.222), 82), (np.float64(-0.111), 26)]
+[3x+-1] GL6 N=16384 S=all(|S|=16383) rows=16384 dim=71 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=23 oddmass=0.6311 maxx=15335 mean_t1=1.09 frac(x>N/2)=0.239 T-closed-frac=0.00 top5=[(np.float64(-0.16), 10), (np.float64(-0.15), 3973), (np.float64(-0.123), 391), (np.float64(-0.043), 788), (np.float64(-0.043), 2413)]
+     resid-cycle w=0.1496 word=011 n=3 m=2 r=10
+     resid-cycle w=0.0300 word=001101111100110 n=15 m=9 r=-124988/13085
+     resid-cycle w=0.0100 word=1001101 n=7 m=4 r=-211/47
+     resid-cycle w=0.0032 word=0110111110 n=10 m=7 r=5806/1163
+[3x+-1] GL6 N=16384 S=odd(|S|=8191) rows=16384 dim=71 status=0 eps*=-0.000e+00 t=0.4s
+   cert: support=3 oddmass=0.6667 maxx=10 mean_t1=1.33 frac(x>N/2)=0.000 T-closed-frac=1.00 top5=[(np.float64(-0.333), 5), (np.float64(-0.333), 7), (np.float64(-0.333), 10)]
+     resid-cycle w=0.3333 word=110 n=3 m=2 r=5
+[3x+-1] GH6 N=16384 S=all(|S|=16383) rows=16384 dim=102 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=26 oddmass=0.6355 maxx=13195 mean_t1=1.01 frac(x>N/2)=0.032 T-closed-frac=0.50 top5=[(np.float64(-0.106), 730), (np.float64(-0.084), 37), (np.float64(-0.084), 41), (np.float64(-0.084), 55), (np.float64(-0.084), 61)]
+[3x+-1] GH6 N=16384 S=odd(|S|=8191) rows=16384 dim=102 status=0 eps*=-0.000e+00 t=0.4s
+   cert: support=3 oddmass=0.6667 maxx=10 mean_t1=1.33 frac(x>N/2)=0.000 T-closed-frac=1.00 top5=[(np.float64(-0.333), 5), (np.float64(-0.333), 7), (np.float64(-0.333), 10)]
+[3x+-1] W4 N=16384 S=all(|S|=16383) rows=4470 dim=16 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=10 oddmass=0.6792 maxx=14649 mean_t1=0.75 frac(x>N/2)=0.310 T-closed-frac=0.00 top5=[(np.float64(-0.321), 2), (np.float64(-0.201), 11825), (np.float64(-0.112), 1185), (np.float64(-0.112), 2397), (np.float64(-0.07), 603)]
+[3x+-1] W4 N=16384 S=odd(|S|=8191) rows=4470 dim=16 status=0 eps*=-0.000e+00 t=0.2s
+   cert: support=6 oddmass=1.0000 maxx=10423 mean_t1=2.33 frac(x>N/2)=0.667 T-closed-frac=0.00 top5=[(np.float64(-0.167), 5145), (np.float64(-0.167), 5235), (np.float64(-0.167), 8439), (np.float64(-0.167), 9743), (np.float64(-0.167), 9917)]
+[3x+-1] W6 N=16384 S=all(|S|=16383) rows=7751 dim=64 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=34 oddmass=0.5136 maxx=16125 mean_t1=0.73 frac(x>N/2)=0.291 T-closed-frac=0.00 top5=[(np.float64(-0.486), 2), (np.float64(-0.074), 7697), (np.float64(-0.04), 13331), (np.float64(-0.035), 11003), (np.float64(-0.033), 737)]
+[3x+-1] W6 N=16384 S=odd(|S|=8191) rows=7751 dim=64 status=0 eps*=-0.000e+00 t=0.6s
+   cert: support=3 oddmass=1.0000 maxx=9607 mean_t1=3.00 frac(x>N/2)=0.333 T-closed-frac=0.00 top5=[(np.float64(-0.333), 2063), (np.float64(-0.333), 2563), (np.float64(-0.333), 9607)]
+[3x+-1] GLHW6 N=16384 S=all(|S|=16383) rows=16384 dim=230 status=0 eps*=5.575e-16 t=0.5s
+   cert: support=111 oddmass=0.6349 maxx=15835 mean_t1=1.21 frac(x>N/2)=0.147 T-closed-frac=0.08 top5=[(np.float64(-0.058), 17), (np.float64(-0.058), 23), (np.float64(-0.058), 25), (np.float64(-0.058), 31), (np.float64(-0.058), 34)]
+     resid-cycle w=0.0243 word=11101110010101 n=14 m=9 r=41003/3299
+     resid-cycle w=0.0171 word=111011100010101 n=15 m=9 r=-59947/13085
+     resid-cycle w=0.0085 word=1110111000010101 n=16 m=9 r=-97835/45853
+     resid-cycle w=0.0080 word=11101 n=5 m=4 r=73/49
+     resid-cycle w=0.0117 word=1 n=1 m=1 r=1
+     resid-cycle w=0.0068 word=111011100 n=9 m=6 r=817/217
+[3x+-1] GLHW6 N=16384 S=odd(|S|=8191) rows=16384 dim=230 status=0 eps*=-4.403e-16 t=1.2s
+   cert: support=3 oddmass=0.6667 maxx=10 mean_t1=1.33 frac(x>N/2)=0.000 T-closed-frac=1.00 top5=[(np.float64(-0.333), 5), (np.float64(-0.333), 7), (np.float64(-0.333), 10)]
+     resid-cycle w=0.3333 word=110 n=3 m=2 r=5
+[3x+5] G0 N=16384 S=all(|S|=16381) rows=16384 dim=7 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=7 oddmass=0.6308 maxx=16349 mean_t1=1.11 frac(x>N/2)=0.546 T-closed-frac=0.00 top5=[(np.float64(-0.369), 18), (np.float64(-0.237), 16349), (np.float64(-0.166), 9787), (np.float64(-0.115), 15331), (np.float64(-0.067), 4207)]
+[3x+5] G0 N=16384 S=odd(|S|=8191) rows=16384 dim=7 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=7 oddmass=0.6309 maxx=16361 mean_t1=2.52 frac(x>N/2)=0.631 T-closed-frac=0.00 top5=[(np.float64(-0.295), 16351), (np.float64(-0.228), 3646), (np.float64(-0.216), 10919), (np.float64(-0.109), 734), (np.float64(-0.074), 16361)]
+[3x+5] GL6 N=16384 S=all(|S|=16381) rows=16384 dim=71 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=32 oddmass=0.6301 maxx=16069 mean_t1=1.16 frac(x>N/2)=0.334 T-closed-frac=0.00 top5=[(np.float64(-0.087), 174), (np.float64(-0.087), 186), (np.float64(-0.087), 5917), (np.float64(-0.079), 11173), (np.float64(-0.079), 13207)]
+     resid-cycle w=0.0789 word=01101 n=5 m=3 r=46
+     resid-cycle w=0.0470 word=011111 n=6 m=5 r=-2110/179
+     resid-cycle w=0.0196 word=000110 n=6 m=2 r=40/11
+     resid-cycle w=0.0161 word=11101001 n=8 m=5 r=1735/13
+     resid-cycle w=0.0076 word=0110101001 n=10 m=5 r=5590/781
+[3x+5] GL6 N=16384 S=odd(|S|=8191) rows=16384 dim=71 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=20 oddmass=0.6309 maxx=16379 mean_t1=1.63 frac(x>N/2)=0.631 T-closed-frac=0.05 top5=[(np.float64(-0.185), 16379), (np.float64(-0.144), 10747), (np.float64(-0.074), 754), (np.float64(-0.074), 2404), (np.float64(-0.074), 10751)]
+     resid-cycle w=0.3288 word=1 n=1 m=1 r=-5
+     resid-cycle w=0.0537 word=01000110 n=8 m=3 r=890/229
+     resid-cycle w=0.0201 word=010001111110 n=12 m=7 r=113690/1909
+[3x+5] GH6 N=16384 S=all(|S|=16381) rows=16384 dim=102 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=32 oddmass=0.5895 maxx=16145 mean_t1=1.23 frac(x>N/2)=0.033 T-closed-frac=0.47 top5=[(np.float64(-0.057), 7), (np.float64(-0.057), 11), (np.float64(-0.057), 13), (np.float64(-0.057), 14), (np.float64(-0.057), 17)]
+[3x+5] GH6 N=16384 S=odd(|S|=8191) rows=16384 dim=102 status=0 eps*=-0.000e+00 t=0.4s
+   cert: support=18 oddmass=0.6308 maxx=16381 mean_t1=2.14 frac(x>N/2)=0.776 T-closed-frac=0.06 top5=[(np.float64(-0.224), 6562), (np.float64(-0.143), 14334), (np.float64(-0.061), 9469), (np.float64(-0.061), 10919), (np.float64(-0.061), 12287)]
+[3x+5] W4 N=16384 S=all(|S|=16381) rows=4951 dim=16 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=9 oddmass=1.0000 maxx=10295 mean_t1=3.42 frac(x>N/2)=0.563 T-closed-frac=0.00 top5=[(np.float64(-0.281), 10295), (np.float64(-0.172), 5407), (np.float64(-0.172), 9903), (np.float64(-0.125), 2511), (np.float64(-0.078), 2319)]
+[3x+5] W4 N=16384 S=odd(|S|=8191) rows=4950 dim=16 status=0 eps*=-0.000e+00 t=0.2s
+   cert: support=9 oddmass=1.0000 maxx=10783 mean_t1=3.83 frac(x>N/2)=0.817 T-closed-frac=0.00 top5=[(np.float64(-0.305), 10687), (np.float64(-0.171), 2447), (np.float64(-0.146), 10299), (np.float64(-0.146), 10359), (np.float64(-0.073), 10453)]
+[3x+5] W6 N=16384 S=all(|S|=16381) rows=7756 dim=64 status=0 eps*=-0.000e+00 t=0.2s
+   cert: support=34 oddmass=0.8080 maxx=14863 mean_t1=2.32 frac(x>N/2)=0.491 T-closed-frac=0.00 top5=[(np.float64(-0.192), 6), (np.float64(-0.115), 8241), (np.float64(-0.075), 4547), (np.float64(-0.05), 10623), (np.float64(-0.049), 9567)]
+[3x+5] W6 N=16384 S=odd(|S|=8191) rows=7755 dim=64 status=0 eps*=-0.000e+00 t=0.6s
+   cert: support=30 oddmass=0.9189 maxx=15061 mean_t1=3.08 frac(x>N/2)=0.792 T-closed-frac=0.00 top5=[(np.float64(-0.149), 8643), (np.float64(-0.082), 8303), (np.float64(-0.081), 2), (np.float64(-0.077), 10367), (np.float64(-0.068), 4121)]
+[3x+5] GLHW6 N=16384 S=all(|S|=16381) rows=16384 dim=230 status=0 eps*=4.675e-16 t=0.5s
+   cert: support=110 oddmass=0.6127 maxx=16195 mean_t1=1.33 frac(x>N/2)=0.202 T-closed-frac=0.11 top5=[(np.float64(-0.056), 11), (np.float64(-0.056), 19), (np.float64(-0.056), 22), (np.float64(-0.056), 31), (np.float64(-0.056), 49)]
+     resid-cycle w=0.0163 word=11110011101000 n=14 m=8 r=2615/517
+     resid-cycle w=0.0190 word=1111001110 n=10 m=7 r=-14855/1163
+     resid-cycle w=0.0149 word=01100011110011101 n=17 m=10 r=3507890/72023
+     resid-cycle w=0.0091 word=0111110001 n=10 m=6 r=1778/59
+     resid-cycle w=0.0061 word=111011000111100 n=15 m=9 r=53611/2617
+     resid-cycle w=0.0031 word=0111110000011110110001 n=22 m=12 r=37986730/3662863
+[3x+5] GLHW6 N=16384 S=odd(|S|=8191) rows=16384 dim=230 status=0 eps*=-4.752e-15 t=1.3s
+   cert: support=86 oddmass=0.6308 maxx=16382 mean_t1=1.57 frac(x>N/2)=0.707 T-closed-frac=0.02 top5=[(np.float64(-0.046), 9478), (np.float64(-0.043), 12287), (np.float64(-0.039), 1634), (np.float64(-0.039), 6724), (np.float64(-0.034), 2692)]
+     resid-cycle w=0.0540 word=1 n=1 m=1 r=-5
+     resid-cycle w=0.0186 word=100100111011111 n=15 m=10 r=-2918615/26281
+     resid-cycle w=0.0268 word=100 n=3 m=1 r=1
+     resid-cycle w=0.0086 word=10110010011111 n=14 m=9 r=-723625/3299
+     resid-cycle w=0.0058 word=01110111101010110110010 n=23 m=14 r=96487210/3605639
+     resid-cycle w=0.0075 word=0111011001001 n=13 m=7 r=10150/1201
+[5x+1] G0 N=16384 S=all(|S|=16379) rows=16384 dim=7 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=8 oddmass=0.4307 maxx=13235 mean_t1=2.02 frac(x>N/2)=0.250 T-closed-frac=0.00 top5=[(np.float64(-0.414), 1694), (np.float64(-0.212), 13023), (np.float64(-0.155), 6566), (np.float64(-0.072), 2527), (np.float64(-0.057), 7365)]
+[5x+1] G0 N=16384 S=odd(|S|=8190) rows=16384 dim=7 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=8 oddmass=0.4307 maxx=16283 mean_t1=0.77 frac(x>N/2)=0.431 T-closed-frac=0.00 top5=[(np.float64(-0.286), 6), (np.float64(-0.283), 4), (np.float64(-0.139), 16283), (np.float64(-0.115), 13101), (np.float64(-0.05), 13039)]
+[5x+1] GL6 N=16384 S=all(|S|=16379) rows=16384 dim=71 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=42 oddmass=0.4307 maxx=15897 mean_t1=0.99 frac(x>N/2)=0.388 T-closed-frac=0.00 top5=[(np.float64(-0.065), 540), (np.float64(-0.065), 10766), (np.float64(-0.065), 10936), (np.float64(-0.063), 112), (np.float64(-0.063), 704)]
+     resid-cycle w=0.0229 word=00101101010000 n=14 m=5 r=6452/13259
+     resid-cycle w=0.0214 word=0010110101110000 n=16 m=7 r=-168468/12589
+     resid-cycle w=0.0152 word=001011011110000 n=15 m=7 r=-52828/15119
+     resid-cycle w=0.0035 word=001011011110011111010000 n=24 m=13 r=-2519066548/1203925909
+     resid-cycle w=0.0021 word=001011011110 n=12 m=7 r=-158484/74029
+     resid-cycle w=0.0001 word=000010100 n=9 m=2 r=144/487
+[5x+1] GL6 N=16384 S=odd(|S|=8190) rows=16384 dim=71 status=0 eps*=-0.000e+00 t=0.4s
+   cert: support=27 oddmass=0.4307 maxx=16335 mean_t1=0.97 frac(x>N/2)=0.431 T-closed-frac=0.00 top5=[(np.float64(-0.154), 13013), (np.float64(-0.049), 76), (np.float64(-0.049), 230), (np.float64(-0.049), 240), (np.float64(-0.049), 352)]
+     resid-cycle w=0.1541 word=1 n=1 m=1 r=-1/3
+     resid-cycle w=0.0346 word=0010000010101 n=13 m=4 r=16116/7567
+     resid-cycle w=0.0237 word=0001001101 n=10 m=4 r=536/57
+     resid-cycle w=0.0145 word=00100000101 n=11 m=3 r=2404/1923
+[5x+1] GH6 N=16384 S=all(|S|=16379) rows=16384 dim=102 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=28 oddmass=0.4286 maxx=12739 mean_t1=0.98 frac(x>N/2)=0.099 T-closed-frac=0.50 top5=[(np.float64(-0.077), 244), (np.float64(-0.075), 9), (np.float64(-0.075), 18), (np.float64(-0.075), 23), (np.float64(-0.075), 29)]
+[5x+1] GH6 N=16384 S=odd(|S|=8190) rows=16384 dim=102 status=0 eps*=-0.000e+00 t=0.4s
+   cert: support=22 oddmass=0.4307 maxx=16371 mean_t1=1.61 frac(x>N/2)=0.501 T-closed-frac=0.00 top5=[(np.float64(-0.266), 566), (np.float64(-0.232), 244), (np.float64(-0.08), 10239), (np.float64(-0.08), 12749), (np.float64(-0.071), 11262)]
+[5x+1] W4 N=16384 S=all(|S|=16379) rows=4860 dim=16 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=9 oddmass=0.5000 maxx=12455 mean_t1=1.09 frac(x>N/2)=0.157 T-closed-frac=0.00 top5=[(np.float64(-0.5), 6), (np.float64(-0.162), 317), (np.float64(-0.106), 3123), (np.float64(-0.088), 12455), (np.float64(-0.065), 6175)]
+[5x+1] W4 N=16384 S=odd(|S|=8190) rows=4859 dim=16 status=0 eps*=-0.000e+00 t=0.2s
+   cert: support=8 oddmass=0.5000 maxx=12621 mean_t1=1.20 frac(x>N/2)=0.455 T-closed-frac=0.00 top5=[(np.float64(-0.5), 2), (np.float64(-0.136), 8303), (np.float64(-0.136), 12621), (np.float64(-0.091), 8523), (np.float64(-0.045), 655)]
+[5x+1] W6 N=16384 S=all(|S|=16379) rows=7755 dim=64 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=34 oddmass=0.4969 maxx=14351 mean_t1=1.33 frac(x>N/2)=0.199 T-closed-frac=0.00 top5=[(np.float64(-0.503), 6), (np.float64(-0.058), 4159), (np.float64(-0.045), 6461), (np.float64(-0.034), 2613), (np.float64(-0.034), 8851)]
+[5x+1] W6 N=16384 S=odd(|S|=8190) rows=7754 dim=64 status=0 eps*=-0.000e+00 t=0.6s
+   cert: support=34 oddmass=0.5000 maxx=12995 mean_t1=1.28 frac(x>N/2)=0.326 T-closed-frac=0.00 top5=[(np.float64(-0.5), 2), (np.float64(-0.053), 11855), (np.float64(-0.038), 6197), (np.float64(-0.035), 1357), (np.float64(-0.033), 8679)]
+[5x+1] GLHW6 N=16384 S=all(|S|=16379) rows=16384 dim=230 status=0 eps*=-2.437e-16 t=0.4s
+   cert: support=132 oddmass=0.4286 maxx=15799 mean_t1=0.77 frac(x>N/2)=0.194 T-closed-frac=0.23 top5=[(np.float64(-0.087), 6784), (np.float64(-0.036), 176), (np.float64(-0.035), 7), (np.float64(-0.035), 9), (np.float64(-0.035), 11)]
+     resid-cycle w=0.0867 word=0 n=1 m=0 r=0
+     resid-cycle w=0.0352 word=1101 n=4 m=3 r=-43/109
+     resid-cycle w=0.0236 word=00001001011011100 n=17 m=7 r=419248/17649
+     resid-cycle w=0.0128 word=0001 n=4 m=1 r=8/11
+     resid-cycle w=0.0023 word=0001001011011101001111 n=22 m=12 r=-2038920232/239946321
+     resid-cycle w=0.0012 word=1001011011 n=10 m=6 r=-15517/14601
+[5x+1] GLHW6 N=16384 S=odd(|S|=8190) rows=16384 dim=230 status=0 eps*=-0.000e+00 t=1.2s
+   cert: support=107 oddmass=0.4307 maxx=16383 mean_t1=0.89 frac(x>N/2)=0.560 T-closed-frac=0.00 top5=[(np.float64(-0.052), 14816), (np.float64(-0.05), 14822), (np.float64(-0.041), 460), (np.float64(-0.04), 982), (np.float64(-0.035), 496)]
+     resid-cycle w=0.0040 word=100000101 n=9 m=3 r=601/387
+     resid-cycle w=0.0159 word=101 n=3 m=2 r=-9/17
+     resid-cycle w=0.0052 word=10000010110100 n=14 m=5 r=19633/13259
+     resid-cycle w=0.0105 word=10000010 n=8 m=2 r=23/77
+     resid-cycle w=0.0169 word=100100000 n=9 m=2 r=13/487
+     resid-cycle w=0.0057 word=11010010000010111 n=17 m=8 r=-1325351/259553

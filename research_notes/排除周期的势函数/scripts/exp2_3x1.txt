@@ -1,0 +1,211 @@
+[3x+1] G0 N=16384 S=all(|S|=16382) rows=16384 dim=7 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=7 oddmass=0.6304 maxx=15077 mean_t1=0.93 frac(x>N/2)=0.068
+[3x+1] G0 N=16384 S=odd(|S|=8191) rows=16384 dim=7 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=7 oddmass=0.6309 maxx=16363 mean_t1=1.19 frac(x>N/2)=0.631
+[3x+1] G0 N=16384 S=nod16(|S|=528) rows=16384 dim=7 status=0 eps*=-0.000e+00 t=0.4s
+   cert: support=7 oddmass=0.6309 maxx=16379 mean_t1=1.30 frac(x>N/2)=0.603
+[3x+1] G0 N=131072 S=all(|S|=131070) rows=131072 dim=7 status=0 eps*=-0.000e+00 t=1.1s
+   cert: support=7 oddmass=0.6226 maxx=58693 mean_t1=1.09 frac(x>N/2)=0.000
+[3x+1] G0 N=131072 S=odd(|S|=65535) rows=131072 dim=7 status=0 eps*=-0.000e+00 t=3.0s
+   cert: support=7 oddmass=0.6309 maxx=130013 mean_t1=1.42 frac(x>N/2)=0.631
+[3x+1] G0 N=131072 S=nod16(|S|=4228) rows=131072 dim=7 status=0 eps*=-0.000e+00 t=4.7s
+   cert: support=7 oddmass=0.6309 maxx=130751 mean_t1=2.59 frac(x>N/2)=0.606
+[3x+1] GL4 N=16384 S=all(|S|=16382) rows=16384 dim=23 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=11 oddmass=0.6308 maxx=15407 mean_t1=1.69 frac(x>N/2)=0.448
+     resid-cycle w=0.3431 word=01 n=2 m=1 r=2
+     resid-cycle w=0.1831 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.0262 word=10111 n=5 m=4 r=-103/49
+[3x+1] GL4 N=16384 S=odd(|S|=8191) rows=16384 dim=23 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=14 oddmass=0.6309 maxx=16349 mean_t1=1.07 frac(x>N/2)=0.631
+     resid-cycle w=0.2261 word=011 n=3 m=2 r=-10
+     resid-cycle w=0.0358 word=100 n=3 m=1 r=1/5
+     resid-cycle w=0.0358 word=110011 n=6 m=4 r=-125/17
+[3x+1] GL4 N=16384 S=nod16(|S|=528) rows=16384 dim=23 status=0 eps*=-0.000e+00 t=0.5s
+   cert: support=15 oddmass=0.6309 maxx=16382 mean_t1=3.08 frac(x>N/2)=0.653
+     resid-cycle w=0.4196 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.2232 word=0 n=1 m=0 r=0
+     resid-cycle w=0.0466 word=10111 n=5 m=4 r=-103/49
+     resid-cycle w=0.0248 word=01000 n=5 m=1 r=2/29
+[3x+1] GL4 N=131072 S=all(|S|=131070) rows=131072 dim=23 status=0 eps*=-0.000e+00 t=1.2s
+   cert: support=13 oddmass=0.6305 maxx=103711 mean_t1=1.14 frac(x>N/2)=0.086
+     resid-cycle w=0.1771 word=01011 n=5 m=3 r=58/5
+     resid-cycle w=0.0611 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.0076 word=1011110 n=7 m=5 r=-341/115
+[3x+1] GL4 N=131072 S=odd(|S|=65535) rows=131072 dim=23 status=0 eps*=-0.000e+00 t=3.5s
+   cert: support=17 oddmass=0.6309 maxx=131033 mean_t1=1.22 frac(x>N/2)=0.639
+     resid-cycle w=0.1599 word=10110 n=5 m=3 r=29/5
+     resid-cycle w=0.0717 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.0143 word=101 n=3 m=2 r=-7
+     resid-cycle w=0.0080 word=110011 n=6 m=4 r=-125/17
+     resid-cycle w=0.0063 word=101100 n=6 m=3 r=29/37
+[3x+1] GL4 N=131072 S=nod16(|S|=4228) rows=131072 dim=23 status=0 eps*=-0.000e+00 t=5.4s
+   cert: support=15 oddmass=0.6309 maxx=131070 mean_t1=3.33 frac(x>N/2)=0.647
+     resid-cycle w=0.4566 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.2427 word=0 n=1 m=0 r=0
+     resid-cycle w=0.0381 word=11101 n=5 m=4 r=-73/49
+     resid-cycle w=0.0221 word=00001 n=5 m=1 r=16/29
+[3x+1] GL8 N=16384 S=all(|S|=16382) rows=16384 dim=263 status=0 eps*=-0.000e+00 t=0.2s
+   cert: support=63 oddmass=0.6308 maxx=16382 mean_t1=1.17 frac(x>N/2)=0.275
+     resid-cycle w=0.0299 word=0111010111011 n=13 m=9 r=-67606/11491
+     resid-cycle w=0.0209 word=01110101100110 n=14 m=8 r=27826/9823
+     resid-cycle w=0.0060 word=01011101101101011001100111 n=26 m=16 r=468751982/24062143
+     resid-cycle w=0.0075 word=0010111000111 n=13 m=7 r=6116/1201
+     resid-cycle w=0.0074 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.0015 word=010111011111111010101101101011001100111 n=39 m=26 r=-13511527116958/1992110014441
+[3x+1] GL8 N=16384 S=odd(|S|=8191) rows=16384 dim=263 status=0 eps*=-0.000e+00 t=0.4s
+   cert: support=23 oddmass=0.6309 maxx=16379 mean_t1=0.94 frac(x>N/2)=0.638
+     resid-cycle w=0.2953 word=101 n=3 m=2 r=-7
+     resid-cycle w=0.0067 word=00101100000010011 n=17 m=6 r=203836/130343
+[3x+1] GL8 N=16384 S=nod16(|S|=528) rows=16384 dim=263 status=0 eps*=-0.000e+00 t=0.7s
+   cert: support=23 oddmass=0.6309 maxx=16382 mean_t1=3.80 frac(x>N/2)=0.653
+     resid-cycle w=0.2331 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.1240 word=0 n=1 m=0 r=0
+     resid-cycle w=0.0466 word=111101111 n=9 m=8 r=-7345/6049
+     resid-cycle w=0.0248 word=000100000 n=9 m=1 r=8/509
+[3x+1] GL8 N=131072 S=all(|S|=131070) rows=131072 dim=263 status=0 eps*=-0.000e+00 t=2.4s
+   cert: support=55 oddmass=0.6309 maxx=127145 mean_t1=1.37 frac(x>N/2)=0.308
+     resid-cycle w=0.0591 word=1110 n=4 m=3 r=-19/11
+     resid-cycle w=0.0200 word=011010110010101 n=15 m=8 r=57706/26207
+     resid-cycle w=0.0267 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.0085 word=00110100111011010110 n=20 m=11 r=3288796/871429
+     resid-cycle w=0.0067 word=0011010011101101111111101110101011010110 n=40 m=26 r=-48484924427764/1442354200553
+[3x+1] GL8 N=131072 S=odd(|S|=65535) rows=131072 dim=263 status=0 eps*=-0.000e+00 t=12.8s
+   cert: support=47 oddmass=0.6309 maxx=130555 mean_t1=1.31 frac(x>N/2)=0.658
+     resid-cycle w=0.1317 word=011 n=3 m=2 r=-10
+     resid-cycle w=0.0085 word=01010110100011010111111 n=23 m=14 r=177767374/3605639
+     resid-cycle w=0.0136 word=0101011010111111 n=16 m=11 r=-1493066/111611
+     resid-cycle w=0.0062 word=0101011010001100000010011111111 n=31 m=16 r=60370330174/2104436927
+[3x+1] GL8 N=131072 S=nod16(|S|=4228) rows=131072 dim=263 status=0 eps*=-0.000e+00 t=25.8s
+   cert: support=23 oddmass=0.6309 maxx=131071 mean_t1=5.02 frac(x>N/2)=0.647
+     resid-cycle w=0.3044 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.1545 word=0 n=1 m=0 r=0
+     resid-cycle w=0.0381 word=111011111 n=9 m=8 r=-7993/6049
+     resid-cycle w=0.0221 word=010000000 n=9 m=1 r=2/509
+[3x+1] GH6 N=16384 S=all(|S|=16382) rows=16384 dim=102 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=41 oddmass=0.6290 maxx=14963 mean_t1=1.48 frac(x>N/2)=0.224
+[3x+1] GH6 N=16384 S=odd(|S|=8191) rows=16384 dim=102 status=0 eps*=-0.000e+00 t=1.1s
+   cert: support=18 oddmass=0.6309 maxx=16379 mean_t1=1.40 frac(x>N/2)=0.631
+[3x+1] GH6 N=16384 S=nod16(|S|=528) rows=16384 dim=102 status=0 eps*=-0.000e+00 t=1.8s
+   cert: support=25 oddmass=0.6309 maxx=16367 mean_t1=3.60 frac(x>N/2)=0.603
+[3x+1] GH6 N=131072 S=all(|S|=131070) rows=131072 dim=102 status=0 eps*=-0.000e+00 t=3.5s
+   cert: support=29 oddmass=0.6280 maxx=126883 mean_t1=1.50 frac(x>N/2)=0.097
+[3x+1] GH6 N=131072 S=odd(|S|=65535) rows=131072 dim=102 status=0 eps*=-0.000e+00 t=14.7s
+   cert: support=18 oddmass=0.6309 maxx=130525 mean_t1=1.50 frac(x>N/2)=0.631
+[3x+1] GH6 N=131072 S=nod16(|S|=4228) rows=131072 dim=102 status=0 eps*=-0.000e+00 t=24.0s
+   cert: support=25 oddmass=0.6309 maxx=130207 mean_t1=2.41 frac(x>N/2)=0.606
+[3x+1] W2 N=16384 S=all(|S|=16382) rows=125 dim=4 status=0 eps*=-0.000e+00 t=0.0s
+   cert: support=3 oddmass=1.0000 maxx=4681 mean_t1=1.68 frac(x>N/2)=0.000
+[3x+1] W2 N=16384 S=odd(|S|=8191) rows=124 dim=4 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=3 oddmass=1.0000 maxx=4681 mean_t1=1.90 frac(x>N/2)=0.000
+[3x+1] W2 N=16384 S=nod16(|S|=528) rows=180 dim=4 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=3 oddmass=1.0000 maxx=10599 mean_t1=2.50 frac(x>N/2)=1.000
+[3x+1] W2 N=131072 S=all(|S|=131070) rows=201 dim=4 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=3 oddmass=1.0000 maxx=37449 mean_t1=1.47 frac(x>N/2)=0.000
+[3x+1] W2 N=131072 S=odd(|S|=65535) rows=200 dim=4 status=0 eps*=-0.000e+00 t=0.4s
+   cert: support=3 oddmass=1.0000 maxx=71395 mean_t1=1.55 frac(x>N/2)=0.545
+[3x+1] W2 N=131072 S=nod16(|S|=4228) rows=314 dim=4 status=0 eps*=-0.000e+00 t=0.6s
+   cert: support=3 oddmass=1.0000 maxx=77659 mean_t1=2.43 frac(x>N/2)=0.286
+[3x+1] W4 N=16384 S=all(|S|=16382) rows=4145 dim=16 status=0 eps*=-0.000e+00 t=0.1s
+   cert: support=10 oddmass=0.8667 maxx=15403 mean_t1=1.95 frac(x>N/2)=0.755
+[3x+1] W4 N=16384 S=odd(|S|=8191) rows=4144 dim=16 status=0 eps*=-0.000e+00 t=0.2s
+   cert: support=5 oddmass=1.0000 maxx=10299 mean_t1=1.89 frac(x>N/2)=1.000
+[3x+1] W4 N=16384 S=nod16(|S|=528) rows=4391 dim=16 status=0 eps*=-0.000e+00 t=0.3s
+   cert: support=8 oddmass=1.0000 maxx=10843 mean_t1=2.39 frac(x>N/2)=0.789
+[3x+1] W4 N=131072 S=all(|S|=131070) rows=20094 dim=16 status=0 eps*=-0.000e+00 t=0.8s
+   cert: support=10 oddmass=0.5374 maxx=121719 mean_t1=0.95 frac(x>N/2)=0.364
+[3x+1] W4 N=131072 S=odd(|S|=65535) rows=20093 dim=16 status=0 eps*=-0.000e+00 t=1.5s
+   cert: support=9 oddmass=1.0000 maxx=81455 mean_t1=2.26 frac(x>N/2)=0.519
+[3x+1] W4 N=131072 S=nod16(|S|=4228) rows=21943 dim=16 status=0 eps*=-0.000e+00 t=2.3s
+   cert: support=9 oddmass=1.0000 maxx=81567 mean_t1=3.23 frac(x>N/2)=0.342
+[3x+1] W6 N=16384 S=all(|S|=16382) rows=7673 dim=64 status=0 eps*=-0.000e+00 t=0.2s
+   cert: support=34 oddmass=0.7195 maxx=15643 mean_t1=2.03 frac(x>N/2)=0.495
+[3x+1] W6 N=16384 S=odd(|S|=8191) rows=7672 dim=64 status=0 eps*=-0.000e+00 t=0.6s
+   cert: support=1 oddmass=1.0000 maxx=9607 mean_t1=3.00 frac(x>N/2)=1.000
+[3x+1] W6 N=16384 S=nod16(|S|=528) rows=7724 dim=64 status=0 eps*=2.105e-16 t=1.0s
+   cert: support=34 oddmass=0.7041 maxx=16219 mean_t1=2.87 frac(x>N/2)=0.540
+[3x+1] W6 N=131072 S=all(|S|=131070) rows=59007 dim=64 status=0 eps*=-0.000e+00 t=2.4s
+   cert: support=34 oddmass=0.8837 maxx=115915 mean_t1=2.52 frac(x>N/2)=0.513
+[3x+1] W6 N=131072 S=odd(|S|=65535) rows=59006 dim=64 status=0 eps*=-0.000e+00 t=5.9s
+   cert: support=31 oddmass=1.0000 maxx=84395 mean_t1=2.16 frac(x>N/2)=0.643
+[3x+1] W6 N=131072 S=nod16(|S|=4228) rows=59508 dim=64 status=0 eps*=-6.107e-15 t=9.9s
+   cert: support=34 oddmass=0.8282 maxx=125247 mean_t1=3.07 frac(x>N/2)=0.678
+[3x+1] U6 N=16384 S=all(|S|=16382) rows=7768 dim=64 status=0 eps*=-0.000e+00 t=0.2s
+   cert: support=48 oddmass=0.6507 maxx=15551 mean_t1=2.06 frac(x>N/2)=0.309
+[3x+1] U6 N=16384 S=odd(|S|=8191) rows=7767 dim=64 status=0 eps*=-0.000e+00 t=0.6s
+   cert: support=44 oddmass=0.7771 maxx=15423 mean_t1=2.20 frac(x>N/2)=0.739
+[3x+1] U6 N=16384 S=nod16(|S|=528) rows=7815 dim=64 status=0 eps*=-0.000e+00 t=1.0s
+   cert: support=44 oddmass=0.6845 maxx=15551 mean_t1=3.44 frac(x>N/2)=0.480
+[3x+1] U6 N=131072 S=all(|S|=131070) rows=59947 dim=64 status=0 eps*=-0.000e+00 t=2.4s
+   cert: support=53 oddmass=0.7445 maxx=125543 mean_t1=2.54 frac(x>N/2)=0.467
+[3x+1] U6 N=131072 S=odd(|S|=65535) rows=59946 dim=64 status=0 eps*=-0.000e+00 t=5.8s
+   cert: support=44 oddmass=0.8474 maxx=123369 mean_t1=2.99 frac(x>N/2)=0.840
+[3x+1] U6 N=131072 S=nod16(|S|=4228) rows=60367 dim=64 status=0 eps*=-0.000e+00 t=9.7s
+   cert: support=39 oddmass=0.7647 maxx=116863 mean_t1=3.83 frac(x>N/2)=0.556
+[3x+1] M6 N=16384 S=all(|S|=16382) rows=7711 dim=64 status=0 eps*=-0.000e+00 t=0.2s
+   cert: support=49 oddmass=0.6364 maxx=15673 mean_t1=1.52 frac(x>N/2)=0.356
+[3x+1] M6 N=16384 S=odd(|S|=8191) rows=7710 dim=64 status=0 eps*=-4.168e-16 t=0.6s
+   cert: support=49 oddmass=0.6364 maxx=16231 mean_t1=1.58 frac(x>N/2)=0.318
+[3x+1] M6 N=16384 S=nod16(|S|=528) rows=7761 dim=64 status=0 eps*=1.394e-15 t=1.0s
+   cert: support=48 oddmass=0.6344 maxx=16231 mean_t1=2.52 frac(x>N/2)=0.497
+[3x+1] M6 N=131072 S=all(|S|=131070) rows=59828 dim=64 status=0 eps*=-0.000e+00 t=2.6s
+   cert: support=49 oddmass=0.6325 maxx=128369 mean_t1=1.60 frac(x>N/2)=0.438
+[3x+1] M6 N=131072 S=odd(|S|=65535) rows=59827 dim=64 status=0 eps*=-8.882e-16 t=9.6s
+   cert: support=49 oddmass=0.6364 maxx=130323 mean_t1=1.39 frac(x>N/2)=0.337
+[3x+1] M6 N=131072 S=nod16(|S|=4228) rows=60292 dim=64 status=0 eps*=-0.000e+00 t=24.3s
+   cert: support=49 oddmass=0.6364 maxx=130175 mean_t1=2.51 frac(x>N/2)=0.450
+[3x+1] W8 N=16384 S=all(|S|=16382) rows=8104 dim=256 status=0 eps*=-0.000e+00 t=1.6s
+   cert: support=129 oddmass=0.6957 maxx=16297 mean_t1=1.60 frac(x>N/2)=0.452
+[3x+1] W8 N=16384 S=odd(|S|=8191) rows=8103 dim=256 status=0 eps*=-0.000e+00 t=4.3s
+   cert: support=63 oddmass=0.7585 maxx=15363 mean_t1=1.31 frac(x>N/2)=0.444
+[3x+1] W8 N=16384 S=nod16(|S|=528) rows=8112 dim=256 status=0 eps*=1.932e-15 t=7.8s
+   cert: support=126 oddmass=0.6422 maxx=16231 mean_t1=2.70 frac(x>N/2)=0.437
+[3x+1] W8 N=131072 S=all(|S|=131070) rows=64478 dim=256 status=0 eps*=-0.000e+00 t=23.2s
+   cert: support=130 oddmass=0.7096 maxx=130567 mean_t1=1.52 frac(x>N/2)=0.447
+[3x+1] W8 N=131072 S=odd(|S|=65535) rows=64477 dim=256 status=0 eps*=2.094e-16 t=64.4s
+   cert: support=50 oddmass=0.8273 maxx=123847 mean_t1=1.33 frac(x>N/2)=0.605
+[3x+1] W8 N=131072 S=nod16(|S|=4228) rows=64543 dim=256 status=0 eps*=3.116e-15 t=103.1s
+   cert: support=123 oddmass=0.6619 maxx=130751 mean_t1=3.28 frac(x>N/2)=0.491
+[3x+1] GLHW6 N=16384 S=all(|S|=16382) rows=16384 dim=230 status=0 eps*=-6.661e-16 t=1.8s
+   cert: support=115 oddmass=0.6293 maxx=15727 mean_t1=1.66 frac(x>N/2)=0.230
+     resid-cycle w=0.0235 word=11010 n=5 m=3 r=23/5
+     resid-cycle w=0.0131 word=111110101000 n=12 m=7 r=2347/1909
+     resid-cycle w=0.0104 word=1111101010 n=10 m=7 r=-2347/1163
+     resid-cycle w=0.0365 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.0121 word=11111011100001001 n=17 m=10 r=152329/72023
+     resid-cycle w=0.0121 word=11001 n=5 m=3 r=31/5
+[3x+1] GLHW6 N=16384 S=odd(|S|=8191) rows=16384 dim=230 status=0 eps*=2.220e-15 t=8.0s
+   cert: support=101 oddmass=0.6309 maxx=16382 mean_t1=1.80 frac(x>N/2)=0.673
+     resid-cycle w=0.0726 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.0282 word=011 n=3 m=2 r=-10
+     resid-cycle w=0.0091 word=01111010 n=8 m=5 r=454/13
+     resid-cycle w=0.0117 word=01111 n=5 m=4 r=-130/49
+     resid-cycle w=0.0230 word=1101011011000 n=13 m=7 r=4583/6005
+     resid-cycle w=0.0085 word=100101011111 n=12 m=8 r=-42803/2465
+[3x+1] GLHW6 N=16384 S=nod16(|S|=528) rows=16384 dim=230 status=0 eps*=-2.242e-15 t=16.9s
+   cert: support=78 oddmass=0.6309 maxx=16231 mean_t1=2.76 frac(x>N/2)=0.321
+     resid-cycle w=0.1589 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.1400 word=0 n=1 m=0 r=0
+     resid-cycle w=0.0744 word=1111011 n=7 m=6 r=-745/601
+     resid-cycle w=0.0258 word=0100000 n=7 m=1 r=2/125
+[3x+1] GLHW6 N=131072 S=all(|S|=131070) rows=131072 dim=230 status=0 eps*=-2.584e-16 t=12.2s
+   cert: support=115 oddmass=0.6295 maxx=125981 mean_t1=1.30 frac(x>N/2)=0.169
+     resid-cycle w=0.0194 word=11010101101100 n=14 m=8 r=19061/9823
+     resid-cycle w=0.0268 word=11111010 n=8 m=6 r=-697/473
+     resid-cycle w=0.0230 word=11100 n=5 m=3 r=19/5
+     resid-cycle w=0.0090 word=101101110011010 n=15 m=9 r=61109/13085
+     resid-cycle w=0.0047 word=1111101000010 n=13 m=7 r=4139/6005
+     resid-cycle w=0.0055 word=1 n=1 m=1 r=-1
+[3x+1] GLHW6 N=131072 S=odd(|S|=65535) rows=131072 dim=230 status=0 eps*=2.309e-15 t=20.0s
+   cert: support=98 oddmass=0.6309 maxx=131011 mean_t1=1.96 frac(x>N/2)=0.694
+     resid-cycle w=0.0142 word=10111 n=5 m=4 r=-103/49
+     resid-cycle w=0.0078 word=0101111011011100011 n=19 m=12 r=-2808142/7153
+     resid-cycle w=0.0471 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.0098 word=01011110100 n=11 m=6 r=2302/1319
+     resid-cycle w=0.0140 word=01011111100011 n=14 m=9 r=-81482/3299
+     resid-cycle w=0.0072 word=01011110110011 n=14 m=9 r=-87242/3299
+[3x+1] GLHW6 N=131072 S=nod16(|S|=4228) rows=131072 dim=230 status=0 eps*=-0.000e+00 t=35.1s
+   cert: support=68 oddmass=0.6309 maxx=131071 mean_t1=4.23 frac(x>N/2)=0.647
+     resid-cycle w=0.3805 word=1 n=1 m=1 r=-1
+     resid-cycle w=0.1986 word=0 n=1 m=0 r=0
+     resid-cycle w=0.0381 word=1101111 n=7 m=6 r=-925/601
+     resid-cycle w=0.0221 word=0000100 n=7 m=1 r=16/125

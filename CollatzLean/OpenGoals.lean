@@ -13,7 +13,7 @@ import CollatzLean.Tree
 |---|---|---|
 | G1 | `G1` | `G1 → NoDivergentOrbit`（`noDivergentOrbit_of_G1`） |
 | G2 | `G2` | `G2 → NoNontrivialCycle`；反方向 `G2_of_noNontrivialCycle` 与 `G2_iff_noNontrivialCycle` 在 `WordCycles.lean` |
-| G3 | `G3` | `G2 → G3`（`G3_of_G2`，G3 较弱）；局部—整体框架下 G3 ⇔ 误差项小（`G3_1.lean` 的 `G3_iff_localGlobal`）；验证界 ⇒ 循环长度下界（`CycleLength.lean`） |
+| G3 | `G3` | `G2 → G3`（`G3_of_G2`，G3 较弱）。子命题 G3.A、G3.B（势函数路线的两个否定结果，已证明）在 `G3Potential.lean` |
 | G7 | `G7`（`G7.lean`） | B(t) = ∏(1 + xᵢt)，J_p = (S − (t−1)·d/dt)^p B；J_p(3)/B(3) ≤ K·R^{p−δ}。**G7 ⇔ G3**（`G7_iff_G3`，无条件），因为 ((log₂3 − 1)R)^p ≤ J_p(3)/B(3) ≤ (2R)^p |
 
 `NoNontrivialCycle ∧ NoDivergentOrbit ↔ CollatzConjecture` 见 `Cycles.lean`（`noCycle_and_noDiv_iff_conjecture`），

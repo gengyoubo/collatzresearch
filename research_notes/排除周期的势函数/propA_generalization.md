@@ -38,10 +38,15 @@ $k=3,8$，$N=2^{k+3},2^{k+6},2^{k+10}$ 全部找到证书，支撑点数恰为 $
 
 ### 3.1 步骤 (a)：两个单步不等式
 
-**引理 B1.** 令 $\eta(t)=2\,\omega(2^{k+3}e^{-t})$，它单调不增且趋于 0。对 $t\ge t_1:=\max(t_0+\mu,\ \log X_0+\mu,\ (k+3)\log2)$，
+**引理 B1.** 令 $\eta(t)=2\,\omega(2^{k+3}e^{-t})$，它单调不增且趋于 0。对 $t\ge t_1:=\max\bigl(t_0+\mu,\ \log(X_0+2^{k+1})+\mu,\ (k+3)\log2\bigr)$，
 $$G(t)\le G(t+\lambda)+\eta(t),\qquad G(t)\le G(t-\mu)+\eta(t).$$
 
-*证明.* $t\ge(k+3)\log2$ 保证 $e^t\ge2^{k+3}$。取 $x\in P_{-1}$ 使 $e^t-2^{k+1}<x\le e^t$（$P_{-1}$ 的公差为 $2^{k+1}$，故存在），则 $x\ge X_0$，且由 $\log(1-u)\ge-2u$（$0\le u\le\tfrac12$）得 $|\log x-t|\le2^{k+2}e^{-t}$。$x$ 处局部增量为零，所以假设给出 $G(\log x)\le G(\log Tx)$。又
+*证明.* $t\ge(k+3)\log2$ 保证 $e^t\ge2^{k+3}$。取 $x\in P_{-1}$ 使 $e^t-2^{k+1}<x\le e^t$（$P_{-1}$ 的公差为 $2^{k+1}$，故存在）。
+- *$x$ 在假设范围内.* 由 $t\ge\log(X_0+2^{k+1})$ 直接得 $x>e^t-2^{k+1}\ge X_0$。（原稿只写 $t\ge\log X_0+\mu$；它与 $e^t\ge2^{k+3}$ 合起来其实也够：$x>e^t-\tfrac14e^t\ge\tfrac32X_0$。但单独看不够，现改为显式条件。）
+- *位置误差.* $u:=2^{k+1}e^{-t}\le\tfrac14$，由 $\log(1-u)\ge-2u$（$0\le u\le\tfrac12$）得 $|\log x-t|\le2^{k+2}e^{-t}$。
+- *余项.* $x>\tfrac34e^t$，故 $\tfrac1{3x}<\tfrac4{9}e^{-t}\le2^{k+2}e^{-t}$。
+
+$x$ 处局部增量为零，所以假设给出 $G(\log x)\le G(\log Tx)$。又
 $$\log Tx=\log x+\lambda+\log\!\left(1+\tfrac1{3x}\right),\qquad 0<\log\!\left(1+\tfrac1{3x}\right)\le\tfrac1{3x}\le2^{k+2}e^{-t},$$
 故 $|\log Tx-(t+\lambda)|\le2^{k+3}e^{-t}$。于是 $G(t)\le G(\log x)+\omega(2^{k+2}e^{-t})\le G(\log Tx)+\omega(2^{k+2}e^{-t})\le G(t+\lambda)+\eta(t)$。对 $P_0$ 取 $x\in P_0$，$e^t-2^{k+1}<x\le e^t$，$\log Tx=\log x-\mu$ 精确成立，同理得第二式。$\square$
 
@@ -53,8 +58,11 @@ $$|a\lambda-b\mu-s|\le\delta .$$
 *证明.* 令 $\delta'=\delta/\mu$，$L'=L/\mu$，$u=s/\mu\in[-L',L']$。目标等价于 $|a\alpha-b-u|\le\delta'$。
 
 1. *$\alpha$ 的一个好倍数。* 由 Dirichlet 逼近定理，存在 $1\le q\le\lceil1/\delta'\rceil$ 使 $\theta:=\|q\alpha\|<\delta'$（$\|\cdot\|$ 为到最近整数的距离）。$\alpha$ 是无理数（$3^q=2^p$ 无正整数解），所以 $\theta>0$。
-2. *等距步进.* 记 $q\alpha=p\pm\theta$。点列 $\{jq\alpha\}$，$j=0,1,\dots,J$，在圆周 $\mathbb R/\mathbb Z$ 上以步长 $\theta$ 单向移动。取 $J=\lceil1/\theta\rceil$，它们覆盖整个圆周，相邻间距 $\theta<\delta'$。所以任一 $\{u\}$ 与某个 $\{jq\alpha\}$ 的圆周距离 $\le\theta/2<\delta'$。
-3. *平移以保证 $b\ge0$.* 令 $a_0=\lceil(L'+2)/\alpha\rceil$。平移不改变间距，所以对 $a=a_0+jq$（$0\le j\le J$）同样有某个 $j$ 使 $a\alpha-u$ 与某个整数 $b$ 相距 $<\delta'$。此时 $b>a\alpha-u-\delta'\ge(L'+2)-L'-1>0$。
+2. *步进覆盖.* 记 $q\alpha=p+\sigma\theta$，$\sigma\in\{\pm1\}$，于是 $jq\alpha\equiv\sigma j\theta\pmod1$。取 $J=\lceil1/\theta\rceil$。
+   **断言：** 对任意 $v\in\mathbb R$，存在 $0\le j\le J$ 使 $jq\alpha$ 与 $v$ 的圆周距离 $\le\theta/2$。
+   *证明.* 设 $\sigma=+1$。取 $v$ 的代表元 $v_0\in[0,1)$。实数 $0,\theta,2\theta,\dots,J\theta$ 单调递增，首项为 0，末项 $J\theta\ge1>v_0$。所以存在 $j<J$ 使 $j\theta\le v_0<(j+1)\theta$，于是 $v_0$ 到 $j\theta$ 或 $(j+1)\theta$ 的实数距离 $\le\theta/2$。这两个下标都 $\le J$，且圆周距离不超过实数距离。$\sigma=-1$ 时对 $-v$ 做同样论证。$\square$
+   注意：这里**不**声称约化后的点相邻间距都等于 $\theta$。例如 $\theta=0.3$、$J=4$ 时，点为 $0,0.3,0.6,0.9,0.2$，排序后间距为 $0.2,0.1,0.3,0.3,0.1$，并不相等。论证只需要上面的覆盖断言，它蕴含最大圆周间距 $\le\theta$。
+3. *平移以保证 $b\ge0$.* 令 $a_0=\lceil(L'+2)/\alpha\rceil$，对 $v=u-a_0\alpha$ 应用第 2 步，得 $0\le j\le J$ 使 $jq\alpha$ 与 $u-a_0\alpha$ 的圆周距离 $\le\theta/2$。令 $a=a_0+jq$，则 $a\alpha-u$ 与某个整数 $b$ 相距 $\le\theta/2<\delta'$。此时 $b>a\alpha-u-\delta'\ge(L'+2)-L'-1>0$。
 4. *界.* $a\le A_a:=a_0+q\lceil1/\theta\rceil$，$b\le a\alpha+L'+1$。取 $A=\max(A_a,\ \lceil A_a\alpha+L'+1\rceil)$。$\square$
 
 **数值注记【算】。** $\alpha=0.584962500721\ldots$ 的连分数为 $[0;1,1,2,2,3,1,5,2,23,2,2,1,1,\dots]$，渐近分母为 $1,1,2,5,12,41,53,306,665,15601,\dots$。由三距离定理可以把 $q\lceil1/\theta\rceil$ 换成更小的 $M=q_n+q_{n-1}$（取 $q_n>2/\delta'$），此时 $\{j\alpha\}_{j\le M}$ 的最大间距 $<2/q_n$。`scripts/thmB_check.py` 对 $n=2,\dots,8$ 核对了这个间距界。证明本身只用到上面的 Dirichlet 版本。

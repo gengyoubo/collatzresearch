@@ -4,3 +4,5 @@ real dim=1 strict=c T: unsat
 real dim=2 strict=bd T: unknown
 real dim=2 strict=ad T: unknown
 real dim=2 strict=c T: unknown
+real dim=3 strict=bd T: unknown
+real dim=3 strict=ad T: unknown

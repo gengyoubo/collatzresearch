@@ -32,9 +32,14 @@ Farkas 对偶：(P) 的 $\varepsilon^*=0$ 当且仅当存在 $y\ge0$，$\sum_{x\
 - **算（反例：采样伪影）**：若取连续区间 $[2^{40}+1,\,2^{40}+2^{14}]$（最高位全是 $100\cdots0$，样本退化），W6 得 ε*=0.53、W8/W10 得 ε*=1（可行），但同类在随机样本上不可行。即“可行”仅来自样本缺乏代表性 — [exp4.txt](scripts/exp4.txt)，对照 [exp6.txt](scripts/exp6.txt)
 
 ### Inferences
-- **证**（命题 A，$L_k\oplus\mathrm{span}\{\log x\}$ 类，任意 $k$，$N\ge 2^{k+2}$）：取 $x_1=2^{k+1}t-1$（奇，$Tx_1\equiv-1\bmod 2^k$），$x_2=2^{k+1}s$（$Tx_2\equiv0\bmod 2^k$）。低位 one-hot 增量都为 0；$\log$ 增量分别为 $\log\frac{3x_1+1}{2x_1}>0$ 和 $-\log2<0$。取 $y=\alpha\delta_{x_1}+\beta\delta_{x_2}$，$\alpha\log\frac{3x_1+1}{2x_1}=\beta\log 2$，即得两点 Farkas 证书。这里两个点是 2-adic 不动点 $-1$（字 `1`）和 $0$（字 `0`）的整数逼近。
-- **证**（命题 A′，纯 $L_k$）：只要 $S$ 含有 $x\equiv-1$ 或 $0\pmod{2^{k+1}}$ 的数，单点 $y=\delta_x$ 就是证书（$g(x)=0$）。exp5 的 L8/odd 证书正是 $x=511=2^9-1$。
-- **启发**：任何“2-adic 局部特征 + 有限个阿基米德特征（log、bitlen、顶位）”的类，对偶都由“若干 2-adic 周期点（有理环）的整数逼近”加“若干步的阿基米德漂移”平衡而成。增加有限个全局特征只是增加有限个线性约束，可用更多环混合来满足，所以不改变结论。
+- **证**（命题 A，修订版，$L_k\oplus\mathrm{span}\{\log x\}$ 类，任意 $k\ge1$）。LP 约束为：$\Delta\Phi(x)\ge0$ 对一切 $x\in[1,N]$，$\Delta\Phi(x)\ge\varepsilon$ 对 $x\in S$。设
+  $$P_{-1}=\{x\le N:\ x\equiv-1\ (\mathrm{mod}\ 2^{k+1})\},\qquad P_0=\{x\le N:\ x\equiv0\ (\mathrm{mod}\ 2^{k+1})\}.$$
+  若 $P_{-1}\ne\varnothing$、$P_0\ne\varnothing$（即 $N\ge2^{k+1}$），并且 $S\cap(P_{-1}\cup P_0)\ne\varnothing$，则 $\varepsilon^*\le0$。
+  *证明.* 取 $x_1\in P_{-1}$、$x_2\in P_0$，其中至少一个在 $S$ 中。$Tx_1=3\cdot2^kt-1\equiv-1$、$Tx_2=2^ks\equiv0\pmod{2^k}$，所以两点的 $L_k$ 增量都为 0；$\log$ 增量分别为 $a=\log\frac{3x_1+1}{2x_1}>0$ 与 $-\log2$。令 $y=\log2\cdot\delta_{x_1}+a\cdot\delta_{x_2}$，则 $\sum y_x\nabla\Delta\Phi(x)=0$。两个约束中，不在 $S$ 的那个点只作为弱约束 $\Delta\Phi\ge0$ 进入证书；在 $S$ 中的那个点带 $\varepsilon$，于是 $0=\sum y_x\Delta\Phi(x)\ge y_{x_i}\varepsilon$，得 $\varepsilon\le0$。$\square$
+  **适用的严格集**：$S=$ all（$x>2$）：$N\ge2^{k+1}$ 即可。$S=$ odd：$x_1=2^{k+1}-1\in S$，偶数点 $x_2$ 只需在 $[1,N]$ 中作弱约束，$N\ge2^{k+1}$ 即可。$S=$ nod16：偶数点从不在 nod16 中，需要 $P_{-1}\cap\text{nod16}\ne\varnothing$；取 $x_1=2^{M}-1$，$M=\max(k+1,16)$，它连续上升 $M$ 步，所以 $N\ge2^{\max(k+1,16)}$ 足够（实际更小的 $N$ 也常有满足条件的点，见下）。原稿写的 $N\ge2^{k+2}$ 只是充分条件，而且没有写出对 $S$ 的要求，现已更正。这里两个点是 2-adic 不动点 $-1$（字 `1`）和 $0$（字 `0`）的整数逼近。
+- **证**（命题 A′，纯 $L_k$）：单点证书 $y=\delta_x$（$\nabla\Delta\Phi(x)=0$）要求该点**本身在 $S$ 中**：$S\cap(P_{-1}\cup P_0)\ne\varnothing$。因此对 $S=$ odd 只能用 $x\equiv-1$ 的点。exp5 的 L8/odd 证书正是 $x=511=2^9-1$。
+- **算**（复核，`pf3/propA.py`）：$k=4,6$，$N\in\{2^{k+1}-1,2^{k+1},2^{k+2}\}$，$S\in\{$all, odd, even$\}$，以及 $S=$ nod16、$N\in\{2^{15},2^{16}\}$：LP 全部 $\varepsilon^*=0$。其中 $N=2^{k+1}-1$ 时 $P_0=\varnothing$，命题 A 的证书不可用，但 LP 仍不可行，说明存在其他证书；命题 A 只是一个显式的充分条件，不是不可行性的刻画。
+- **启发**：在已测试的特征类中，增加有限个阿基米德特征后，LP 仍能找到混合型对偶证书。这提示局部 2-adic 信息与有限个常见全局统计量的组合，可能仍不足以区分真实整数周期和幽灵环流。但这一现象尚未推广为对任意有限个全局特征成立的定理。
 
 ### Gaps
 - 对含 $\log x$ 的类（G、GL、GLHW），证书只在浮点意义下验证（数据是无理数）；只有命题 A 的情形有手工证明。
@@ -109,7 +114,7 @@ $k=2..10$（W/U/M 三种锚定）在 $[1,16384]$ 上全部不可行；在 $[2^{4
 在“$\Delta\Phi\ge0$ 处处、在 $S$ 上 $\ge\varepsilon$”的 LP 框架下，所有自然固定维类都被**幽灵环流**排除：2-adic 有理环（3x+q 环 / 负周期 / 0）、阿基米德零漂移（$3^m\approx2^n$），或窗口谱碰撞。可行性只出现在两种情况：参数随 $N$ 线性增长（截断，ε*=2/ℓ_max→0），或样本退化（连续高位区间）。没有类“仍然可行”。
 
 ### Cited Findings
-- 不可能（证：命题 A/A′ 对所有 $k$；证：精确证书，有限 N）：$L_k$、$L_k+\log$、I、IL6、IH6、W2–W8、ILHW6 — [exp5.txt](scripts/exp5.txt)
+- 不可能（证：命题 A/A′ 对所有 $k$，在其列明的 $S$ 条件下；证：精确证书，有限 N）：$L_k$、$L_k+\log$、I、IL6、IH6、W2–W8、ILHW6 — [exp5.txt](scripts/exp5.txt)
 - 不可能（算）：G、GL4–12、GH4–8、W/U/M 至 $k=10$、GLHW6，包括 $N=131072$ 和 $2^{40}$ 量级的随机样本 — [exp2_3x1.txt](scripts/exp2_3x1.txt)，[exp4.txt](scripts/exp4.txt)，[exp6.txt](scripts/exp6.txt)
 - 证书类型表：
 

@@ -1,3 +1,0 @@
-{'Q=1': 1, '|H| <= 4S': 43, 'orbit != uniform coset': 43, '   ... (|H|<=4S but not covered) sum saw = 0': 0, '|H| > 4S': 26744}
-examples with -1 not in H (w, D, G, Q, |H|, mu, sum saw, coset sum):
-time 2.7s

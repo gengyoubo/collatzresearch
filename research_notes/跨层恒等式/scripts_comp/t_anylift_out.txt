@@ -1,1 +1,0 @@
-random admissible lifts on 3000 words: identity+gcd ok 3000, bad 0, E=0 0

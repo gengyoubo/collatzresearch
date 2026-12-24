@@ -1,1 +1,0 @@
-words tested: 300  relations with nonzero coefficient on target: {'Psi': 0, 'P': 0}

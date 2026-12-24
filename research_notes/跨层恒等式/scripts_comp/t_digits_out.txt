@@ -1,6 +1,0 @@
-pure-word valuation checks (3x+1 D>0): {'words': 26788, 'sum_odd v2(3C+D)=S': 26788, 'v2(C_t)=zero-run': 26788, 'v3(C_t)=0': 26788}
-families: {('neg 3x+1 (D<0)', 'product id', True): 3, ('neg 3x+1 (D<0)', 'sum_odd v2(mX+dD)=S', True): 3, ('3x+5', 'product id', True): 9, ('3x+5', 'sum_odd v2(mX+dD)=S', True): 9, ('3x+7', 'product id', True): 5, ('3x+7', 'sum_odd v2(mX+dD)=S', True): 5, ('3x+13', 'product id', True): 13, ('3x+13', 'sum_odd v2(mX+dD)=S', True): 13, ('5x+1', 'product id', True): 4, ('5x+1', 'sum_odd v2(mX+dD)=S', True): 4}
-rows 26788  time 8.1s
-  sum_odd s2 C_{t+1} = (1)*sum_odd s2 C   (violations on all 26788 words: 0)
-  zero-run sum l(l+1)/2 = (1)*sum v2 C   (violations on all 26788 words: 0)
-independent: 28 of 30   time 8.6s

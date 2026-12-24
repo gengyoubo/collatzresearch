@@ -1,0 +1,13 @@
+# K=1: simulations=1998, max x-bound=1
+# K=2: simulations=5383, max x-bound=461
+# K=3: simulations=12989, max x-bound=4515
+# K=4: simulations=13739, max x-bound=1769
+# K=5: simulations=26387, max x-bound=6535
+# K=6: simulations=29549, max x-bound=5960
+2 -1 3 3 5 [1, 2] [5, 7]
+2 1 5 5 1 [1, 4] [1, 3]
+2 1 181 15 27 [3, 12] [27, 611]
+2 1 181 15 35 [6, 9] [35, 99]
+3 1 5 7 13 [1, 1, 5] [13, 33, 83]
+3 1 5 7 17 [1, 3, 3] [17, 43, 27]
+# K=1 cycles found: 1998  all of form a=2^S-c, x=1: True

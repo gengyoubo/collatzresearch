@@ -16,7 +16,11 @@ import Mathlib.NumberTheory.DiophantineApproximation.Basic
   则 F 在全部剩余类上取同一个值，且 ΔΦ(x) → 0。所以不存在无限集 S 与 ε > 0
   使 ΔΦ ≥ ε 在 S 上成立（`G3.B_no_uniform`）。
 
-两者都**已证明**（`G3.A_holds`、`G3.B_holds`）。
+* **G3.C（定理 C）**：Φ(x) = H (x mod 2ᵏ) (log x)，每个 H r 一致连续，
+  ΔΦ(x) ≥ 0 对一切 x ≥ X₀ 成立 ⇒ ΔΦ(x) → 0（`G3.C_holds`、`G3.C_no_uniform`）。
+  它推广 G3.B：剩余类各自拥有尺寸函数也逃不出这个渐近障碍。
+
+三者都**已证明**（`G3.A_holds`、`G3.B_holds`、`G3.C_holds`）。
 
 定理 B 的证明与笔记的路线略有不同：笔记用了定量稠密性引理（引理 B2）和
 de Bruijn 图同构（命题 B5）。这里只需要两个目标 +log 2 与 −log(3/2)，
@@ -622,5 +626,382 @@ theorem G3.A_holds : G3.A := by
     exact hzε
   · rw [dP0 z hz (by omega), hc, zero_mul, neg_zero] at hzε
     exact hzε
+
+/-! ## G3.C：剩余类依赖的尺寸函数 Φ(x) = H (x mod 2ᵏ) (log x)
+
+研究笔记：`research_notes/剩余类依赖的尺寸函数/report.md`（定理 C）。
+
+两点证书在这里失效：P₀ 与 P₋₁ 约束的是不同的函数 H 0 与 H (2ᵏ−1)。
+替代办法是沿真实的整数轨道走：Terras 双射给出从剩余类 r 出发、
+先走 a 个奇数步、再走 b 个偶数步、最后落在剩余类 s 的整数 y。
+沿 y + 2^{n+k}·m 的轨道，ΔΦ ≥ 0 逐步累加，**没有逐步误差**；
+m → ∞ 时 log Tⁿ − log 恰好趋于 A·log 3 − n·log 2。
+最后只需要 `approx_lam_mu`，乘以 k+1 以吸收固定前缀。 -/
+
+/-- 剩余类依赖的势函数 Φ(x) = H (x mod 2ᵏ) (log x)。 -/
+noncomputable def rpot (k : ℕ) (H : ℕ → ℝ → ℝ) (x : ℕ) : ℝ :=
+  H (x % 2 ^ k) (Real.log x)
+
+/-- 增量 Φ(T x) − Φ(x)。 -/
+noncomputable def drpot (k : ℕ) (H : ℕ → ℝ → ℝ) (x : ℕ) : ℝ :=
+  rpot k H (T x) - rpot k H x
+
+/-- **G3.C（定理 C）**：每个 H r 一致连续，Φ 最终单调不减 ⇒ ΔΦ → 0。 -/
+def G3.C : Prop :=
+  ∀ (k X₀ : ℕ) (H : ℕ → ℝ → ℝ) (t₀ : ℝ),
+    (∀ r < 2 ^ k, UniformContinuousOn (H r) (Set.Ici t₀)) →
+    (∀ x, X₀ ≤ x → 0 ≤ drpot k H x) →
+    Tendsto (drpot k H) atTop (𝓝 0)
+
+/-- 沿轨道累加：中间点都 ≥ X₀ 时 Φ(y) ≤ Φ(Tⁿ y)。 -/
+theorem rpot_iter_mono {k X₀ : ℕ} {H : ℕ → ℝ → ℝ}
+    (hH : ∀ x, X₀ ≤ x → 0 ≤ drpot k H x) :
+    ∀ n y, (∀ j < n, X₀ ≤ T^[j] y) → rpot k H y ≤ rpot k H (T^[n] y) := by
+  intro n
+  induction n with
+  | zero => intro y _; simp
+  | succ n ih =>
+    intro y hy
+    have h1 := ih y (fun j hj => hy j (by omega))
+    have h2 := hH (T^[n] y) (hy n (by omega))
+    rw [Function.iterate_succ_apply']
+    simp only [drpot] at h2
+    linarith
+
+/-- Terras：从剩余类 r 出发，走 a 个奇数步、b 个偶数步（之前先走 r 自己的 k 步），
+落在剩余类 s。 -/
+theorem word_realize (k r s a b : ℕ) :
+    ∃ y, y < 2 ^ (k + a + b + k) ∧ y % 2 ^ k = r % 2 ^ k ∧
+      T^[k + a + b] y % 2 ^ k = s % 2 ^ k ∧ oddCount (k + a + b) y = oddCount k r + a := by
+  let w : Fin (k + a + b + k) → Fin 2 := fun i =>
+    ⟨if (i : ℕ) < k then T^[i] r % 2 else if (i : ℕ) < k + a then 1
+      else if (i : ℕ) < k + a + b then 0 else T^[(i : ℕ) - (k + a + b)] s % 2,
+      by split_ifs <;> first | exact Nat.mod_lt _ (by norm_num) | norm_num⟩
+  obtain ⟨y, hylt, hy⟩ := cor_2_3 (k + a + b + k) w
+  have hyv : ∀ i (hi : i < k + a + b + k), T^[i] y % 2 =
+      if i < k then T^[i] r % 2 else if i < k + a then 1
+      else if i < k + a + b then 0 else T^[i - (k + a + b)] s % 2 :=
+    fun i hi => congrArg Fin.val (congrFun hy ⟨i, hi⟩)
+  have hpre : ∀ i < k, T^[i] y % 2 = T^[i] r % 2 := by
+    intro i hi
+    rw [hyv i (by omega), if_pos hi]
+  refine ⟨y, hylt, mod_eq_of_parity hpre, mod_eq_of_parity fun i hi => ?_, ?_⟩
+  · rw [← Function.iterate_add_apply, hyv (i + (k + a + b)) (by omega),
+      if_neg (show ¬ (i + (k + a + b) < k) by omega),
+      if_neg (show ¬ (i + (k + a + b) < k + a) by omega),
+      if_neg (show ¬ (i + (k + a + b) < k + a + b) by omega), Nat.add_sub_cancel]
+  · have h0 : oddCount k y = oddCount k r := (oddCount_rem_congr hpre).1
+    have h1 : ∀ j, j ≤ a → oddCount (k + j) y = oddCount k r + j := by
+      intro j
+      induction j with
+      | zero => intro _; simpa using h0
+      | succ j ih =>
+        intro hj
+        have hpar : T^[k + j] y % 2 = 1 := by
+          rw [hyv (k + j) (by omega), if_neg (show ¬ (k + j < k) by omega),
+            if_pos (show k + j < k + a by omega)]
+        rw [show k + (j + 1) = k + j + 1 by omega, oddCount, ih (by omega)]
+        omega
+    have h2 : ∀ j, j ≤ b → oddCount (k + a + j) y = oddCount k r + a := by
+      intro j
+      induction j with
+      | zero => intro _; simpa using h1 a le_rfl
+      | succ j ih =>
+        intro hj
+        have hpar : T^[k + a + j] y % 2 = 0 := by
+          rw [hyv (k + a + j) (by omega), if_neg (show ¬ (k + a + j < k) by omega),
+            if_neg (show ¬ (k + a + j < k + a) by omega),
+            if_pos (show k + a + j < k + a + b by omega)]
+        rw [show k + a + (j + 1) = k + a + j + 1 by omega, oddCount, ih (by omega)]
+        omega
+    exact h2 b le_rfl
+
+/-- log(u + B m) − log(v + P m) → log B − log P。 -/
+theorem log_affine_tendsto {u v B P : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (hB : 0 < B) (hP : 0 < P) :
+    Tendsto (fun m : ℕ => Real.log (u + B * m) - Real.log (v + P * m)) atTop
+      (𝓝 (Real.log B - Real.log P)) := by
+  have h1 := (tendsto_const_div_atTop_nhds_zero_nat u).add_const B
+  have h2 := (tendsto_const_div_atTop_nhds_zero_nat v).add_const P
+  rw [zero_add] at h1 h2
+  refine ((h1.log hB.ne').sub (h2.log hP.ne')).congr' ?_
+  filter_upwards [eventually_ge_atTop 1] with m hm
+  have hm' : (0 : ℝ) < m := by exact_mod_cast hm
+  have p1 : 0 < u / m + B := by have := div_nonneg hu hm'.le; linarith
+  have p2 : 0 < v / m + P := by have := div_nonneg hv hm'.le; linarith
+  have e1 : u + B * m = (u / m + B) * m := by rw [add_mul, div_mul_cancel₀ u hm'.ne']
+  have e2 : v + P * m = (v / m + P) * m := by rw [add_mul, div_mul_cancel₀ v hm'.ne']
+  rw [e1, e2, Real.log_mul p1.ne' hm'.ne', Real.log_mul p2.ne' hm'.ne']
+  ring
+
+/-- 移位不等式：从剩余类 r 到剩余类 s，移位 (c_r + a)·log 3 − (k + a + b)·log 2，
+其中 c_r 是 r 前 k 步的奇数步个数。 -/
+theorem shift_le {k X₀ : ℕ} {H : ℕ → ℝ → ℝ} {t₀ : ℝ}
+    (hU : ∀ r < 2 ^ k, UniformContinuousOn (H r) (Set.Ici t₀))
+    (hH : ∀ x, X₀ ≤ x → 0 ≤ drpot k H x) (r s a b : ℕ) :
+    ∀ ε > 0, ∃ T0, ∀ t ≥ T0,
+      H (r % 2 ^ k) t ≤ H (s % 2 ^ k)
+        (t + (((oddCount k r + a : ℕ) : ℝ) * Real.log 3 - ((k + a + b : ℕ) : ℝ) * Real.log 2))
+        + ε := by
+  intro ε hε
+  obtain ⟨y, hylt, hy1, hy2, hyA⟩ := word_realize k r s a b
+  obtain ⟨n, hn⟩ : ∃ n, n = k + a + b := ⟨_, rfl⟩
+  obtain ⟨A, hA⟩ : ∃ A, A = oddCount k r + a := ⟨_, rfl⟩
+  rw [← hn] at hylt hy2 hyA ⊢
+  rw [← hA] at hyA ⊢
+  have hPpos : (0 : ℝ) < (2 : ℝ) ^ (n + k) := by positivity
+  -- 沿整数轨道 y + 2^{n+k}·m 的单调性（无逐步误差）
+  have hlift : ∀ m : ℕ, X₀ ≤ m →
+      H (r % 2 ^ k) (Real.log ((y : ℝ) + 2 ^ (n + k) * m)) ≤
+        H (s % 2 ^ k) (Real.log (((T^[n] y : ℕ) : ℝ) + 2 ^ k * 3 ^ A * m)) := by
+    intro m hm
+    have hres0 : (y + 2 ^ (n + k) * m) % 2 ^ k = r % 2 ^ k := by
+      rw [show 2 ^ (n + k) * m = 2 ^ k * (2 ^ n * m) by rw [pow_add]; ring,
+        Nat.add_mul_mod_self_left, hy1]
+    have hTn : T^[n] (y + 2 ^ (n + k) * m) = T^[n] y + 2 ^ k * 3 ^ oddCount n y * m :=
+      T_iter_add y m n k
+    rw [hyA] at hTn
+    have hres1 : T^[n] (y + 2 ^ (n + k) * m) % 2 ^ k = s % 2 ^ k := by
+      rw [hTn, show 2 ^ k * 3 ^ A * m = 2 ^ k * (3 ^ A * m) by ring,
+        Nat.add_mul_mod_self_left, hy2]
+    have hbig : ∀ j < n, X₀ ≤ T^[j] (y + 2 ^ (n + k) * m) := by
+      intro j hj
+      rw [show n + k = j + (n + k - j) by omega, T_iter_add]
+      have h3 : m ≤ 2 ^ (n + k - j) * 3 ^ oddCount j y * m :=
+        Nat.le_mul_of_pos_left m (by positivity)
+      exact le_trans hm (le_trans h3 (Nat.le_add_left _ _))
+    have hmono := rpot_iter_mono hH n _ hbig
+    simp only [rpot] at hmono
+    rw [hres0, hres1, hTn] at hmono
+    push_cast at hmono
+    exact hmono
+  -- m → ∞ 时的移位
+  set D : ℝ := (A : ℝ) * Real.log 3 - (n : ℝ) * Real.log 2 with hD
+  have hlim := log_affine_tendsto (u := ((T^[n] y : ℕ) : ℝ)) (v := (y : ℝ))
+    (B := (2 : ℝ) ^ k * 3 ^ A) (P := (2 : ℝ) ^ (n + k))
+    (Nat.cast_nonneg _) (Nat.cast_nonneg _) (by positivity) hPpos
+  have hBP : Real.log ((2 : ℝ) ^ k * 3 ^ A) - Real.log ((2 : ℝ) ^ (n + k)) = D := by
+    rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow,
+      Real.log_pow, hD]
+    push_cast
+    ring
+  rw [hBP] at hlim
+  -- 两个一致连续模
+  obtain ⟨δ1, hδ1, hU1⟩ := Metric.uniformContinuousOn_iff.1
+    (hU (r % 2 ^ k) (Nat.mod_lt _ (Nat.two_pow_pos k))) (ε / 2) (by linarith)
+  obtain ⟨δ2, hδ2, hU2⟩ := Metric.uniformContinuousOn_iff.1
+    (hU (s % 2 ^ k) (Nat.mod_lt _ (Nat.two_pow_pos k))) (ε / 2) (by linarith)
+  obtain ⟨δ, hδ, hδ1', hδ2'⟩ : ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ1 ∧ δ ≤ δ2 :=
+    ⟨min δ1 δ2, lt_min hδ1 hδ2, min_le_left _ _, min_le_right _ _⟩
+  obtain ⟨M1, hM1⟩ := Metric.tendsto_atTop.1 hlim (δ / 2) (by linarith)
+  refine ⟨max (t₀ + |D| + δ) (max ((2 : ℝ) ^ (n + k) * ((M1 : ℝ) + X₀ + 1))
+    (4 * (2 : ℝ) ^ (n + k) / δ)), fun t ht => ?_⟩
+  have ht1 : t₀ + |D| + δ ≤ t := le_trans (le_max_left _ _) ht
+  have ht2 : (2 : ℝ) ^ (n + k) * ((M1 : ℝ) + X₀ + 1) ≤ t :=
+    le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) ht
+  have ht3 : 4 * (2 : ℝ) ^ (n + k) / δ ≤ t :=
+    le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) ht
+  have hE := Real.exp_pos t
+  have hexp := Real.add_one_le_exp t
+  have hDabs := neg_abs_le D
+  have hDabs' := abs_nonneg D
+  -- 取 q = ⌈eᵗ / 2^{n+k}⌉，x = y + 2^{n+k} q
+  set q := ⌈Real.exp t / (2 : ℝ) ^ (n + k)⌉₊ with hq
+  have hq1 : Real.exp t / (2 : ℝ) ^ (n + k) ≤ q := Nat.le_ceil _
+  have hq2 : (q : ℝ) < Real.exp t / (2 : ℝ) ^ (n + k) + 1 := Nat.ceil_lt_add_one (by positivity)
+  have hqlo : Real.exp t ≤ (q : ℝ) * (2 : ℝ) ^ (n + k) := (div_le_iff₀ hPpos).1 hq1
+  have hqhi : ((q : ℝ) - 1) * (2 : ℝ) ^ (n + k) < Real.exp t :=
+    (lt_div_iff₀ hPpos).1 (show (q : ℝ) - 1 < Real.exp t / (2 : ℝ) ^ (n + k) by linarith)
+  have hqbig : (M1 : ℝ) + X₀ + 1 ≤ q := by
+    have : (M1 : ℝ) + X₀ + 1 ≤ Real.exp t / (2 : ℝ) ^ (n + k) := by
+      rw [le_div_iff₀ hPpos]; linarith
+    linarith
+  have hM1n : (0 : ℝ) ≤ M1 := Nat.cast_nonneg M1
+  have hX0n : (0 : ℝ) ≤ X₀ := Nat.cast_nonneg X₀
+  have hqM : M1 ≤ q := by exact_mod_cast (show (M1 : ℝ) ≤ q by linarith)
+  have hqX : X₀ ≤ q := by exact_mod_cast (show (X₀ : ℝ) ≤ q by linarith)
+  have hyr : (y : ℝ) < (2 : ℝ) ^ (n + k) := by exact_mod_cast hylt
+  have hyn : (0 : ℝ) ≤ y := Nat.cast_nonneg y
+  have hxlo : Real.exp t ≤ (y : ℝ) + (2 : ℝ) ^ (n + k) * q := by linarith
+  have hxhi : (y : ℝ) + (2 : ℝ) ^ (n + k) * q ≤ Real.exp t + 2 * (2 : ℝ) ^ (n + k) := by
+    linarith
+  obtain ⟨hl0, hl1⟩ := log_near hxlo hxhi
+  have hsmall : 2 * (2 : ℝ) ^ (n + k) / Real.exp t < δ / 2 := by
+    rw [div_lt_iff₀ hE]
+    have h4 := (div_le_iff₀ hδ).1 ht3
+    have h5 : δ * t < δ * Real.exp t := mul_lt_mul_of_pos_left (by linarith) hδ
+    linarith
+  have hM : |Real.log (((T^[n] y : ℕ) : ℝ) + 2 ^ k * 3 ^ A * q) -
+      Real.log ((y : ℝ) + 2 ^ (n + k) * q) - D| < δ / 2 := by
+    have := hM1 q hqM
+    rwa [Real.dist_eq] at this
+  have hM' := abs_lt.1 hM
+  have hl := hlift q hqX
+  have hU1' := hU1 t (show t₀ ≤ t by linarith)
+    (Real.log ((y : ℝ) + 2 ^ (n + k) * q))
+    (show t₀ ≤ Real.log ((y : ℝ) + 2 ^ (n + k) * q) by linarith)
+    (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith)
+  have hU2' := hU2 (Real.log (((T^[n] y : ℕ) : ℝ) + 2 ^ k * 3 ^ A * q))
+    (show t₀ ≤ Real.log (((T^[n] y : ℕ) : ℝ) + 2 ^ k * 3 ^ A * q) by linarith [hM'.1])
+    (t + D) (show t₀ ≤ t + D by linarith)
+    (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith [hM'.1, hM'.2])
+  rw [Real.dist_eq, abs_lt] at hU1' hU2'
+  linarith [hU1'.1, hU1'.2, hU2'.1, hU2'.2]
+
+/-- T x mod 2ᵏ 只依赖 x mod 2^{k+1}。 -/
+theorem T_mod_reduce (k x : ℕ) : T x % 2 ^ k = T (x % 2 ^ (k + 1)) % 2 ^ k := by
+  conv_lhs => rw [← Nat.mod_add_div x (2 ^ (k + 1))]
+  rw [show 2 ^ (k + 1) * (x / 2 ^ (k + 1)) = 2 * (2 ^ k * (x / 2 ^ (k + 1))) by
+      rw [pow_succ]; ring,
+    T_add_two_mul,
+    show 3 ^ (x % 2 ^ (k + 1) % 2) * (2 ^ k * (x / 2 ^ (k + 1))) =
+      2 ^ k * (3 ^ (x % 2 ^ (k + 1) % 2) * (x / 2 ^ (k + 1))) by ring,
+    Nat.add_mul_mod_self_left]
+
+/-- log T n = log n + (n mod 2)·log 3 − log 2 + ρ，0 ≤ ρ ≤ 1/n。 -/
+theorem log_T_gen {n : ℕ} (hn : 0 < n) :
+    ∃ ρ, Real.log (T n) = Real.log n + ((n % 2 : ℕ) : ℝ) * Real.log 3 - Real.log 2 + ρ ∧
+      0 ≤ ρ ∧ ρ ≤ 1 / n := by
+  have hl : Real.log (3 / 2) = Real.log 3 - Real.log 2 :=
+    Real.log_div (by norm_num) (by norm_num)
+  rcases Nat.mod_two_eq_zero_or_one n with h | h
+  · refine ⟨0, ?_, le_refl 0, by positivity⟩
+    rw [log_T_even h hn, h]
+    simp
+  · obtain ⟨r, hr, hr0, hr1⟩ := log_T_odd h
+    refine ⟨r, ?_, hr0, hr1⟩
+    rw [hr, h, hl]
+    push_cast
+    ring
+
+/-- 对单个边类 x ≡ e (mod 2^{k+1})，ΔΦ 最终 < ε。 -/
+theorem edge_small {k X₀ : ℕ} {H : ℕ → ℝ → ℝ} {t₀ : ℝ}
+    (hU : ∀ r < 2 ^ k, UniformContinuousOn (H r) (Set.Ici t₀))
+    (hH : ∀ x, X₀ ≤ x → 0 ≤ drpot k H x) (e : ℕ) :
+    ∀ ε > 0, ∃ N : ℕ, ∀ x ≥ N, x % 2 ^ (k + 1) = e % 2 ^ (k + 1) → drpot k H x < ε := by
+  intro ε hε
+  have hl3 : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)
+  have hμ := mu_pos
+  have hl : Real.log (3 / 2) = Real.log 3 - Real.log 2 :=
+    Real.log_div (by norm_num) (by norm_num)
+  obtain ⟨δ, hδ, hδU⟩ := Metric.uniformContinuousOn_iff.1
+    (hU (e % 2 ^ k) (Nat.mod_lt _ (Nat.two_pow_pos k))) (ε / 2) (by linarith)
+  -- 近零组合 (a₀+1)·log(3/2) − (b₀+1)·log 2，再乘 k+1
+  have hk1 : (0 : ℝ) < 2 * ((k : ℝ) + 1) := by positivity
+  obtain ⟨a0, b0, hab0⟩ := approx_lam_mu (div_pos hδ hk1)
+  have hd := (lt_div_iff₀ hk1).1 hab0
+  obtain ⟨d, hd_def⟩ : ∃ d, d = ((a0 : ℝ) + 1) * Real.log (3 / 2) - ((b0 : ℝ) + 1) * Real.log 2 :=
+    ⟨_, rfl⟩
+  rw [← hd_def] at hd
+  have hkd : |((k : ℝ) + 1) * d| < δ / 2 := by
+    rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < (k : ℝ) + 1)]
+    linarith
+  have hkd' := abs_lt.1 hkd
+  -- 选 a, b，使闭合后的移位恰为 (k+1)·d
+  obtain ⟨c, hc⟩ : ∃ c, oddCount k (T e) = c := ⟨_, rfl⟩
+  have hck : c ≤ k := by rw [← hc]; exact oddCount_le (T e) k
+  obtain ⟨ι, hι⟩ : ∃ ι, e % 2 = ι := ⟨_, rfl⟩
+  have hι1 : ι ≤ 1 := by omega
+  obtain ⟨P1, hP1⟩ : ∃ P1, P1 = (k + 1) * (a0 + 1) := ⟨_, rfl⟩
+  obtain ⟨P2, hP2⟩ : ∃ P2, P2 = (k + 1) * (b0 + 1) := ⟨_, rfl⟩
+  have hP1k : k + 1 ≤ P1 := by rw [hP1]; exact Nat.le_mul_of_pos_right (k + 1) (by omega)
+  have hP2k : k + 1 ≤ P2 := by rw [hP2]; exact Nat.le_mul_of_pos_right (k + 1) (by omega)
+  obtain ⟨a, b, hab1, hab2⟩ : ∃ a b : ℕ, c + a + ι = P1 ∧ k + a + b + 1 = P1 + P2 :=
+    ⟨P1 - c - ι, P2 - (k + 1) + c + ι, by omega, by omega⟩
+  have hc1 : (c : ℝ) + a + ι = ((k : ℝ) + 1) * ((a0 : ℝ) + 1) := by
+    have h : c + a + ι = (k + 1) * (a0 + 1) := hab1.trans hP1
+    exact_mod_cast h
+  have hc2 : (k : ℝ) + a + b + 1 =
+      ((k : ℝ) + 1) * ((a0 : ℝ) + 1) + ((k : ℝ) + 1) * ((b0 : ℝ) + 1) := by
+    have h : k + a + b + 1 = (k + 1) * (a0 + 1) + (k + 1) * (b0 + 1) := by
+      rw [hab2, hP1, hP2]
+    exact_mod_cast h
+  obtain ⟨T0, hT0⟩ := shift_le hU hH (T e) e a b (ε / 2) (by linarith)
+  rw [hc] at hT0
+  -- 取 N
+  obtain ⟨L, hL⟩ : ∃ L, L = max (T0 + Real.log 2) (t₀ + δ) := ⟨_, rfl⟩
+  have hL1 : T0 + Real.log 2 ≤ L := by rw [hL]; exact le_max_left _ _
+  have hL2 : t₀ + δ ≤ L := by rw [hL]; exact le_max_right _ _
+  refine ⟨⌈Real.exp L⌉₊ + ⌈2 / δ⌉₊ + 1, fun x hx hxe => ?_⟩
+  have hx1 : 1 ≤ x := by omega
+  have hxpos : (0 : ℝ) < x := by exact_mod_cast hx1
+  have hxL : Real.exp L ≤ (x : ℝ) := by
+    have h1 := Nat.le_ceil (Real.exp L)
+    have h2 : ((⌈Real.exp L⌉₊ : ℕ) : ℝ) ≤ x := by
+      exact_mod_cast (show ⌈Real.exp L⌉₊ ≤ x by omega)
+    linarith
+  have hxδ : 1 / (x : ℝ) < δ / 2 := by
+    have h1 := Nat.le_ceil (2 / δ)
+    have h2 : ((⌈2 / δ⌉₊ : ℕ) : ℝ) + 1 ≤ x := by
+      exact_mod_cast (show ⌈2 / δ⌉₊ + 1 ≤ x by omega)
+    have h3 : 2 / δ < (x : ℝ) := by linarith
+    have h4 := (div_lt_iff₀ hδ).1 h3
+    rw [div_lt_iff₀ hxpos]
+    linarith
+  have hlogL : L ≤ Real.log x := (Real.le_log_iff_exp_le hxpos).2 hxL
+  -- x 的剩余类
+  have hdvd1 : 2 ^ k ∣ 2 ^ (k + 1) := pow_dvd_pow 2 (Nat.le_succ k)
+  have hdvd2 : 2 ∣ 2 ^ (k + 1) := dvd_pow_self 2 (Nat.succ_ne_zero k)
+  have hr : x % 2 ^ k = e % 2 ^ k := by
+    rw [← Nat.mod_mod_of_dvd x hdvd1, hxe, Nat.mod_mod_of_dvd e hdvd1]
+  have hs : T x % 2 ^ k = T e % 2 ^ k := by
+    rw [T_mod_reduce k x, hxe, ← T_mod_reduce k e]
+  have hpar : x % 2 = ι := by
+    rw [← hι, ← Nat.mod_mod_of_dvd x hdvd2, hxe, Nat.mod_mod_of_dvd e hdvd2]
+  have hdr : drpot k H x = H (T e % 2 ^ k) (Real.log (T x)) - H (e % 2 ^ k) (Real.log x) := by
+    simp only [drpot, rpot]
+    rw [hr, hs]
+  obtain ⟨ρ, hlogT, hρ0, hρ1⟩ := log_T_gen (show 0 < x by omega)
+  rw [hpar] at hlogT
+  have hιn : (0 : ℝ) ≤ ι := Nat.cast_nonneg ι
+  have hιl3 : (0 : ℝ) ≤ (ι : ℝ) * Real.log 3 := mul_nonneg hιn hl3
+  -- 闭合后的总移位
+  obtain ⟨z, hz⟩ : ∃ z, z = Real.log (T x) +
+      (((c + a : ℕ) : ℝ) * Real.log 3 - ((k + a + b : ℕ) : ℝ) * Real.log 2) := ⟨_, rfl⟩
+  have hkey : z - Real.log x = ((k : ℝ) + 1) * d + ρ := by
+    rw [hz, hlogT, hd_def, hl]
+    push_cast
+    linear_combination (Real.log 3) * hc1 - (Real.log 2) * hc2
+  have htT0 : T0 ≤ Real.log (T x) := by rw [hlogT]; linarith
+  have h1 := hT0 (Real.log (T x)) htT0
+  rw [← hz] at h1
+  have hzlo : -δ < z - Real.log x := by rw [hkey]; linarith
+  have hzhi : z - Real.log x < δ := by rw [hkey]; linarith
+  have h2 := hδU z (show t₀ ≤ z by linarith) (Real.log x) (show t₀ ≤ Real.log x by linarith)
+    (by rw [Real.dist_eq, abs_lt]; exact ⟨hzlo, hzhi⟩)
+  rw [Real.dist_eq, abs_lt] at h2
+  rw [hdr]
+  linarith [h2.1, h2.2]
+
+theorem G3.C_holds : G3.C := by
+  intro k X₀ H t₀ hU hH
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  have hall : ∀ e : Fin (2 ^ (k + 1)), ∃ N : ℕ, ∀ x ≥ N,
+      x % 2 ^ (k + 1) = (e : ℕ) % 2 ^ (k + 1) → drpot k H x < ε :=
+    fun e => edge_small hU hH e ε hε
+  choose N hN using hall
+  refine ⟨X₀ + Finset.univ.sup N, fun x hx => ?_⟩
+  have hlt : x % 2 ^ (k + 1) < 2 ^ (k + 1) := Nat.mod_lt _ (Nat.two_pow_pos _)
+  have hle : N ⟨x % 2 ^ (k + 1), hlt⟩ ≤ Finset.univ.sup N := Finset.le_sup (Finset.mem_univ _)
+  have h1 := hN ⟨x % 2 ^ (k + 1), hlt⟩ x (by omega) (Nat.mod_mod x _).symm
+  have h0 := hH x (by omega)
+  rw [Real.dist_eq, sub_zero, abs_lt]
+  constructor <;> linarith
+
+/-- 定理 C 的推论：不存在无限集 S 与 ε > 0 使 ΔΦ ≥ ε 在 S 上成立。 -/
+theorem G3.C_no_uniform {k X₀ : ℕ} {H : ℕ → ℝ → ℝ} {t₀ : ℝ}
+    (hU : ∀ r < 2 ^ k, UniformContinuousOn (H r) (Set.Ici t₀))
+    (hH : ∀ x, X₀ ≤ x → 0 ≤ drpot k H x)
+    {S : Set ℕ} (hS : S.Infinite) {ε : ℝ} (hε : 0 < ε) :
+    ¬ ∀ x ∈ S, ε ≤ drpot k H x := by
+  intro h
+  have ht := G3.C_holds k X₀ H t₀ hU hH
+  rw [Metric.tendsto_atTop] at ht
+  obtain ⟨N, hN⟩ := ht ε hε
+  obtain ⟨x, hxS, hxN⟩ := hS.exists_gt N
+  have h1 := hN x hxN.le
+  rw [Real.dist_eq, sub_zero, abs_lt] at h1
+  have h2 := h x hxS
+  linarith [h1.2]
 
 end Collatz

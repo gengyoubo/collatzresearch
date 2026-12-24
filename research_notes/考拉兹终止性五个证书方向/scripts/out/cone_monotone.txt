@@ -1,0 +1,5 @@
+rotation by pi is K-nonnegative: True  trace = -1.0
+tr(rot * I) = -1.0 < 0  => trace monotonicity fails on K
+random pairs with rho(A) < rho(B): 0 / 20000
+random pairs with rho(A) == rho(B) although A != B: 0
+random K-nonneg X, D with tr(X D) < 0: 977 / 20000

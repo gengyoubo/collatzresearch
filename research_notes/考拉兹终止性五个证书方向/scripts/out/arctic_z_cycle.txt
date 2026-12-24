@@ -3,3 +3,4 @@ dim=2 K=8 strict=ad T: unsat
 dim=2 K=8 strict=c T: unsat
 dim=3 K=8 strict=bd T: unknown
 dim=3 K=8 strict=ad T: unknown
+dim=3 K=8 strict=c T: unknown

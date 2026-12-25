@@ -1,3 +1,0 @@
-LTR T: rule-strict feasible: ['ae', 'af', 'ag', 'be', 'bf', 'bg', 'ce', 'cf', 'cg']; weakly compatible AND violating bd->fd: None
-LTR T': rule-strict feasible: ['ae', 'af', 'ag', 'be', 'bf', 'bg', 'ce', 'cf', 'cg']
-RTL T: rule-strict feasible: ['ad', 'bd', 'ae', 'af', 'ag', 'be', 'bf', 'bg']; weakly compatible AND violating bd->fd: {'a': (0, 1), 'd': (0, -2), 'b': (1, 0), 'g': (0, -2), 'e': (0, 1), 'f': (0, 1), 'c': (0, -2)}

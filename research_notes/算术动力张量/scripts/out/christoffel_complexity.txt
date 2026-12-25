@@ -1,4 +1,0 @@
-S=22 R=14: Christoffel runs=8 LZ=5 H4=0.541 | random: runs=5.3 LZ=6.6 H4=0.842
-S=41 R=26: Christoffel runs=15 LZ=6 H4=0.546 | random: runs=9.6 LZ=9.4 H4=0.890
-S=65 R=41: Christoffel runs=24 LZ=6 H4=0.553 | random: runs=15.2 LZ=12.6 H4=0.916
-S=106 R=67: Christoffel runs=39 LZ=6 H4=0.550 | random: runs=24.7 LZ=17.8 H4=0.930

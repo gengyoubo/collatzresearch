@@ -1,7 +1,0 @@
-k=1: n=6 -> m=5 (1 odd steps, 2 steps)   cbad  ~  cabd
-k=2: n=18 -> m=20 (5 odd steps, 8 steps)   caabad  ~  cabaad
-k=3: n=105 -> m=101 (5 odd steps, 8 steps)   cbabaabd  ~  cbaababd
-k=4: n=674 -> m=650 (34 odd steps, 54 steps)   cababaaabad  ~  cabaaababad
-k=5: n=319911 -> m=316295 (41 odd steps, 65 steps)   caabbbaaaabbabaabbbd  ~  caabbabaabbbaaaabbbd
-k=6: n=2101375 -> m=2130047 (12 odd steps, 19 steps)   caaaaaaaabaaaaabbbbbbbd  ~  caaaaabaaaaaaaabbbbbbbd
-k=7: n=5779333 -> m=5791493 (53 odd steps, 84 steps)   cabbaaaaababbbbbaaaababd  ~  cabbaaaababbbbbaaaaababd

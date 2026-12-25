@@ -1,3 +1,0 @@
-{"status": "QED", "rounds": 3, "problem": "T-3mod8(orig,pysat)", "params": "natural d=3 rw=11"}
-{"status": "TIMEOUT>900s", "problem": "T-3mod8'same", "params": "natural d=3 rw=11"}
-{"status": "QED", "rounds": 3, "problem": "T-3mod8'conj", "params": "natural d=3 rw=11"}

@@ -126,3 +126,5 @@
 
 ## 后续
 组合复杂度与 c mod D 的检验见 `complexity_vs_cmodD.md`。
+
+跨位置耦合张量 B、C、I_ℓ 的检验见 `coupled_tensor.md`：它们仍受局部–全局定理约束；整数敏感部分只有 D | c 与 2 进距离律 v₂(x_i−x_j)=LCP。

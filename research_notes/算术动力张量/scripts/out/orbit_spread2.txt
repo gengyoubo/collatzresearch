@@ -1,0 +1,27 @@
+=== (a) the 2-adic ledger vs the truth ===
+S= 13 R=  8 D=       1631 N=     1287
+   jumps J: min 2  median 6  max 10 of 13
+   ledger bound  S*log2D - sum g(g-1)/2 : min 93.7  median 127.7   (S*log2D = 138.7)
+   truth max_w Lambda = 46.9   -> ledger overshoots the truth by 2.00x at best
+   per S: ledger_min/S = 7.21,  truth/S = 3.610
+S= 16 R= 10 D=       6487 N=     8008
+   jumps J: min 2  median 8  max 14 of 16
+   ledger bound  S*log2D - sum g(g-1)/2 : min 136.6  median 190.6   (S*log2D = 202.6)
+   truth max_w Lambda = 73.2   -> ledger overshoots the truth by 1.87x at best
+   per S: ledger_min/S = 8.54,  truth/S = 4.573
+S= 19 R= 11 D=     347141 N=    75582
+   jumps J: min 2  median 9  max 16 of 19
+   ledger bound  S*log2D - sum g(g-1)/2 : min 213.7  median 332.7   (S*log2D = 349.7)
+   truth max_w Lambda = 108.9   -> ledger overshoots the truth by 1.96x at best
+   per S: ledger_min/S = 11.25,  truth/S = 5.731
+S= 21 R= 13 D=     502829 N=   203490
+   jumps J: min 3  median 11  max 19 of 21
+   ledger bound  S*log2D - sum g(g-1)/2 : min 282.7  median 378.7   (S*log2D = 397.7)
+   truth max_w Lambda = 125.6   -> ledger overshoots the truth by 2.25x at best
+   per S: ledger_min/S = 13.46,  truth/S = 5.983
+
+=== (b) free r: does the statement survive decoupling r from w? ===
+S=13 R=8 D=1631: free-r  max over 200 random words and all r != 0 of Lambda(w,r) = 64.4  = 4.955 S   (word 1100000111111)
+S=15 R=9 D=13085: free-r  max over 200 random words and all r != 0 of Lambda(w,r) = 93.0  = 6.199 S   (word 111111110000010)
+S=16 R=10 D=6487: free-r  max over 200 random words and all r != 0 of Lambda(w,r) = 85.0  = 5.310 S   (word 0000011111011111)
+S=17 R=10 D=72023: free-r  max over 200 random words and all r != 0 of Lambda(w,r) = 121.3  = 7.137 S   (word 10111110000001111)

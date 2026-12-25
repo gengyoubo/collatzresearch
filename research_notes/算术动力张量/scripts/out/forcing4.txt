@@ -1,0 +1,56 @@
+==============================================================================
+(5) THE EXCHANGE RATE: one inequality that splits the two halves
+==============================================================================
+  entropy margin at (S,R)       : log2(N) - S = -(1-H(R/S)) S ~ -0.0501 S bits
+  Diophantine deficit           : log2(2^S/D) = -log2(1 - 2^-eps) ~ log2(1/eps) + 0.53
+  heuristic says 'no cycle'  <=>  0.0501 S  >  log2(1/eps_{S,R}) + O(1)
+
+  critical density R/S = log_3 2 = 0.630930,  H = 0.949956,  margin = 0.050044 per step
+
+  Simons-de Weger (effective): |S log2 - R log3| > R^-13.3
+     => heuristic margin beats the worst-case deficit for all S >= 2891
+  Rhin mu(log3/log2) < 8.616 (so exponent 7.616)
+     => heuristic margin beats the worst-case deficit for all S >= 1520
+
+  with the ACTUAL eps values the crossover is far earlier -- see the exceptional
+  list in (3b): only a finite explicit set of (S,R) has N/D >= 1.
+
+==============================================================================
+(6) PURE-INTEGER-RING ATTEMPT #2: collapse all C(S,R) words into ONE element
+    For PRIME D:  N0 = 0  <=>  prod_w c(w) != 0 in F_D.
+    Is that single element structured?
+==============================================================================
+      (S,R)           D  D prime   N0   prod_w c(w) mod D  is it 2^a 3^b?
+  ( 6, 3)          37      yes    2                   0              no
+  ( 7, 3)         101      yes    0                   7             YES
+  ( 7, 4)          47      yes    0                  37             YES
+  ( 8, 3)         229      yes    0                  57              no
+  ( 8, 5)          13      yes    0                   3             YES
+  ( 9, 2)         503      yes    0                 322              no
+  ( 9, 4)         431      yes    0                 359              no
+  ( 9, 5)         269      yes    0                 114             YES
+  (10, 3)         997      yes    0                 325              no
+  (11, 2)        2039      yes    0                 640              no
+  (11, 6)        1319      yes    0                 717              no
+  (12, 5)        3853      yes    0                2760              no
+  (13, 4)        8111      yes    0                2568              no
+  (13, 5)        7949      yes    0                2649              no
+  (14, 5)       16141      yes    0                2606              no
+  (14, 7)       14197      yes    2                   0              no
+  (15, 4)       32687      yes    0                1361              no
+  (16, 5)       65293      yes    0               62971              no
+  (16, 9)       45853      yes    0               36055              no
+  (17, 2)      131063      yes    0                1343              no
+  (17, 5)      130829      yes    0              108922              no
+  (17, 6)      130343      yes    0               50623              no
+  (19, 3)      524261      yes    0              306237              no
+  (19,11)      347141      yes    0               39594              no
+  (20, 3)     1048549      yes    0              561155              no
+  (20, 7)     1046389      yes    0              674089              no
+  (20, 9)     1028893      yes    0              294143              no
+  (21, 2)     2097143      yes    0              418866              no
+  (21, 5)     2096909      yes    0             1779259              no
+  (21,10)     2038103      yes    0             1503299              no
+  (21,13)      502829      yes    0              313167              no
+  (22, 3)     4194277      yes    0              297576              no
+  (22,13)     2599981      yes    0              570937              no

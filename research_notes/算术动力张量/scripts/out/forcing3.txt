@@ -1,0 +1,26 @@
+==============================================================================
+(3b) THE EXCEPTIONAL SET: all (S,R) with D>0 where the entropy model predicts
+     at least one cycle (N/D >= 1), and the total expected count.
+==============================================================================
+  (S,R) with N/D >= 1, S <= 2000:  6 of them
+      S   R  log2(N/D)       S   R  log2(N/D)       S   R  log2(N/D)
+      2   1       1.00         5   3       1.00         8   5       2.11   
+     16  10       0.30        27  17       0.73        46  29       0.01   
+
+  TOTAL expected number of cycles, sum over all (S,R) with S<=2000:  2015.2035
+  largest S in the exceptional set: 46
+  -> beyond that S the heuristic predicts < 1 expected cycle at EVERY R.
+     The whole content of 'no large cycles' sits in a finite, explicit list,
+     and that list is exactly where eps = S - R log2(3) is anomalously small.
+
+==============================================================================
+(4) ENTROPY-ISOMORPHIC CONTROL: same S,R,D,N, same multiplicative grid,
+    same block/run combinatorics -- only the pairing of 3-powers to ranks changes.
+    weights W[k][j] = 3^{pi(k)} * 2^j ; Collatz is pi(k) = R-1-k.
+==============================================================================
+      (S,R)         D        N     N/D  Collatz  perm mean  perm=0 frac  exp(-N/D)
+  (16,10)      6487     8008   1.234        0      1.190        0.470      0.291
+  (18,11)     84997    31824   0.374        0      0.357        0.790      0.688
+  (21,13)    502829   203490   0.405        0      0.575        0.675      0.667
+  (24,15)   2428309  1307504   0.538        0      0.400        0.767      0.584
+  'Collatz' = the true N0.  'perm mean' = mean N0 over random rank-permutations.

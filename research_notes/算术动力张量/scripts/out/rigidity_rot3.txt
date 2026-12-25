@@ -1,0 +1,27 @@
+============================================================================
+(5) THE QUADRATIC FACTORS that appear beyond gcd(S,R)
+============================================================================
+  S= 11 R=  4 gcd=1:  quadratic factor(s) [x**2 + 4*x + 7]
+  S= 13 R=  2 gcd=1:  quadratic factor(s) [x**2 + 4*x + 7]
+  S= 13 R=  8 gcd=1:  quadratic factor(s) [x**2 + 4*x + 7]
+  S= 14 R=  4 gcd=2:  quadratic factor(s) [x**2 + 4*x + 7]
+  S= 15 R=  6 gcd=3:  quadratic factor(s) [x**2 + 4*x + 7]
+  S= 16 R=  2 gcd=2:  quadratic factor(s) [x**2 + 4*x + 7]
+  S= 17 R=  4 gcd=1:  quadratic factor(s) [x**2 + 4*x + 7]
+  S= 17 R= 10 gcd=1:  quadratic factor(s) [x**2 + 4*x + 7]
+  S= 18 R=  6 gcd=6:  quadratic factor(s) [x**2 + 4*x + 7]
+
+============================================================================
+(6) IS THERE A w-DEPENDENT MODULE INVARIANT?
+    End_Z(Z^S as Z[M_w]-module) = centraliser of M_w in M_S(Z): an ORDER in K.
+    Compute its index over Z[M_w].  If that index varies with w it is a new,
+    manifestly non-rank-permutation-invariant statistic.
+============================================================================
+  S=5 R=3 D=5:
+     index=    1024    10 words, e.g. 11100 (c mod D = 4)
+  S=6 R=4 D=-17:
+     index=   32768    15 words, e.g. 111100 (c mod D = 14)
+  S=7 R=4 D=47:
+     index= 2097152    35 words, e.g. 1111000 (c mod D = 18)
+  S=8 R=5 D=13:
+     index=268435456    56 words, e.g. 11111000 (c mod D = 3)

@@ -1,0 +1,40 @@
+C:\Users\gengy\Desktop\考拉兹猜想\CollatzLean\research_notes\算术动力张量\scripts\swap_sunit_corr.py:250: RuntimeWarning: invalid value encountered in scalar divide
+  row.append(f'{name}: {r:.2f} (n_ab={nab}, exp {na * nb / n:.1f})')
+
+C cross-prime correlation and divisor ladder
+  S=18 R=10 D=203095={5: 1, 151: 1, 269: 1} N=43758
+    ladder N(d)/(N/d): 5:1.08 151:1.12 269:0.77 755:2.80 1345:0.55
+    q1=5 q2=151  joint/product  all: 2.32 (n_ab=162, exp 69.7) | low: 2.62 (n_ab=151, exp 57.7) | mid: nan (n_ab=0, exp nan) | high: 0.85 (n_ab=11, exp 12.9)
+    q1=5 q2=269  joint/product  all: 0.66 (n_ab=18, exp 27.1) | low: 0.74 (n_ab=16, exp 21.7) | mid: nan (n_ab=0, exp nan) | high: 0.35 (n_ab=2, exp 5.7)
+  S=18 R=12 D=-269297={7: 1, 17: 1, 31: 1, 73: 1} N=18564
+    ladder N(d)/(N/d): 7:0.99 17:0.95 31:0.90 73:1.37 119:1.00 217:0.81 511:1.65 527:0.09 1241:5.62
+    q1=7 q2=17  joint/product  all: 1.06 (n_ab=156, exp 147.3) | low: 0.96 (n_ab=126, exp 131.8) | mid: nan (n_ab=0, exp nan) | high: 1.91 (n_ab=30, exp 15.7)
+    q1=7 q2=31  joint/product  all: 0.91 (n_ab=69, exp 76.2) | low: 0.95 (n_ab=63, exp 66.5) | mid: nan (n_ab=0, exp nan) | high: 0.61 (n_ab=6, exp 9.8)
+    q1=7 q2=73  joint/product  all: 1.22 (n_ab=60, exp 49.4) | low: 1.31 (n_ab=56, exp 42.7) | mid: nan (n_ab=0, exp nan) | high: 0.59 (n_ab=4, exp 6.7)
+    q1=17 q2=31  joint/product  all: 0.10 (n_ab=3, exp 30.0) | low: 0.11 (n_ab=3, exp 27.5) | mid: nan (n_ab=0, exp nan) | high: 0.00 (n_ab=0, exp 2.8)
+    q1=17 q2=73  joint/product  all: 4.32 (n_ab=84, exp 19.5) | low: 4.77 (n_ab=84, exp 17.6) | mid: nan (n_ab=0, exp nan) | high: 0.00 (n_ab=0, exp 1.9)
+  S=19 R=12 D=-7153={23: 1, 311: 1} N=50388
+    ladder N(d)/(N/d): 23:1.01 311:0.94
+  S=20 R=12 D=517135={5: 1, 59: 1, 1753: 1} N=125970
+    ladder N(d)/(N/d): 5:1.06 59:1.03 295:1.17 1753:3.48 8765:4.17
+    q1=5 q2=59  joint/product  all: 1.08 (n_ab=500, exp 464.2) | low: 1.06 (n_ab=303, exp 285.3) | mid: 1.08 (n_ab=179, exp 166.0) | high: 1.22 (n_ab=18, exp 14.8)
+    q1=5 q2=1753  joint/product  all: 1.13 (n_ab=60, exp 53.0) | low: 1.16 (n_ab=60, exp 51.8) | mid: 0.00 (n_ab=0, exp 3.4) | high: 0.00 (n_ab=0, exp 0.2)
+  S=20 R=14 D=-3734393={13: 2, 19: 1, 1163: 1} N=38760
+    ladder N(d)/(N/d): 13:1.06 19:1.03 169:1.22 247:1.27 1163:0.60 3211:9.94
+    q1=13 q2=19  joint/product  all: 1.17 (n_ab=200, exp 171.2) | low: 1.33 (n_ab=177, exp 133.1) | mid: nan (n_ab=0, exp nan) | high: 0.61 (n_ab=23, exp 37.8)
+  S=21 R=12 D=1565711={7: 1, 47: 1, 4759: 1} N=293930
+    ladder N(d)/(N/d): 7:1.00 47:1.00 329:0.94 4759:1.25
+    q1=7 q2=47  joint/product  all: 0.94 (n_ab=840, exp 898.0) | low: 0.94 (n_ab=353, exp 375.8) | mid: 0.94 (n_ab=407, exp 432.5) | high: 0.89 (n_ab=80, exp 89.6)
+  S=21 R=15 D=-12251755={5: 1, 23: 1, 106537: 1} N=54264
+    ladder N(d)/(N/d): 5:0.89 23:0.96 115:0.85
+    q1=5 q2=23  joint/product  all: 0.98 (n_ab=399, exp 405.5) | low: 0.98 (n_ab=276, exp 282.5) | mid: nan (n_ab=0, exp nan) | high: 1.00 (n_ab=123, exp 123.3)
+  S=22 R=12 D=3662863={1319: 1, 2777: 1} N=646646
+    ladder N(d)/(N/d): 1319:0.90 2777:2.55
+  S=22 R=14 D=-588665={5: 1, 7: 1, 11: 2, 139: 1} N=319770
+    ladder N(d)/(N/d): 5:1.05 7:1.00 11:1.00 35:1.05 55:1.15 77:1.05 121:1.03 139:1.13 385:1.40 605:1.58 695:1.36 847:1.63 973:0.97 1529:0.79 4235:5.54 4865:0.50 7645:1.84 10703:0.37 16819:0.58
+    q1=5 q2=7  joint/product  all: 1.00 (n_ab=9570, exp 9577.6) | low: 1.01 (n_ab=4578, exp 4551.5) | mid: 0.99 (n_ab=4137, exp 4182.9) | high: 1.00 (n_ab=855, exp 857.1)
+    q1=5 q2=11  joint/product  all: 1.09 (n_ab=6666, exp 6118.8) | low: 1.09 (n_ab=3099, exp 2835.7) | mid: 1.08 (n_ab=2934, exp 2722.0) | high: 1.13 (n_ab=633, exp 562.2)
+    q1=5 q2=139  joint/product  all: 1.15 (n_ab=627, exp 547.2) | low: 1.10 (n_ab=293, exp 265.2) | mid: 1.19 (n_ab=288, exp 241.2) | high: 1.09 (n_ab=46, exp 42.3)
+    q1=7 q2=11  joint/product  all: 1.05 (n_ab=4356, exp 4159.4) | low: 1.16 (n_ab=2166, exp 1865.9) | mid: 0.97 (n_ab=1833, exp 1894.1) | high: 0.89 (n_ab=357, exp 399.8)
+    q1=7 q2=139  joint/product  all: 0.86 (n_ab=319, exp 372.0) | low: 0.83 (n_ab=145, exp 174.5) | mid: 0.90 (n_ab=151, exp 167.9) | high: 0.76 (n_ab=23, exp 30.1)
+    q1=11 q2=139  joint/product  all: 0.69 (n_ab=165, exp 237.7) | low: 0.71 (n_ab=77, exp 108.7) | mid: 0.66 (n_ab=72, exp 109.2) | high: 0.81 (n_ab=16, exp 19.7)

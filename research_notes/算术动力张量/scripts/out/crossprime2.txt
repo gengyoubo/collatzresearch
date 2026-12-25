@@ -1,0 +1,20 @@
+(1) half-collision law for gcd(S,R)=2
+  S=22 R=14 E=4235={5: 1, 7: 1, 11: 2}: N(E) observed=418, predicted=395.8 (collisions incl. squares 346, squares 330); random N/E=75.5; law violations=0
+  S=20 R=12 E=1753={1753: 1}: N(E) observed=250, predicted=260.7 (collisions incl. squares 214, squares 210); random N/E=71.9; law violations=0
+  S=20 R=14 E=3211={13: 2, 19: 1}: N(E) observed=120, predicted=127.6 (collisions incl. squares 120, squares 120); random N/E=12.1; law violations=0
+  S=18 R=10 E=755={5: 1, 151: 1}: N(E) observed=162, predicted=166.9 (collisions incl. squares 130, squares 126); random N/E=58.0; law violations=0
+  S=22 R=12 E=2777={2777: 1}: N(E) observed=594, predicted=646.0 (collisions incl. squares 490, squares 462); random N/E=232.9; law violations=0
+
+(2) gcd(S,R)=1 cases
+  S=17 R=9 D=111389={23: 1, 29: 1, 167: 1} N=24310
+    (23,29) obs/exp  all: 34/37.4 z=-0.6 | low: 25/28.6 z=-0.7 | high: 9/8.9 z=+0.0
+  S=17 R=11 D=-46075={5: 2, 19: 1, 97: 1} N=12376
+    (5,19) obs/exp  all: 170/117.7 z=+4.8 | low: 68/40.4 z=+4.3 | mid: 88/62.9 z=+3.2 | high: 14/12.8 z=+0.3
+    p^2=5^2: N(p^2)=425 vs N(p)/p=428.4 z=-0.2
+  S=19 R=9 D=504605={5: 1, 43: 1, 2347: 1} N=92378
+    (5,43) obs/exp  all: 399/359.9 z=+2.1 | low: 230/205.0 z=+1.7 | mid: 161/144.8 z=+1.3 | high: 8/9.1 z=-0.4
+  S=23 R=16 D=-34658113={7: 1, 89: 1, 55631: 1} N=245157
+    (7,89) obs/exp  all: 345/379.2 z=-1.8 | low: 213/198.6 z=+1.0 | mid: 118/158.1 z=-3.2 | high: 14/22.4 z=-1.8
+  S=23 R=17 D=-120751555={5: 1, 19: 1, 1271069: 1} N=100947
+    (5,19) obs/exp  all: 1196/987.8 z=+6.6 | low: 852/659.4 z=+7.5 | high: 344/323.7 z=+1.1
+cases 5

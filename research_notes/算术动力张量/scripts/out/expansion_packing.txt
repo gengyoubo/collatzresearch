@@ -1,0 +1,8 @@
+P1 v2 = forward LCP: 2852/2852;  v3 = #1s in backward LCP: 1954/2852;  v3 >= it: 2852/2852
+P2 backward tree of y=11: nodes at depth h vs 2^h (box) ratio
+   h=5:7/32=0.219 h=10:31/1024=0.0303 h=15:137/32768=0.00418 h=20:580/1048576=0.000553
+P3 log2(packing bound) / log2 S
+  S=64: random 1.87   low-entropy subshift (h=1/8 bit) 6.88
+  S=128: random 1.99   low-entropy subshift (h=1/8 bit) 8.37
+  S=256: random 2.09   low-entropy subshift (h=1/8 bit) 9.82
+  S=512: random 1.81   low-entropy subshift (h=1/8 bit) 11.10

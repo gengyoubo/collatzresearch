@@ -110,6 +110,16 @@ open Collatz
 #print axioms G2Height.Rounding.Path.budget
 #print axioms G2Height.Rounding.overshoot_gap
 #print axioms G2Height.Rounding.closed_iff_exact
+#print axioms BoolPoly.G2_iff_noRoot
+#print axioms BoolPoly.G22'_iff_noCandidateRoot
+#print axioms BoolPoly.G2_iff_candidate_and_G24
+#print axioms BoolPoly.split_eval
+#print axioms BoolPoly.two_cuts
+#print axioms BoolPoly.mixed_formula
+#print axioms BoolPoly.mixed_empty
+#print axioms BoolPoly.aff_unit
+#print axioms BoolPoly.cut_height
+#print axioms BoolPoly.cut_nonzero
 #print axioms bridge_univ
 #print axioms bridge_zmod
 #print axioms bridgeEquiv

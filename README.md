@@ -23,6 +23,8 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | `CollatzLean/G2Height.lean` | 证明对数轮廓最低相位存在、2c < R²D、前缀长度不超过整圈，以及正整数闭合解必为唯一可能候选。 |
 | `CollatzLean/G2Reduction.lean` | **G2 ↔ G2.2′ ∧ G2.4(3)**。主定理为 `G2_iff_G22'_and_G24`。若已证明 `G22'`，可用 `G2_iff_G24_of_G22'` 归约到 `G24 3`。 |
 | [G2PhaseBand.lean](CollatzLean/G2PhaseBand.lean) | [第十篇](research_notes/纯对数动力学/g22_phase_bands.md)的多相位区间判据。已证明 `G2Height.phaseExclusion_iff` 和 `G2Height.fits_iff_closed`，并附[两切口 Lean 证书](research_notes/纯对数动力学/G22TwoCuts.lean)。一般候选排除仍未证明。 |
+| [G2Rounding.lean](CollatzLean/G2Rounding.lean) | [第十一篇](research_notes/纯对数动力学/g22_rounding_lattice.md)证明多相位舍入的精确最小代价与超预算间隔。附[等预算反例证书](research_notes/纯对数动力学/G22Rounding.lean)和[整数检验](research_notes/纯对数动力学/verify_rounding_lattice.py)。 |
+| [G2BoolPoly.lean](CollatzLean/G2BoolPoly.lean) | [第十二篇](research_notes/纯对数动力学/g2_boolean_polynomial.md)给出 G2 的布尔多项式形式。Lean 已证明 G2、G2.2′ 的等价改写、分块恒等式和嵌套混合差。固定重量层最低次数与双模板分块排除有文中证明及[整数检验](research_notes/纯对数动力学/verify_bool_poly.py)。 |
 | `CollatzLean/DoubleSwapFinal.lean` | G2.E′：两次相邻交换得到自身旋转的串不是整数循环（无条件；数值部分用内核计算 + `Logs23` 两对数下界）。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/WindowCombo.lean` | G2.E″：组合判据的无条件闭合（\|z\|² < 3^k 即可，不用知道 D）；窗口定理：旋转只在长度 ≤ k/2 的窗口内与原串不同的串不是整数循环；窗口组合定理（Σλᵢ = 0 时窗口外全部抵消）。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/NearMechanicalUncond.lean` | 对 k ≤ qBr′ ≈ 6.34·10¹⁰⁰ 无条件证明 Rhin 下界 Λ ≥ k^{−14}/4096（log₂3 的渐近分数 16785921/10590737、17087915/10781274 + `Logs23` 的桥）；上游 `CycleMin`、`NearMechanicalCycle`、`NearMechanicalFinite`、`NearMechanicalDistance`、`RotationMismatches`、`ShortCycleWindows` 的所有 Rhin 依赖定理都有只要求 `RhinBoundUpTo C μ K` + `S ≤ K` 的 `*_upTo` 版本（原名定理保留为包装），由此这些定理全部有 S ≤ qBr′ 的无条件版 `*_uncond`（循环最小元素上界、近机械循环长度界/有限检验/1 次与 6 次交换只有平凡循环、交换距离下界、旋转失配下界与周期界、短窗口检验）。**已写入 Lean（待 CI 编译确认）** |

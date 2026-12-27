@@ -13,6 +13,8 @@ import CollatzLean.GcdBound
 import CollatzLean.G2Reduction
 import CollatzLean.G2PhaseBand
 import CollatzLean.G2Rounding
+import CollatzLean.G2BoolPoly
+import CollatzLean.G2Restricted
 import CollatzLean.DoubleSwap
 import CollatzLean.DoubleSwapFinal
 import CollatzLean.WindowCombo

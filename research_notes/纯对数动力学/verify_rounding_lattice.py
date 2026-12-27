@@ -5,7 +5,7 @@ sys.dont_write_bytecode = True
 from itertools import product
 from math import gcd
 from fractions import Fraction
-from verify_phase_bands import EXAMPLES, affine, bits, residue, height_ok
+from verify_phase_bands import EXAMPLES, affine, bits, residue, height_ok, bands
 
 
 def weights(w):
@@ -109,6 +109,31 @@ def check_examples():
                       f"{float(paid):.8f}/{float(budget):.8f}")
 
 
+WORD_E = "1101110111101001110110111111001101111010010100110011011110100111010011010110111011110100111011011111100110111101001010011001101111010011101001101011011101111010011101101111110011011110100101001100110111101001110110111111001101111010010100110011011110100111011011111100110110111010001111011011011101101101000110111000010"
+
+
+def underspend():
+    w = WORD_E
+    n, s, r = 91, 319, 201
+    Q, P = 1 << s, 3**r
+    assert len(w) == s and w.count('1') == r and 8*P**r < 1 << (s*r)
+    assert w not in (w+w)[1:-1] and height_ok(w,n) and 2*n < r*r
+    assert all(s*w[:i].count('1') >= r*i for i in range(s+1))
+    assert residue(w, 0, (r*r-1).bit_length(), 1) == n
+    end, e = greedy(w, n, 1, 1)
+    assert end == 85 and sum(e) == 15 and greedy(w,n,2,1)[0] == 235
+    x = n
+    for i, (lo,hi,*_) in enumerate(bands(w,n,True)):
+        if i == s:
+            assert lo <= n <= hi
+        else:
+            assert lo <= x <= hi and x%6 == residue(w,i,1,1)
+            b = int(w[i])
+            x = (3**b*x+b+6*e[i])//2
+    assert x == end
+    print("E: minimum and budget", float(Fraction(Q*end-P*n,P)),float(Fraction((Q-P)*n,P)))
+
+
 def witness(p, q, prev_p, prev_q):
     """Check a member of the infinite construction in runs, no long word loops."""
     assert p*prev_q-q*prev_p == 1 and 2**p > 3**q and 2**prev_p < 3**prev_q
@@ -157,6 +182,7 @@ if __name__ == '__main__':
         raise SystemExit("Please run without -O")
     check_small()
     check_examples()
+    underspend()
     witness(485,306,84,53)
     witness(24727,15601,1054,665)
     witness(125743,79335,50508,31867)

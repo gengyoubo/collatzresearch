@@ -104,6 +104,12 @@ open Collatz
 #print axioms G2Height.fits_iff_closed
 #print axioms G2Height.phaseExclusion_iff
 #print axioms G2Height.G2_iff_phaseExclusion_and_G24
+#print axioms G2Height.Rounding.binary_min
+#print axioms G2Height.Rounding.all_one
+#print axioms G2Height.Rounding.endpoint_min
+#print axioms G2Height.Rounding.Path.budget
+#print axioms G2Height.Rounding.overshoot_gap
+#print axioms G2Height.Rounding.closed_iff_exact
 #print axioms bridge_univ
 #print axioms bridge_zmod
 #print axioms bridgeEquiv

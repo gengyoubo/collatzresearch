@@ -1,6 +1,6 @@
 """Restricted Boolean layers for G2.2'. Standard library, exact integers."""
 from itertools import product
-from math import comb
+from math import comb, gcd
 from verify_phase_bands import affine, bits, height_ok, EXAMPLES
 from verify_rounding_lattice import WORD_E
 
@@ -204,5 +204,131 @@ def certificates(o,A,q=0):
         for h in range(o.r+1):
             pair=cube(L,U,i,U[i]-d,U[i],h)
             if all(height_ok(o.u+v+o.s,o.n) for v in pair):
+                p,t=[o.u+v+o.s for v in pair]
+                for m in range(2,gcd(o.S,o.R)+1):
+                    if gcd(o.S,o.R)%m==0:
+                        k=o.S//m
+                        assert any(p[j]==t[j] and p[j+k]==t[j+k] and p[j]!=p[j+k]
+                                   for j in range(o.S-k))
                 return d,i,h
     raise AssertionError(("upper bound only",o.S,o.n,q,d))
+
+
+
+def short_checks():
+    tested=total=closed=0
+    for S in range(2,10):
+        for R in range(1,S):
+            if 3**R>=2**S:
+                continue
+            base=Layer(S,R,1,'','')
+            A=base.anchor()
+            candidates=[''.join(p) for p in product('01',repeat=S)
+                        if p.count('1')==R and all(S*p[:i].count('1')>=R*i for i in range(S))]
+            assert count(A)==len(candidates)
+            fv,bv=base.bounds(A,'dyadic')
+            fc,bc=base.bounds(A,'real')
+            for i,row in enumerate(A):
+                for j in row:
+                    samples=[w for w in candidates if w[:i].count('1')==j]
+                    for table,vals in [
+                            (fc,[affine(w[:i])[1] for w in samples]),
+                            (bc,[affine(w[i:])[1] for w in samples]),
+                            (fv,[sum(base.weight(k,w[:k].count('1')) for k in range(i)
+                                     if w[k]=='1') for w in samples]),
+                            (bv,[sum(base.weight(k,w[:k].count('1')) for k in range(i,S)
+                                     if w[k]=='1') for w in samples])]:
+                        assert table[i][j]==(min(vals),max(vals))
+            for n in (1,5,7,11,31,47):
+                obj=Layer(S,R,n,'','')
+                H,_,_=obj.iterate(A,'dyadic')
+                I,_,_=obj.iterate(A,'unit')
+                for w in candidates:
+                    v=sum(obj.weight(k,w[:k].count('1')) for k in range(S) if w[k]=='1')
+                    assert (obj.vlo<=v<=obj.vhi)==height_ok(w,n)
+                    if height_ok(w,n):
+                        assert H and all(w[:i].count('1') in H[i] for i in range(S+1))
+                    if affine(w)[1]==obj.T:
+                        assert height_ok(w,n) and I and count(I)==1 and paths(*envelope(I))[0]==w
+                        closed+=1
+                    tested+=1
+                assert bool(I)==any(affine(w)[1]==obj.T for w in candidates)
+    # Every ordered pair of comparable paths of length <= 7.
+    for S in range(1,8):
+        pool=[(w,[w[:i].count('1') for i in range(S+1)]) for w in map(''.join,product('01',repeat=S))]
+        for _,L in pool:
+            for _,U in pool:
+                if L[-1]!=U[-1] or any(x>y for x,y in zip(L,U)):
+                    continue
+                for w,a in pool:
+                    if not all(l<=b<=u for l,b,u in zip(L,a,U)):
+                        continue
+                    base=affine(paths(U,U)[0])[1]
+                    coeff=[base]+[0]*S
+                    for i in range(1,S):
+                        for t in range(1,U[i]-a[i]+1):
+                            coeff[t]+=2**(i+t-2)*3**(U[-1]-U[i])*comb(U[i]-a[i],t)
+                    assert sum(coeff)==affine(w)[1]
+                    for q in (3,8,9,12,32):
+                        assert sum(coeff[:degree(L,U,q)+1])%q==sum(coeff)%q
+                    total+=1
+                for i in range(1,S):
+                    for t in range(1,U[i]-L[i]+1):
+                        p,q=cube(L,U,i,U[i]-t,U[i],0)
+                        left=[k for k in range(i) if p[k]!=q[k]]
+                        right=[k for k in range(i,S) if p[k]!=q[k]]
+                        assert len(left)==len(right)==t
+                        diff=0
+                        for switches in product((0,1),repeat=t):
+                            b=list(p)
+                            for e,l,r in zip(switches,left,right):
+                                if e:
+                                    b[l],b[r]='1','0'
+                            diff+=(-1)**sum(switches)*affine(b)[1]
+                        assert diff==2**(i+t-2)*3**(U[-1]-U[i])
+    print("Height matches, true closures retained, corridor evaluations:",tested,closed,total)
+
+
+def examples():
+    for w,n in [EXAMPLES[0],EXAMPLES[1],EXAMPLES[2],(WORD_E,91)]:
+        obj=layer(w,n,2 if n!=91 else 1)
+        A=obj.anchor()
+        H,_,_=obj.iterate(A,'dyadic')
+        assert H and all(w[obj.f:obj.f+i].count('1') in row for i,row in enumerate(H))
+        D=[certificates(obj,H,q) for q in [0,3,256,65536,2**24]]
+        B,_,_=obj.iterate(H,'real')
+        assert B and not summary(B)[2]
+        I,steps,_=obj.iterate(B,'unit')
+        assert not I
+        print("n, suffix, anchor, height certificates, real degree, rounds:",
+              n,obj.s,summary(A),D,degree(*envelope(B)),steps)
+
+
+def all_starts(S,R):
+    assert 8*3**(R*R) < 2**(S*R)
+    lim=min((R*R-1)//2,R*2**S//(3*(2**S-3**R)))
+    f=(R*R-1).bit_length()
+    rounds={}
+    for n in range(1,lim+1,2):
+        if n%3==0:
+            continue
+        u=bits(n,f)
+        if any(S*u[:i].count("1")<i*R for i in range(f+1)):
+            continue
+        obj=Layer(S,R,n,u,'')
+        A=obj.anchor()
+        if not A:
+            continue
+        B,steps,_=obj.iterate(A,"unit")
+        assert not B
+        rounds[n]=steps
+    print("All starts",S,R,lim,rounds)
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise SystemExit('Run without -O.')
+    short_checks()
+    examples()
+    all_starts(54,34)
+    all_starts(319,201)

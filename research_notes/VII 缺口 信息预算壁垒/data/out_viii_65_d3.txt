@@ -1,0 +1,15 @@
+(S,R)=(65,41) M0=2^43^3=432 d=3 sep>=3 n=4 sampled 20000: words=20000 skipped=0  log2(#classes)=52.44
+  a   #(v2(g_u)>=a)   model 2^(-n a)*words
+   0          20000           20000.00
+   1           1261            1250.00
+   2            103              78.12
+   3             11               4.88
+   4              2               0.31
+   5              1               0.02
+   6              0               0.00
+  b   #(v3(g_u)>=b)   model 3^(-n b)*words
+   0          20000           20000.00
+   1            264             246.91
+   2              6               3.05
+   3              0               0.04
+  max v2 = 5, model max over all classes ~ log2(#classes)/n = 13.11

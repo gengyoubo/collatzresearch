@@ -1,0 +1,11 @@
+(S,R)=(27,17) M0=2^23^2 d=4 sep>=2 n=5 words=20000 log2(#classes)=18.25
+  exclusion depth t (first doubling with I_c cap Z empty on some row):
+    t=0: 14881
+    t=1: 4714
+    t=2: 391
+    t=3: 12
+    t=4: 1
+    t=6: 1
+  depth - v2(g_u) among words needing >=1 doubling: {-1: 2, 0: 88, 1: 4741, 2: 285, 3: 3}
+  deepest: depth=6 v2(g_u)=5 gaps=1,1,1,2,2,1,2,1,1,2,1,1,1,2,2,3,3
+  deepest: depth=4 v2(g_u)=3 gaps=1,2,1,1,2,1,1,1,3,1,2,3,1,1,1,1,4

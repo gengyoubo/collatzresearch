@@ -120,6 +120,13 @@ open Collatz
 #print axioms BoolPoly.aff_unit
 #print axioms BoolPoly.cut_height
 #print axioms BoolPoly.cut_nonzero
+#print axioms BoolPoly.bridge_hit_of_exact
+#print axioms BoolPoly.one_edge_parity
+#print axioms BoolPoly.prune_no_path
+#print axioms BoolPoly.forced_head
+#print axioms BoolPoly.gap_2826
+#print axioms BoolPoly.conditional_gap
+#print axioms BoolPoly.merge_stride
 #print axioms bridge_univ
 #print axioms bridge_zmod
 #print axioms bridgeEquiv

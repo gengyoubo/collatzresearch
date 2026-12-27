@@ -26,6 +26,8 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [G2Rounding.lean](CollatzLean/G2Rounding.lean) | [第十一篇](research_notes/纯对数动力学/g22_rounding_lattice.md)证明多相位舍入的精确最小代价与超预算间隔。附[等预算反例证书](research_notes/纯对数动力学/G22Rounding.lean)和[整数检验](research_notes/纯对数动力学/verify_rounding_lattice.py)。 |
 | [G2BoolPoly.lean](CollatzLean/G2BoolPoly.lean) | [第十二篇](research_notes/纯对数动力学/g2_boolean_polynomial.md)给出 G2 的布尔多项式形式。Lean 已证明 G2、G2.2′ 的等价改写、分块恒等式和嵌套混合差。固定重量层最低次数与双模板分块排除有文中证明及[整数检验](research_notes/纯对数动力学/verify_bool_poly.py)。 |
 | [G2Restricted.lean](CollatzLean/G2Restricted.lean) | [第十三篇](research_notes/纯对数动力学/g2_restricted_layer.md)证明受限前缀路径带的精确次数公式，给出双侧高度证书。Lean 已证明切口共同整数与局部排除引理。[整数脚本](research_notes/纯对数动力学/verify_restricted_layer.py)排除 (54,34)、(319,201) 两组参数的全部候选。 |
+| [G2SharedGraph.lean](CollatzLean/G2SharedGraph.lean) | [第十四篇](research_notes/纯对数动力学/g2_shared_graph.md)用共享路径图删除不相容顶点与边。Lean 已证明局部必要条件及保留路径的归纳原则。[共享图程序](research_notes/纯对数动力学/shared_path_graph.py)覆盖 S ≤ 512 的 G2.2′ 大参数区，附[独立检验](research_notes/纯对数动力学/verify_shared_path.py)。 |
+| [G2LongEdge.lean](CollatzLean/G2LongEdge.lean) | [第十五篇](research_notes/纯对数动力学/g2_long_edge_gaps.md)用联合余数类的极值和差值公因数排除长边假幸存者，并给出该方法的无穷族障碍。Lean 已证明低位强制前缀及局部排除引理。[实现](research_notes/纯对数动力学/long_edge_gaps.py)与[复核](research_notes/纯对数动力学/verify_long_edge_gaps.py)。 |
 | `CollatzLean/DoubleSwapFinal.lean` | G2.E′：两次相邻交换得到自身旋转的串不是整数循环（无条件；数值部分用内核计算 + `Logs23` 两对数下界）。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/WindowCombo.lean` | G2.E″：组合判据的无条件闭合（\|z\|² < 3^k 即可，不用知道 D）；窗口定理：旋转只在长度 ≤ k/2 的窗口内与原串不同的串不是整数循环；窗口组合定理（Σλᵢ = 0 时窗口外全部抵消）。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/NearMechanicalUncond.lean` | 对 k ≤ qBr′ ≈ 6.34·10¹⁰⁰ 无条件证明 Rhin 下界 Λ ≥ k^{−14}/4096（log₂3 的渐近分数 16785921/10590737、17087915/10781274 + `Logs23` 的桥）；上游 `CycleMin`、`NearMechanicalCycle`、`NearMechanicalFinite`、`NearMechanicalDistance`、`RotationMismatches`、`ShortCycleWindows` 的所有 Rhin 依赖定理都有只要求 `RhinBoundUpTo C μ K` + `S ≤ K` 的 `*_upTo` 版本（原名定理保留为包装），由此这些定理全部有 S ≤ qBr′ 的无条件版 `*_uncond`（循环最小元素上界、近机械循环长度界/有限检验/1 次与 6 次交换只有平凡循环、交换距离下界、旋转失配下界与周期界、短窗口检验）。**已写入 Lean（待 CI 编译确认）** |
@@ -128,6 +130,8 @@ k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循�
 > **主归约已改用共同高度。** [G2Height.lean](CollatzLean/G2Height.lean) 和 [G2Reduction.lean](CollatzLean/G2Reduction.lean) 分别处理候选唯一性与分区归约。G2.2′ 的候选排除和 G2.4(3) 均未证明。
 
 > G2.2′ 的[多相位筛选](research_notes/纯对数动力学/g22_phase_bands.md)已用整数运算验证 S ≤ 256 的大参数区。可在工程根目录运行 `lake build CollatzLean.G2PhaseBand` 和 `python research_notes/纯对数动力学/verify_phase_bands.py`。该有限扫描独立于 Lean 的一般条件归约。
+
+> 后续[共享路径图筛选](research_notes/纯对数动力学/g2_shared_graph.md)将有限扫描扩展至 S ≤ 512。复核运行 `python -B research_notes/纯对数动力学/shared_path_graph.py --limit 512 --rule lattice --force-prefix --widths 8 16 32 64 65 66`。短窗口有假幸存者，一般 G2.2′ 仍开放。
 
 > 旧的配对命题 `G22` 保留原定义供[反例证明](research_notes/纯对数动力学/G22Counterexample.lean)使用。[第九篇](research_notes/纯对数动力学/g22_common_height.md)给出 C = 84 的可复核反例及任意固定 C 的渐近反例证明，渐近部分尚未形式化。
 

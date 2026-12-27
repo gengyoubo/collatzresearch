@@ -15,6 +15,8 @@ import CollatzLean.G2PhaseBand
 import CollatzLean.G2Rounding
 import CollatzLean.G2BoolPoly
 import CollatzLean.G2Restricted
+import CollatzLean.G2SharedGraph
+import CollatzLean.G2LongEdge
 import CollatzLean.DoubleSwap
 import CollatzLean.DoubleSwapFinal
 import CollatzLean.WindowCombo

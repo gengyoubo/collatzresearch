@@ -22,6 +22,7 @@ Lean 4.37.0-rc1 + Mathlib。框架文档中标为［已证］的第 0–6 节结
 | [`CollatzLean/GcdBound.lean`](CollatzLean/GcdBound.lean) | G2.E：G 整除所有旋转余项；G ≤ E（两两之差去掉 2、3 因子）；E 判据与组合判据（⇒ D ∤ c）；有理循环点的分母 q = \|D\|/G 在旋转下不变，q = 1 ⇔ D ∣ c。[GCD 不等式猜想](G2-GCD.md)给出 G ≤ K_ε·A*·N_τ·D^ε 的陈述、代数因子的四个候选定义和三类反例，附[复核脚本](g2_gcd.py)；[可变常数](G2-K.md)与[分块公因式的反例](G2-Levin.md)是它的前两篇 |
 | `CollatzLean/G2Height.lean` | 证明对数轮廓最低相位存在、2c < R²D、前缀长度不超过整圈，以及正整数闭合解必为唯一可能候选。 |
 | `CollatzLean/G2Reduction.lean` | **G2 ↔ G2.2′ ∧ G2.4(3)**。主定理为 `G2_iff_G22'_and_G24`。若已证明 `G22'`，可用 `G2_iff_G24_of_G22'` 归约到 `G24 3`。 |
+| [G2PhaseBand.lean](CollatzLean/G2PhaseBand.lean) | [第十篇](research_notes/纯对数动力学/g22_phase_bands.md)的多相位区间判据。已证明 `G2Height.phaseExclusion_iff` 和 `G2Height.fits_iff_closed`，并附[两切口 Lean 证书](research_notes/纯对数动力学/G22TwoCuts.lean)。一般候选排除仍未证明。 |
 | `CollatzLean/DoubleSwapFinal.lean` | G2.E′：两次相邻交换得到自身旋转的串不是整数循环（无条件；数值部分用内核计算 + `Logs23` 两对数下界）。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/WindowCombo.lean` | G2.E″：组合判据的无条件闭合（\|z\|² < 3^k 即可，不用知道 D）；窗口定理：旋转只在长度 ≤ k/2 的窗口内与原串不同的串不是整数循环；窗口组合定理（Σλᵢ = 0 时窗口外全部抵消）。**已写入 Lean（待 CI 编译确认）** |
 | `CollatzLean/NearMechanicalUncond.lean` | 对 k ≤ qBr′ ≈ 6.34·10¹⁰⁰ 无条件证明 Rhin 下界 Λ ≥ k^{−14}/4096（log₂3 的渐近分数 16785921/10590737、17087915/10781274 + `Logs23` 的桥）；上游 `CycleMin`、`NearMechanicalCycle`、`NearMechanicalFinite`、`NearMechanicalDistance`、`RotationMismatches`、`ShortCycleWindows` 的所有 Rhin 依赖定理都有只要求 `RhinBoundUpTo C μ K` + `S ≤ K` 的 `*_upTo` 版本（原名定理保留为包装），由此这些定理全部有 S ≤ qBr′ 的无条件版 `*_uncond`（循环最小元素上界、近机械循环长度界/有限检验/1 次与 6 次交换只有平凡循环、交换距离下界、旋转失配下界与周期界、短窗口检验）。**已写入 Lean（待 CI 编译确认）** |
@@ -122,6 +123,8 @@ k = 串长，j = 奇数步个数，c = 常数项，D = 2ᵏ − 3ʲ，整数循�
 ### 第一层：按串的类型划分
 
 > **主归约已改用共同高度。** [G2Height.lean](CollatzLean/G2Height.lean) 和 [G2Reduction.lean](CollatzLean/G2Reduction.lean) 分别处理候选唯一性与分区归约。G2.2′ 的候选排除和 G2.4(3) 均未证明。
+
+> G2.2′ 的[多相位筛选](research_notes/纯对数动力学/g22_phase_bands.md)已用整数运算验证 S ≤ 256 的大参数区。可在工程根目录运行 `lake build CollatzLean.G2PhaseBand` 和 `python research_notes/纯对数动力学/verify_phase_bands.py`。该有限扫描独立于 Lean 的一般条件归约。
 
 > 旧的配对命题 `G22` 保留原定义供[反例证明](research_notes/纯对数动力学/G22Counterexample.lean)使用。[第九篇](research_notes/纯对数动力学/g22_common_height.md)给出 C = 84 的可复核反例及任意固定 C 的渐近反例证明，渐近部分尚未形式化。
 

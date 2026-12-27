@@ -98,6 +98,12 @@ open Collatz
 #print axioms G22'_of_G2
 #print axioms G2_iff_G22'_and_G24
 #print axioms G2_iff_G24_of_G22'
+#print axioms G2Height.Walk.lower
+#print axioms G2Height.Walk.past
+#print axioms G2Height.Walk.future
+#print axioms G2Height.fits_iff_closed
+#print axioms G2Height.phaseExclusion_iff
+#print axioms G2Height.G2_iff_phaseExclusion_and_G24
 #print axioms bridge_univ
 #print axioms bridge_zmod
 #print axioms bridgeEquiv

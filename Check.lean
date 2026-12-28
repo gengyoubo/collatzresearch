@@ -127,6 +127,12 @@ open Collatz
 #print axioms BoolPoly.gap_2826
 #print axioms BoolPoly.conditional_gap
 #print axioms BoolPoly.merge_stride
+#print axioms FloorCycle.err_identity
+#print axioms FloorCycle.err_range
+#print axioms FloorCycle.deficit
+#print axioms FloorCycle.surplus
+#print axioms FloorCycle.positive_test
+#print axioms FloorCycle.negative_test
 #print axioms bridge_univ
 #print axioms bridge_zmod
 #print axioms bridgeEquiv

@@ -20,7 +20,7 @@ $$
 $$
 常数按 $2^{|v|}x=3^n x_I+C(v)$ 定义。公开 $G=(f,n,J,Z)$。$Z$ 可取其他辅助数据，要求 $H(G)=o(L)$。当 $Z$ 为空时该要求自动成立。
 
-**理由。** 令 $F=\max_{j\le L}|j-\theta |W[:j]|_1|$，即对数倍率偏差的最大绝对值。独立 Bernoulli$(p)$ 下，对任一固定 $\eta>0$，$F>\eta L$ 的概率为 $\exp(-\Omega_\eta(L))$，对有界独立增量的各前缀用指数矩界后求和即可。把 $\Delta_L$ 投影到该事件及其补集，得到经验律下 $F/L\to0$ 依概率成立。又 $F=O(L)$，故 $\mathbb EF=o(L)$。由于 $J\le L2^F$，先编码 $J$ 的二进位数再编码 $J$，平均只用 $o(L)$ 比特。$f,n$ 合计 $O(\log L)$。还有
+**理由。** 令 $F=\max_{j\le L}\left|j-\theta\,\#1[0,j)\right|$，即对数倍率偏差的最大绝对值。独立 Bernoulli$(p)$ 下，对任一固定 $\eta>0$，$F>\eta L$ 的概率为 $\exp(-\Omega_\eta(L))$，对有界独立增量的各前缀用指数矩界后求和即可。把 $\Delta_L$ 投影到该事件及其补集，得到经验律下 $F/L\to0$ 依概率成立。又 $F=O(L)$，故 $\mathbb EF=o(L)$。由于 $J\le L2^F$，先编码 $J$ 的二进位数再编码 $J$，平均只用 $o(L)$ 比特。$f,n$ 合计 $O(\log L)$。还有
 $$
  \mathbb E|\log M-L|\le\mathbb EF=o(L). \tag{1}
 $$
